@@ -472,8 +472,8 @@
   "status_date": "2026-11-25",
   "contract_size": "$1 binary share",
   "settlement_rule": "Binary strikes. Arithmetic mean of finalized daily Ornn OCPI values dated in the month, rounded to cent.",
-  "volume": "USD 17358477",
-  "open_interest": "USD 854017",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
@@ -488,8 +488,8 @@
   "status_date": "2026-11-25",
   "contract_size": "$1 binary share",
   "settlement_rule": "Binary strikes. Arithmetic mean of finalized daily Ornn OCPI values dated in the month, rounded to cent.",
-  "volume": "USD 10391505",
-  "open_interest": "USD 513452",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
@@ -504,8 +504,8 @@
   "status_date": "2026-11-25",
   "contract_size": "$1 binary share",
   "settlement_rule": "Binary strikes. Arithmetic mean of finalized daily Ornn OCPI values dated in the month, rounded to cent.",
-  "volume": "USD 13502331",
-  "open_interest": "USD 895585",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
@@ -520,8 +520,8 @@
   "status_date": "2026-11-25",
   "contract_size": "$1 binary share",
   "settlement_rule": "Binary strikes. Arithmetic mean of finalized daily Ornn OCPI values dated in the month, rounded to cent.",
-  "volume": "USD 11547528",
-  "open_interest": "USD 891428",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
@@ -536,8 +536,8 @@
   "status_date": null,
   "contract_size": "$1 binary share",
   "settlement_rule": "Binary. End-of events: finalized daily Ornn value on the date; hit-in events: see market rules.",
-  "volume": "USD 48708",
-  "open_interest": "USD 4942",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
@@ -552,8 +552,8 @@
   "status_date": null,
   "contract_size": "$1 binary share",
   "settlement_rule": "Binary. End-of events: finalized daily Ornn value on the date; hit-in events: see market rules.",
-  "volume": "USD 205341",
-  "open_interest": "USD 16592",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
@@ -568,8 +568,8 @@
   "status_date": null,
   "contract_size": "$1 binary share",
   "settlement_rule": "Binary. End-of events: finalized daily Ornn value on the date; hit-in events: see market rules.",
-  "volume": "USD 215334",
-  "open_interest": "USD 17279",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
@@ -584,8 +584,8 @@
   "status_date": null,
   "contract_size": "$1 binary share",
   "settlement_rule": "Binary. End-of events: finalized daily Ornn value on the date; hit-in events: see market rules.",
-  "volume": "USD 273177",
-  "open_interest": "USD 22567",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
@@ -600,8 +600,8 @@
   "status_date": null,
   "contract_size": "$1 binary share",
   "settlement_rule": "Binary. End-of events: finalized daily Ornn value on the date; hit-in events: see market rules.",
-  "volume": "USD 38285",
-  "open_interest": "USD 4005",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
@@ -617,7 +617,7 @@
   "contract_size": "1 GPU-hour",
   "settlement_rule": "Perpetual; hourly funding against 24h mean index",
   "volume": null,
-  "open_interest": "USD 32000 (press tracker)",
+  "open_interest": null,
   "as_of": "2026-12-07",
   "source_urls": [
    "https://docs.polymarket.com/perps/learn-about-trading/markets/compute.md",
@@ -683,8 +683,8 @@
   "status_date": "2026-09-08",
   "contract_size": "1 GPU-hour",
   "settlement_rule": "Perpetual; 8h funding; no expiry",
-  "volume": "4781 GPU-hours (24h)",
-  "open_interest": "35806 GPU-hours",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES",
@@ -700,8 +700,8 @@
   "status_date": "2026-09-08",
   "contract_size": "1 GPU-hour",
   "settlement_rule": "Perpetual; 8h funding; no expiry",
-  "volume": "734 GPU-hours (24h)",
-  "open_interest": "5064 GPU-hours",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES",
@@ -751,8 +751,8 @@
   "status_date": "2026-10-02",
   "contract_size": "1 H100 (GPU-hour)",
   "settlement_rule": "Perpetual; funding; no expiry",
-  "volume": "93671 contracts (24h)",
-  "open_interest": "23830 contracts",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://www.okx.com/api/v5/market/index-components?index=H100-USDT",

@@ -16,9 +16,9 @@ All URLs retrieved 2026-12-28 unless stated. Machine-readable version: `contract
 | American Innovation Exchange | futures | Compute Desk | Announced | none |
 | PM MTF (EU) | GPU futures | Compute Desk | Trading (press only) | not found |
 | Kalshi | binary event contracts | Ornn | No open GPU market | API |
-| Polymarket | binary events; perps | Ornn | Trading | API / venue |
+| Polymarket | binary events; perps | Ornn | Trading | not reproduced (venue terms) |
 | Polymarket US | CIVC event contracts | Ornn | Self-certified, not confirmed listed | none |
-| Bitget, Gate, OKX, Lighter, Injective | perps | mixed | Trading | API |
+| Bitget, Gate, OKX, Lighter, Injective | perps | mixed | Trading | API (Bitget, OKX: not reproduced (venue terms)) |
 | OTC | swaps | Ornn | Executed | not public |
 
 No option contract on a compute index was found.
@@ -88,13 +88,12 @@ Press release only: trading began 2026-12-03, cash-settled on Compute Desk DESK 
 ### International event contracts
 - Search API (https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active): 43 active events. Events are geo-restricted. Compute markets since 2026-02-03 (secondary).
 - Monthly-average events (Ornn OCPI, launched 2026-11-25, Dec 2026 to Dec 2028): settle on the arithmetic mean of **finalized daily** values dated in the month, rounded to cent; later revisions ignored; 7-day correction window. Note this is daily values, whereas Kalshi used hourly.
-- Totals (USD volume / open interest): H100 17.36M / 0.85M; H200 10.39M / 0.51M; B200 13.50M / 0.90M; B300 11.55M / 0.89M.
-- End-of-period and hit-in-2026 events: A100 49k / 5k; H100 205k / 17k; H200 215k / 17k; B200 273k / 23k; RTX PRO 6000 38k / 4k.
+- Volume and open interest (all events): not reproduced (venue terms).
 
 ### Perpetuals
 Spec: https://docs.polymarket.com/perps/learn-about-trading/markets/compute.md
 - H100-USD (live 2026-11-26), B200-USD, B300-USD. Ornn; index is the mean of the latest 24 consecutive hourly prints; 1 contract = 1 GPU-hour; tick 0.001; $10 minimum; hourly funding capped 4%; max 3x (H100); index freezes if prints are over 120 minutes old. US and Canada blocked (press). The venue page still calls B200/B300 "planned for Nov 27"; a press tracker says launched.
-- H100 OI about $32k, 24h volume $291k, $12.0M since launch (2026-12-07, https://www.coinperps.com/learn/gpu-compute-perps-explained).
+- Volume and open interest: not reproduced (venue terms).
 - Position limits: tiered leverage only; order caps $50k market, $250k limit.
 
 ### Polymarket US (QCX LLC, CFTC DCM)
@@ -106,11 +105,11 @@ Collection: polymarket.com robots allows all, but the Terms of Use (https://poly
 
 | Venue | Ticker | Index | Listed | Tick / max leverage | Last | 24h volume | Open interest |
 |---|---|---|---|---|---|---|---|
-| Bitget | H100USDT | Silicon Data (press) | 2026-09-08 | 0.001 / 10x | 2.871 | 4,781 GPU-h | 35,806 |
-| Bitget | B200USDT | Silicon Data (press) | 2026-09-08 | 0.001 / 10x | 5.544 | 734 | 5,064 |
+| Bitget | H100USDT | Silicon Data (press) | 2026-09-08 | 0.001 / 10x | not reproduced (venue terms) | not reproduced (venue terms) | not reproduced (venue terms) |
+| Bitget | B200USDT | Silicon Data (press) | 2026-09-08 | 0.001 / 10x | not reproduced (venue terms) | not reproduced (venue terms) | not reproduced (venue terms) |
 | Gate | H100_USDT | not named | 2026-09-09 | 0.001 / 10x | 2.684 | 12,785 contracts | 25,080 |
 | Gate | B200_USDT | not named | 2026-09-09 | 0.001 / 10x | 5.416 | 12 | 1,106 |
-| OKX | H100-USDT-SWAP | Ornn 50 / Lighter 45 / own 5 | 2026-10-02 | 0.0001 / 3x | 2.5335 | 93,671 contracts | 23,830 ($60,373) |
+| OKX | H100-USDT-SWAP | Ornn 50 / Lighter 45 / own 5 | 2026-10-02 | 0.0001 / 3x | not reproduced (venue terms) | not reproduced (venue terms) | not reproduced (venue terms) |
 | Lighter | H100 (182) | Ornn (press) | 2026-05-23 | 0.0001 / 10x | 2.6187 | $848 | 4,661.7 ($22,561) |
 
 - All: no expiry, funding-based (Bitget/Gate 8h). OKX position limit field 350,000 / 25%.
@@ -118,7 +117,7 @@ Collection: polymarket.com robots allows all, but the Terms of Use (https://poly
 - Announcement: https://www.bitget.com/blog/articles/gpu-compute-perpetuals-ai-rental-prices ; https://invezz.com/news/2026/09/08/bitget-launches-h100-and-b200-gpu-compute-perpetuals/
 - Injective SICI basket perp (LO:TECH, launched 2026-10-26, 10x): https://injective.com/blog/super-intelligence-compute-index ; volume/OI not retrieved.
 - Closed: Injective Helix H100 (last trade 2026-05-12); Hyperliquid xyz/para/io H100 (API shows delisted); Squaretower (https://ccir.io/research/compute-derivatives-cftc).
-- Volume since launch per press tracker (2026-12-07): OKX $25.5M, Bitget $20.2M, Gate $2.1M, Lighter $31.2M.
+- Volume since launch per press tracker (2026-12-07): Gate $2.1M, Lighter $31.2M; OKX and Bitget not reproduced (venue terms).
 
 ### Collection permissions
 - OKX terms (https://www.okx.com/help/okx-api-agreement) forbid publishing or redistributing market data without written consent: **do not display OKX data on the public site**.
