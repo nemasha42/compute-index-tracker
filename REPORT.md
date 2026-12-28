@@ -1,7 +1,7 @@
 <!-- regression:start -->
 ## Can public prices reproduce each index?
 
-As of 2026-12-28, 1 runs. Pre-launch index history requires matching historical prices, absent at launch. Typical error uses predictions by the headline model on dates not used for fitting, from what was known at the time. In-sample errors are optimistic.
+As of 2026-12-28, 2 runs. Pre-launch index history requires matching historical prices, absent at launch. Typical error uses predictions by the headline model on dates not used for fitting, from what was known at the time. In-sample errors are optimistic.
 
 | Index | Observations | Status | Typical error per GPU-hour |
 |---|---:|---|---:|
