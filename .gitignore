@@ -13,3 +13,4 @@ tests/fixtures/*
 
 data/.staging/
 _site/
+*.egg-info/
