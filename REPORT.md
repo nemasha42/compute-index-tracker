@@ -17,8 +17,8 @@ Written 28 December 2026. Figures in this part are from that day. The section "C
 | Part | State |
 |---|---|
 | Research | 24 families of indices, the futures and swaps that refer to them, 40 possible price sources, and the market |
-| Permanent record | Two real runs on 28 December, about 30 minutes apart: 300 index values and 1,997 price rows. Records can only be added; the checks pass |
-| Automatic collection | Set for Mondays and Thursdays at 15:17 UTC. Both runs so far were started by hand |
+| Permanent record | Three real runs on 28 December. Records can only be added; the checks pass |
+| Automatic collection | Set for Mondays and Thursdays at 15:17 UTC. All runs so far were started by hand |
 | Page | Five sections: index levels, basis calculator, futures, methodology, data downloads |
 | Basis calculator | Compares public prices, your own costs or another index with each index. What you paste stays in your browser |
 | Regression | Tests whether public prices can reproduce an index. It works on artificial data and has no real result yet |
@@ -46,7 +46,8 @@ The CME contracts are still under review by the US regulator, now extended to [8
 ## 3. What failed or falls short
 
 **Data**
-- **Usable prices are thin.** In the latest run, 884 of 1,000 price rows are Clore marketplace offers with no known billing period, so no hourly price can be worked out. Most usable prices come from Google Cloud (92 rows) and Jarvislabs (8). On-demand H100 rests on two providers.
+- **Clore.ai failed in the third run.** Its site returned an error. The other sources carried on and the page marks Clore as out of date. The cause is not known; the next run will show whether it was temporary.
+- **Usable prices are thin.** In the second run, 884 of 1,000 price rows are Clore marketplace offers with no known billing period, so no hourly price can be worked out. Most usable prices come from Google Cloud (92 rows) and Jarvislabs (8). On-demand H100 rests on two providers.
 - **No regional comparison yet.** None of the H100, H200 or B200 prices has a usable region.
 - **Spheron has not updated since 11 December.** It is the only collected GPU index in USD per GPU-hour. If it stays frozen, the waiting times on the page will not be met.
 - **Most index history is not about GPU rental.** The longest histories are for AI token prices. GPURentalPrices and Babbage are in points, so a basis in dollars cannot be calculated for them.

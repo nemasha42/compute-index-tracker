@@ -44,3 +44,5 @@ Escalate one tier after two failed attempts. If one provider is out of quota, us
 | Jarvis terms check | researcher | sonnet | 1 | silent; real text at /termsandservice/page.md |
 | 07 review fixes | workhorse | gpt-6.2-sol | 1 | partial: ChatGPT usage limit (resets 2026-12-29 03:52); handed to Claude |
 | 07 review fixes (finish) | workhorse | Claude sonnet | 1 | done; all 20 fixed; 154 Python and 60 JS tests pass |
+| Final per-phase review, README and REPORT | strategist | opus | 1 | done; documents written; 7 defects listed |
+| Final review fixes | workhorse | Claude sonnet (Codex out of quota) | 1 | done; 159 Python and 31 JS tests pass |

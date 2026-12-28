@@ -26,9 +26,9 @@ Its open licence covers data dated up to 31 December 2026. The collector then st
 Do: open https://www.babbageindex.com/methodology and read the licence section. If it has been extended, ask for the date limit in the collector to be moved. If not, ask the publisher to extend it.
 
 ## 4. Check the first automatic run (**date: Thursday 31 December 2026, after 15:17 UTC**)
-Both runs so far were started by hand. The schedule has not yet been proven.
+All runs so far were started by hand. The schedule has not yet been proven.
 
-Do: that evening, open the page and look at "Last collection". It should say 31 December. If not, open https://github.com/nemasha42/compute-index-tracker/actions, choose "Collect", then "Run workflow", and report any red cross. Check that GitHub emails you about failed runs: GitHub Settings, Notifications, Actions.
+Do: that evening, open the page and look at "Last collection". It should say 31 December. On the Data page, check that Clore.ai is no longer marked as failed; it failed in one run on 28 December. If not, open https://github.com/nemasha42/compute-index-tracker/actions, choose "Collect", then "Run workflow", and report any red cross. Check that GitHub emails you about failed runs: GitHub Settings, Notifications, Actions.
 
 ## 5. Get better price data
 Usable prices are thin (see REPORT.md). Three large clouds would help most, but their terms bar this use or do not clearly allow it.
