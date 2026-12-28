@@ -278,14 +278,14 @@ def test_17_every_excluded_row_is_counted(tmp_path: Path) -> None:
 
 
 def test_18_indicative_status_is_kept() -> None:
-    body = Path("tests/fixtures/index-spheron-sgpi.csv").read_bytes()
+    body = (ROOT / "spheron-sgpi/indicative.csv").read_bytes()
     parsed = parse_spheron([page(body)], REG.sources["spheron-sgpi"], REG)
     row = next(
         r
         for r in parsed.rows
         if isinstance(r, IndexValue)
         and r.index_id == "spheron-sgpi-b200-spot"
-        and r.as_of == date(2026, 12, 11)
+        and r.as_of == date(2025, 3, 18)
     )
     assert (row.quality, row.provider_count) == ("indicative", 2)
     point = index_series([row])["spheron-sgpi-b200-spot"][0]
@@ -309,7 +309,7 @@ def test_20_first_observation_is_not_a_change(tmp_path: Path) -> None:
 
 
 def test_20_benchlm_base_months_match_the_series() -> None:
-    series = json.loads(Path("tests/fixtures/index-benchlm-token.json").read_text())["series"]
+    series = json.loads((ROOT / "benchlm-token/bases.json").read_text())["series"]
     indices = tomllib.loads(Path("config/indices.toml").read_text())["index"]
     for tier in ("frontier", "mid", "budget"):
         rows = [r for r in series if r.get(tier) is not None]

@@ -1,0 +1,3 @@
+date,index_code,gpu,sku,tier,status,median_usd_per_gpu_hour,providers
+2025-03-18,SGPI-B200-SPOT,B200,B200_SXM6,spot,indicative,17.17,2
+2025-03-18,SGPI-B200-OD,B200,B200_SXM6,on-demand,full,19.19,4
