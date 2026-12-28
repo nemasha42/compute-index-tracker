@@ -1,7 +1,7 @@
-import {el,load,failure,table,timestamp,outsideCollection} from './common.js'
+import {el,load,failure,table,timestamp,outsideCollection,day} from './common.js'
 import {alignSeries,twiceWeeklyDates} from './align.js'
 import {lineChart} from './chart.js'
-import {parseOwnCosts,costFromCells,costFromLevels,pair,changes,monthlyChanges,statistics} from './basis-math.js'
+import {parseOwnCosts,costFromCells,costFromLevels,pair,changes,monthlyPairs,monthlyChanges,statistics} from './basis-math.js'
 
 const usd = 'usd_per_gpu_hour'
 const periods = {half_week:104,week:52,month:12}
@@ -29,29 +29,55 @@ export function evaluate(input,index,mode) {
   const sampling = monthly ? 'month' : index.frequency==='weekly' ? 'week' : 'half_week'
   const limit = sampling==='week' ? 10 : 5
   let cost = input.points
+  // Observation date of each sampled cost, where it differs from the grid date.
+  const observed = new Map()
+  const resample = (from,to,age)=>{
+    const dates = twiceWeeklyDates(from,to)
+    const aligned = alignSeries(dates,cost,age)
+    return dates.map((d,i)=>{
+      if (aligned[i]) observed.set(d,aligned[i].asOf)
+      return {d,v:aligned[i]?.v ?? null}
+    })
+  }
+  // Own costs seen more than twice a week would otherwise be annualised as twice weekly.
+  const dense = cost.some((p,i)=>i && Date.parse(p.d)-Date.parse(cost[i-1].d)<3*day)
+  if (input.type==='own' && sampling==='half_week' && dense)
+    cost = resample(cost[0].d,cost.at(-1).d,2)
   if (input.type==='proxy' && !monthly && cost.length && index.points.length) {
     const first = [cost[0].d,index.points[0].d].sort()[1]
     const last = [cost.at(-1).d,index.points.at(-1).d].sort()[0]
-    const dates = twiceWeeklyDates(first,last)
-    const aligned = alignSeries(dates,cost,input.max_age_days)
-    cost = dates.map((d,i)=>({d,v:aligned[i]?.v ?? null}))
+    cost = resample(first,last,input.max_age_days)
   }
   if (input.type!=='list') cost = costFromLevels(cost,limit)
-  const pairs = pair(cost,index.points,index.max_age_days)
+  const pairs = monthly ? monthlyPairs(cost,index.points,{
+    frequency:index.frequency,costFrequency:input.type==='list'?'daily':input.frequency
+  }) : pair(cost,index.points,index.max_age_days)
   const deltas = monthly ? monthlyChanges(cost,index.points,{
     frequency:index.frequency,costType:input.type,costFrequency:input.frequency
   }) : changes(cost,pairs,sampling)
-  const stats = statistics(pairs,deltas,periods[sampling])
+  const independent = input.type!=='proxy' || input.id!==index.id
+  const usable = independent ? deltas.filter(delta=>[input,index].every(series=>{
+    const monthlyKey = d=>monthly ? d.slice(0,7) : d
+    const start = pairs.find(p=>monthlyKey(p.d)===delta.from)
+    const end = pairs.find(p=>monthlyKey(p.d)===delta.to)
+    if (!start || !end) return false
+    const from = series===index ? start.asOf : observed.get(delta.from) ?? delta.from
+    const to = series===index ? end.asOf : observed.get(delta.to) ?? delta.to
+    const interval = series.points.filter(p=>monthlyKey(p.d)>=from && monthlyKey(p.d)<=to)
+    return !interval.some(p=>p.quality==='indicative') &&
+      new Set(interval.map(p=>p.basket)).size<=1
+  })) : []
+  const stats = statistics(pairs,usable,periods[sampling])
   const comparable = index.unit===usd && (input.unit ?? usd)===usd
   const mismatch = index.gpu_family && input.families.some(family=>
     family!==index.gpu_family && !family.startsWith(index.gpu_family+'-'))
   const dates = monthly && deltas.length ? deltas.map(p=>p.to) : pairs.map(p=>p.d)
   const start = monthly && deltas.length ? deltas[0].from : dates[0]
   const coverage = !start ? '—' : start===dates.at(-1) ? start : start+' to '+dates.at(-1)
-  return {index,sampling,pairs,deltas,stats,comparable,mismatch,coverage}
+  return {index,sampling,pairs,deltas:usable,stats,comparable,mismatch,coverage}
 }
 
-function display(row,key,format=number) {
+export function display(row,key,format=number) {
   const {value,status,have,need} = row.stats[key]
   if (status==='ok') return format(value)
   if (status==='too_few') {
@@ -61,7 +87,9 @@ function display(row,key,format=number) {
   }
   if (status==='too_little_movement') return 'Prices moved too rarely to measure this.'
   if (row.stats.costVolatility.value===0 && ['he1','heStar','correlation','range'].includes(key))
-    return 'This cost did not change in the period. There was no price risk to hedge; a futures position would have added risk.'
+    return row.deltas.some(p=>p.dC!==0)
+      ? 'Cost changes were constant. Effectiveness is undefined because changes have zero variance.'
+      : 'The measured cost changes were all zero. There was no price risk to hedge in them; a futures position would have added risk.'
   return 'Undefined'
 }
 
@@ -271,8 +299,8 @@ async function calculator() {
     sampling.options[0].textContent = forced ? 'Monthly averages required' : 'By index frequency'
     byId('cadence').textContent = forced || sampling.value==='month'
       ? 'Only adjacent completed months count. Daily indices and list prices need six observations per month, weekly indices three and monthly indices or your costs one. A missing matched change breaks the list-price chain.'
-      : 'Daily indices use consecutive pairs up to five days apart. Weekly indices use the last pair each week, up to ten days apart. Monthly indices use monthly means. Repeated index dates are excluded from short-term changes.'
-    const comparisons = [...active]
+      : 'Indicative fixings are excluded from risk changes. Unknown quality is included. Your costs observed more often than twice a week are sampled on Monday and Thursday, using the latest cost at most two days old. Daily indices use consecutive pairs up to five days apart. Weekly indices use the last pair each week, up to ten days apart. Monthly indices use monthly means. Repeated index dates are excluded from short-term changes.'
+    const comparisons = active.filter(i=>i.id!==input.id)
     const supplied = pasted('custom')
     if (supplied.points.length) {
       const frequency = supplied.monthly ? 'monthly' : custom.querySelector('select').value

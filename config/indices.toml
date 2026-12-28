@@ -485,7 +485,7 @@ input_type = "list_prices"
 region = "any"
 homepage_url = "https://benchlm.ai/token-price-index"
 source_id = "benchlm-token"
-summary = "not GPU-specific · index (100 = 2023-03); USD/Mtok"
+summary = "not GPU-specific · index (100 = 2024-03); USD/Mtok"
 commitment_key = "on_demand"
 
 [[index]]
@@ -499,7 +499,7 @@ input_type = "list_prices"
 region = "any"
 homepage_url = "https://benchlm.ai/token-price-index"
 source_id = "benchlm-token"
-summary = "not GPU-specific · index (100 = 2023-03); USD/Mtok"
+summary = "not GPU-specific · index (100 = 2024-03); USD/Mtok"
 commitment_key = "on_demand"
 
 [[index]]

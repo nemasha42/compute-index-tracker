@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, fields
+from dataclasses import dataclass, field, fields
 from datetime import UTC, date, datetime
 from decimal import ROUND_HALF_EVEN, Decimal, InvalidOperation, localcontext
 from types import UnionType
@@ -99,6 +99,10 @@ class Model:
         hints = get_type_hints(cls)
         if not isinstance(data, dict):
             raise SchemaError(cls.__name__)
+        data = dict(data)
+        for item in fields(cls):
+            if item.kw_only and item.default is None:
+                data.setdefault(item.name, None)
         if diff := data.keys() ^ hints.keys():
             raise SchemaError(f"{cls.__name__} missing or unknown {diff}")
         obj = cls(**{k: decode(hints[k], v, k) for k, v in data.items()})
@@ -143,6 +147,8 @@ class IndexValue(Observation):
     unit_text: str | None
     as_of: date
     as_of_text: str | None
+    quality: str | None = field(default=None, kw_only=True)
+    provider_count: int | None = field(default=None, kw_only=True)
     as_of_basis: Literal["shown", "retrieval_date"]
 
     def validate(self) -> None:
@@ -208,6 +214,7 @@ class Price(Observation):
     normalisation: str
     offer_gpus: int | None
     available: bool | None
+    machine_shape: str | None = field(default=None, kw_only=True)
 
     def validate(self) -> None:
         super().validate()

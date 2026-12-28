@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from calendar import monthrange
 from collections import defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
@@ -25,6 +26,16 @@ class IndexPoint:
     first: Decimal
     restated: bool
     unit: Unit
+    quality: str | None = None
+    provider_count: int | None = None
+
+
+def provisional(row: IndexValue) -> bool:
+    """True for a month-to-date value, which would depend on when we happened to collect."""
+    d = row.as_of
+    return row.index_id == "gpurentalprices-grpi" and (
+        d.day != monthrange(d.year, d.month)[1] or row.observed_at.date() <= d
+    )
 
 
 def index_series(rows: Iterable[IndexValue]) -> dict[str, list[IndexPoint]]:
@@ -34,12 +45,14 @@ def index_series(rows: Iterable[IndexValue]) -> dict[str, list[IndexPoint]]:
     """
     points: dict[str, dict[date, IndexPoint]] = defaultdict(dict)
     for r in sorted(rows, key=lambda r: (r.as_of, r.observed_at, r.record_id)):
+        if provisional(r):
+            continue
         series = points[r.index_id]
         old = series.get(r.as_of)
         first = old.first if old else r.value
         changed = old is not None and (old.restated or old.value != r.value)
         series[r.as_of] = IndexPoint(
-            r.as_of, r.value, first, changed and r.as_of_basis == "shown", r.unit
+            r.as_of, r.value, first, changed and r.as_of_basis == "shown", r.unit, r.quality, r.provider_count
         )
     return {key: list(values.values()) for key, values in points.items()}
 
@@ -63,6 +76,8 @@ class Offer:
     statistic: str
     currency: str
     price_unit: str
+    sku: str
+    shape: str | None
 
 
 def offer(row: Price) -> Offer:
@@ -78,6 +93,8 @@ def offer(row: Price) -> Offer:
         row.statistic,
         row.currency,
         row.price_unit,
+        row.gpu_model_text,
+        row.machine_shape,
     )
 
 
@@ -152,16 +169,25 @@ def _resolve(rows: list[Price], revisions: list[Revision]) -> list[Price]:
     return kept
 
 
+def exclusion(row: Price) -> str | None:
+    if row.currency != "USD":
+        return "non_usd"
+    if row.commitment == "unknown":
+        return "unknown_term"
+    if row.statistic not in ("posted", "median"):
+        return "statistic"
+    if row.service_type not in VM_SERVICES:
+        return "service_type"
+    if row.usd_per_gpu_hour is None:
+        return "unknown_rate"
+    return None
+
+
 def provider_series(rows: Iterable[Price], registry: Registry) -> Series[ProviderPoint]:
     result = Series[ProviderPoint]()
     selected = []
     for row in rows:
-        if (
-            row.commitment == "unknown"
-            or row.usd_per_gpu_hour is None
-            or row.statistic not in ("posted", "median")
-            or row.service_type not in VM_SERVICES
-        ):
+        if exclusion(row):
             result.excluded_rows += 1
             continue
         selected.append(row)

@@ -51,7 +51,7 @@ def client(handler: Callable[[httpx.Request], httpx.Response]) -> PoliteClient:
     return PoliteClient(httpx.MockTransport(handler), clock=clock.time, sleep=clock.sleep)
 
 
-@pytest.mark.parametrize("code", [401, 403, 500, 503])
+@pytest.mark.parametrize("code", [401, 403, 429, 500, 503])
 def test_robots_errors(code: int) -> None:
     calls = []
 
@@ -63,7 +63,7 @@ def test_robots_errors(code: int) -> None:
     for _ in range(2):
         with pytest.raises(RobotsDisallowed):
             http.get(URL)
-    assert calls == ["/robots.txt"] * (3 if code >= 500 else 1)
+    assert calls == ["/robots.txt"] * (3 if code >= 500 or code==429 else 1)
 
 
 def test_robots_paths() -> None:
@@ -363,6 +363,9 @@ def test_clean_run(tmp_path: Path) -> None:
                 200, content=next((ROOT / sources[url]).glob("page.*")).read_bytes()
             )
         assert url in docs
+        if url.endswith(".md"):
+            body = "# Terms of Services\n\n" + "Independent exercise clause 18%. " * 40
+            return httpx.Response(200, content=body.encode())
         return httpx.Response(200, content=b"<main>Independent exercise terms 18%</main>")
 
     ledger = Ledger(tmp_path / "ledger", registry=REG)

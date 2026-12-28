@@ -34,11 +34,20 @@ export function costFromCells(legs) {
   const largest = Math.max(...legs.map(l=>l.share))
   const total = legs.reduce((sum,l)=>sum+l.share/largest,0)
   const maps = legs.map(l=>new Map(l.points.map(p=>[p.d,p])))
+  let previous
   return legs[0].points.flatMap(({d})=>{
     const row = maps.map(map=>map.get(d))
     if (row.some(p=>p?.v==null)) return []
     const weighted = key => row.reduce((sum,p,i)=>sum+legs[i].share/largest/total*p[key],0)
-    return [{d,v:weighted('v'),chg:row.some(p=>p.chg==null) ? null : weighted('chg')}]
+    let chg = 0
+    for (const [i,leg] of legs.entries()) {
+      const end = leg.points.indexOf(row[i])
+      const start = previous ? leg.points.indexOf(previous[i])+1 : end
+      for (let j=start;j<=end;j++)
+        chg += leg.share/largest/total*(leg.points[j].chg ?? NaN)
+    }
+    previous = row
+    return [{d,v:weighted('v'),chg:Number.isFinite(chg) ? chg : null}]
   })
 }
 
@@ -101,6 +110,13 @@ function months(points,frequency,chain,until) {
       means.set(key,{v:mean(group.values),segment:group.start})
   }
   return means
+}
+
+export function monthlyPairs(cost,indexPoints,options) {
+  const until = options.currentMonth ?? new Date().toISOString().slice(0,7)
+  const costs = months(cost,options.costFrequency ?? 'monthly',false,until)
+  const index = months(indexPoints,options.frequency,false,until)
+  return [...costs].flatMap(([d,c])=>index.has(d) ? [{d:d+'-01',c:c.v,i:index.get(d).v,asOf:d}] : [])
 }
 
 export function monthlyChanges(cost,indexPoints,{

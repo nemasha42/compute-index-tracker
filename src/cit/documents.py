@@ -61,7 +61,7 @@ class DocumentConfig(Model):
     id: str
     kind: Literal["methodology", "terms", "contract_spec"]
     url: str
-    format: Literal["html", "pdf"]
+    format: Literal["html", "pdf", "markdown"]
     terms_status: Literal["permits", "silent", "prohibits", "unreviewed"]
     terms_checked_on: date
     terms_note: str = ""
@@ -133,6 +133,28 @@ def html_sections(body: bytes, selector: str) -> list[tuple[str, str]]:
     return result
 
 
+def markdown_sections(body: bytes) -> list[tuple[str, str]]:
+    groups: list[tuple[str, list[str]]] = [("(start)", [])]
+    for line in body.decode("utf-8-sig").splitlines():
+        if title := re.match(r"\s{0,3}#{1,4}\s+(.*)", line):
+            groups.append((normalise(title[1].strip(" #*_"))[:80], []))
+        else:
+            groups[-1][1].append(line)
+    return [(h, "\n".join(lines)) for h, lines in groups if h != "(start)" or "".join(lines).strip()]
+
+
+# A page that is only a banner or an application shell must not stand in for the terms.
+TERMS_HEADING = re.compile(r"terms (?:and conditions|of (?:service|use)|& conditions)", re.IGNORECASE)
+TERMS_MIN_CHARS = 1000
+GUARDED = frozenset({"jarvis-terms"})
+
+
+def substantive(sections: Sequence[Section]) -> bool:
+    return sum(s.char_count for s in sections) >= TERMS_MIN_CHARS and any(
+        TERMS_HEADING.search(s.heading) for s in sections
+    )
+
+
 def pdf_sections(body: bytes) -> list[tuple[str, str]]:
     pages = [p.extract_text() for p in pypdf.PdfReader(BytesIO(body)).pages]
     groups: list[tuple[str, list[str]]] = [("(start)", [])]
@@ -153,7 +175,12 @@ def digest(text: str) -> str:
 
 
 def extract(page: Page, cfg: DocumentConfig) -> Document:
-    raw = pdf_sections(page.body) if cfg.format == "pdf" else html_sections(page.body, cfg.selector)
+    if cfg.format == "pdf":
+        raw = pdf_sections(page.body)
+    elif cfg.format == "markdown":
+        raw = markdown_sections(page.body)
+    else:
+        raw = html_sections(page.body, cfg.selector)
     sections = []
     combined = []
     for heading, body in raw:
@@ -172,6 +199,8 @@ def extract(page: Page, cfg: DocumentConfig) -> Document:
             )
         )
         combined.append(heading + "\n" + text)
+    if cfg.id in GUARDED and not substantive(sections):
+        raise ValueError("missing substantive terms")
     if not any(s.char_count for s in sections):
         raise ValueError("no document text")
     return Document(
@@ -283,10 +312,20 @@ def describe(change: SectionChange) -> str:
     return ", ".join(items)
 
 
+def valid_snapshot(doc: Document) -> bool:
+    """False for an old snapshot that today's extraction would refuse."""
+    return doc.doc_id not in GUARDED or doc.sections is None or substantive(doc.sections)
+
+
 def compare(
     current: Document, history: Sequence[Document]
 ) -> tuple[Document, list[DocumentChange]]:
-    prior = [d for d in history if d.doc_id == current.doc_id]
+    refused = {d.record_id for d in history if not valid_snapshot(d)}
+    prior = [
+        d
+        for d in history
+        if d.doc_id == current.doc_id and d.record_id not in refused and d.same_as not in refused
+    ]
     last = prior[-1] if prior else None
     old = next((d for d in reversed(prior) if d.text_sha256), None)
     changes: list[DocumentChange] = []
@@ -332,6 +371,10 @@ def compare(
     return current, changes
 
 
+def capture_name(cfg: DocumentConfig) -> str:
+    return "original." + ("md" if cfg.format == "markdown" else cfg.format)
+
+
 def capture(client: PoliteClient, cfg: DocumentConfig, root: Path = Path("methodology")) -> Path:
     if "CI" in os.environ:
         raise RuntimeError("CI capture refused")
@@ -341,7 +384,7 @@ def capture(client: PoliteClient, cfg: DocumentConfig, root: Path = Path("method
         root
         / (cfg.index_id or cfg.id)
         / page.retrieved_at.date().isoformat()
-        / ("original." + cfg.format)
+        / capture_name(cfg)
     )
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("xb") as stream:

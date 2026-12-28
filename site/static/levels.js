@@ -1,5 +1,5 @@
 import {el,load,outsideCollection,timestamp,link,table,failure,day} from './common.js'
-import {alignSeries} from './align.js'
+import {alignSeries,change30} from './align.js'
 import {lineChart} from './chart.js'
 
 async function levels() {
@@ -26,11 +26,12 @@ async function levels() {
     const status = !v ? 'no data yet' :
       i.stale_since ? 'stale since '+timestamp(i.stale_since) :
       i.publisher_stale ? 'publisher has not updated since '+v.as_of : 'current'
-    const before = v && alignSeries([new Date(Date.parse(v.as_of)-30*day).toISOString().slice(0,10)],points(i),i.max_age_days)[0]
+    const change = v ? change30(points(i),v,i.max_age_days) : null
     const name = el('a',i.name)
     name.href = 'methodology.html#'+encodeURIComponent(i.id)
-    return [name,i.gpu_family,v ? link(v.source_url,v.value_text) : '—',v?.as_of ?? '—',
-      before ? Number((v.value-before.v).toFixed(6)) : '—',status]
+    return [name,i.gpu_family,v ? link(v.source_url,v.value_text+(v.provisional?' (provisional)':'')+
+      (i.source_id==='spheron-sgpi'?' · '+(v.quality ?? 'quality unknown')+' · providers: '+(v.provider_count ?? 'unknown') : '')) : '—',v?.as_of ?? '—',
+      change ? change.v+' (since '+change.since+')' : '—',status]
   })
   main.append(table(['Index','GPU','Latest','As of','30-day change','Status'],rows),outsideCollection(indices))
   const history = panel('Levels over time')

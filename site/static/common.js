@@ -39,13 +39,11 @@ export function table(headers, rows) {
 
 export function credits() {
   const note = el('small', 'Sources · ')
-  for (const [name,url,licence] of [
-    ['GPURentalPrices','https://gpurentalprices.com/gpu-price-index','CC BY 4.0'],
-    ['Spheron','https://www.spheron.network/gpu-price-index/','CC BY 4.0'],
-    ['Babbage','https://www.babbageindex.com/','CC BY 4.0 through 2026-12-31'],
-    ['BenchLM.ai','https://benchlm.ai/token-price-index','CC BY-NC 4.0, non-commercial'],
-    ['MPW','https://modelpricewatch.com/price-index/',''],
-  ]) note.append(link(url,name), ' '+licence+' · ')
+  load('downloads/index').then(({credits})=>{
+    for (const [name,url,licence,terms] of credits)
+      note.append(link(url,name),' ',link(terms,licence),' · ')
+    note.append('Values parsed, normalised and rounded for display. Charts and calculations are derived.')
+  }).catch(()=>note.append('Credits unavailable'))
   return note
 }
 

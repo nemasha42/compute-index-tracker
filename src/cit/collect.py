@@ -2,21 +2,29 @@ from __future__ import annotations
 
 import logging
 import os
+import signal
 import traceback
+from collections.abc import Sequence
 from dataclasses import replace
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from importlib import import_module
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import current_thread, main_thread
+from time import monotonic
+from types import FrameType
 from typing import Literal
 
 from .documents import DocumentConfig, capture, compare, load_documents, snapshot
-from .http import HttpError, PoliteClient, RobotsDisallowed
+from .http import HttpError, PoliteClient, RobotsDisallowed, SourceDeadlineExceeded
 from .models import Document, DocumentChange, IndexValue, Price, RunKind, SchemaError, SourceStatus
 from .registry import ConfigError, Registry, Source, load_registry
-from .sources import ParseResult
+from .series import provisional
+from .sources import ParseResult, representable
 from .store import Ledger, RunBundle
+
+LARGE_CHANGE = "change exceeds 60%: "
 
 
 def now() -> datetime:
@@ -44,6 +52,8 @@ def key(row: IndexValue | Price) -> tuple[str, ...]:
         row.source_id,
         row.provider_id,
         row.gpu_model,
+        row.gpu_model_text,
+        row.machine_shape or "",
         row.region,
         row.commitment,
         str(row.term_months),
@@ -61,6 +71,15 @@ def amount(row: IndexValue | Price) -> Decimal:
     return row.usd_per_gpu_hour if row.usd_per_gpu_hour is not None else row.price
 
 
+def interrupt_source(signum: int, frame: FrameType | None) -> None:
+    raise SourceDeadlineExceeded
+
+
+def disarm(armed: bool) -> None:
+    if armed:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+
+
 class Collector:
     def __init__(
         self,
@@ -70,6 +89,7 @@ class Collector:
         run_kind: RunKind = "manual",
         started_at: datetime | None = None,
     ):
+        self.stop_at = monotonic() + 1800
         self.reg = reg
         self.ledger = ledger
         self.client = client
@@ -78,10 +98,12 @@ class Collector:
         self.docs = list(ledger.read(Document))
         self.changes = list(ledger.read(DocumentChange))
         # Latest value seen for each fixing, so that a revision back to an earlier value is kept.
-        self.history: dict[tuple[str, date], str] = {}
+        self.history: dict[tuple[str, date], tuple[str, str | None, int | None]] = {}
         self.previous: dict[tuple[str, ...], Decimal] = {}
         for iv in ledger.read(IndexValue):
-            self.history[iv.index_id, iv.as_of] = iv.value_text
+            if provisional(iv):
+                continue
+            self.history[iv.index_id, iv.as_of] = (iv.value_text, iv.quality, iv.provider_count)
             if iv.point_kind == "latest":
                 self.previous[key(iv)] = iv.value
         for price in ledger.read(Price):
@@ -115,8 +137,8 @@ class Collector:
                     rate = row.usd_per_gpu_hour
                     if rate is not None and not Decimal("0.01") <= rate <= 200:
                         raise SchemaError("rate")
-                elif row.value <= 0 or row.as_of > self.bundle.started_at.date() + timedelta(
-                    days=1
+                elif not representable(row.value, row.unit) or (
+                    row.as_of > self.bundle.started_at.date() + timedelta(days=1)
                 ):
                     raise SchemaError("fixing")
                 accepted.append(row)
@@ -132,7 +154,14 @@ class Collector:
         if truncated:
             notes.append(f"first 2000 of {len(accepted)} prices")
             accepted = accepted[:2000]
+        count, changes = self.keep(accepted)
+        notes.extend(changes)
+        return count, notes, bool(result.skipped or rejected or truncated)
+
+    def keep(self, accepted: Sequence[Price | IndexValue]) -> tuple[int, list[str]]:
+        """Add validated rows that say something new; note unusually large moves."""
         count = 0
+        notes: list[str] = []
         for item in accepted:
             previous = self.previous.get(key(item))
             if (
@@ -141,19 +170,20 @@ class Collector:
                 and previous > 0
                 and abs(amount(item) - previous) > previous * Decimal("0.60")
             ):
-                note = "change exceeds 60%: " + "/".join(key(item))
+                note = LARGE_CHANGE + "/".join(key(item))
                 if note not in notes:
                     notes.append(note)
             if isinstance(item, IndexValue):
                 fixing = item.index_id, item.as_of
-                if item.point_kind == "history" and self.history.get(fixing) == item.value_text:
+                signature = (item.value_text, item.quality, item.provider_count)
+                if item.point_kind == "history" and self.history.get(fixing) == signature:
                     continue
-                self.history[fixing] = item.value_text
+                self.history[fixing] = signature
                 self.bundle.index_values.append(item)
             else:
                 self.bundle.prices.append(item)
             count += 1
-        return count, notes, bool(result.skipped or rejected or truncated)
+        return count, notes
 
     def attempt(self, ident: str, cfg: Source | None, doc: DocumentConfig | None = None) -> None:
         started = self.bundle.started_at
@@ -172,11 +202,22 @@ class Collector:
         if blocked or not cfg:
             self.bundle.source_status.append(replace(status, status=blocked or "disabled"))
             return
+        # A wall-clock limit as well as the client's own checks: a response that trickles in,
+        # or a parser that hangs, must still leave the job time to save what it has.
+        alarm = current_thread() is main_thread() and hasattr(signal, "setitimer")
+        previous = signal.getsignal(signal.SIGALRM) if alarm else None
         try:
-            self.client.start_source(cfg.budget_seconds)
+            remaining = min(cfg.budget_seconds, self.stop_at - monotonic())
+            if remaining <= 0:
+                raise SourceDeadlineExceeded
+            if alarm:
+                signal.signal(signal.SIGALRM, interrupt_source)
+                signal.setitimer(signal.ITIMER_REAL, remaining)
+            self.client.start_source(remaining)
             if doc:
                 current = snapshot(self.client, doc)
                 self.client.check()
+                disarm(alarm)  # never interrupt once the bundle is being changed
                 current = replace(
                     current,
                     record_id=f"do-{self.bundle.run_id}-{len(self.bundle.documents) + 1:05}",
@@ -199,6 +240,7 @@ class Collector:
                 if any(r.parser_version != module.PARSER_VERSION for r in result.rows):
                     raise SchemaError("parser_version")
                 self.client.check()
+                disarm(alarm)
                 rows, notes, partial = self.accept(cfg, result)
                 if rows is None:
                     status = replace(
@@ -217,6 +259,7 @@ class Collector:
                         notes=notes,
                     )
         except Exception as exc:  # noqa: BLE001 - isolate this source and preserve the run
+            disarm(alarm)
             name = type(exc).__name__
             logging.getLogger(__name__).error(
                 "Collection failed for %s (%s)\n%s",
@@ -231,6 +274,10 @@ class Collector:
                 message="collection failed: " + name,
                 http_status=exc.status if isinstance(exc, HttpError) else None,
             )
+        finally:
+            disarm(alarm)
+            if alarm and previous is not None:
+                signal.signal(signal.SIGALRM, previous)
         self.bundle.source_status.append(replace(status, finished_at=max(started, now())))
 
     def run(self, documents: dict[str, DocumentConfig], only: set[str] | None = None) -> RunBundle:

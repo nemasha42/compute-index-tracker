@@ -41,5 +41,6 @@ Escalate one tier after two failed attempts. If one provider is out of quota, us
 | 04 static site | workhorse | gpt-6.2-sol | 1 | done; 138 tests; deployed and checked live |
 | 05 basis calculator + page fixes | workhorse | gpt-6.2-sol | 1 | done; 138 Python and 44 JS test cases; checked in browser |
 | Phase 3-5 adversarial review | top (high) | gpt-6.3-astra | 1 | 20 findings (reviews/phases-3-5.md) |
-| Jarvis terms check | researcher | sonnet | 1 | in progress |
-| 07 review fixes | workhorse | gpt-6.2-sol | 1 | in progress |
+| Jarvis terms check | researcher | sonnet | 1 | silent; real text at /termsandservice/page.md |
+| 07 review fixes | workhorse | gpt-6.2-sol | 1 | partial: ChatGPT usage limit (resets 2026-12-29 03:52); handed to Claude |
+| 07 review fixes (finish) | workhorse | Claude sonnet | 1 | done; all 20 fixed; 154 Python and 60 JS tests pass |

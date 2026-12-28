@@ -41,6 +41,7 @@ def parse(pages: Sequence[Page], cfg: Source, reg: Registry) -> ParseResult:
                 text,
                 service="vm",
                 plan=plan,
+                shape=" | ".join(cell.get_text(" ",strip=True) for cell in cells[1:4]),
                 label="On-demand / hr" if plan == "on_demand" else "Spot / hr",
             )
     return out

@@ -111,7 +111,8 @@ test('same parsing and evaluation for supplied and published histories',()=>{
   assert.deepEqual(pasted.points,index.points)
   const input = {type:'own',families:[],points:points(raw.map((_,i)=>3+i%5),raw)}
   const collected = evaluate(input,index,'auto')
-  assert.equal(collected.stats.he1.status,'ok')
+  assert.equal(collected.stats.he1.status,'too_few')
+  assert.equal(collected.deltas.length,13)
   assert.deepEqual(evaluate(input,{...index,id:'custom',points:pasted.points},'auto').stats,collected.stats)
 })
 
@@ -128,7 +129,7 @@ test('private rows and names never enter shared state or persistence APIs',()=>{
 
 test('index proxy is sampled on the shared Monday and Thursday grid',()=>{
   const index = {id:'published',points:points(A.index),frequency:'daily',max_age_days:3,unit:'usd_per_gpu_hour'}
-  const source = {...index,type:'proxy',families:[],points:points(A.cost)}
+  const source = {...index,id:'cost',type:'proxy',families:[],points:points(A.cost)}
   const result = evaluate(source,index,'auto')
   assert.equal(result.pairs.length,5)
   assert.equal(result.deltas.length,4)

@@ -183,6 +183,11 @@ class Ledger:
             if self._manifest(rid).run_kind in ("scheduled", "manual")
         ]
 
+    def manifest(self, rid: str) -> Manifest:
+        """The manifest of a run whose files still match it."""
+        self._check_tip(rid)
+        return self._manifest(rid)
+
     def _manifest(self, rid: str) -> Manifest:
         return Manifest.from_json(json.loads((self._path(rid) / "manifest.json").read_bytes()))
 

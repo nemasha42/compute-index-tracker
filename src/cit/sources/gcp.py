@@ -73,6 +73,7 @@ def parse(pages: Sequence[Page], cfg: Source, reg: Registry) -> ParseResult:
                     amount=text.replace(" ", ""),
                     unit="instance_hour",
                     count=gpus,
+                    shape=cells[0]+" | "+cells[2],
                     plan=plan,
                     months=months,
                     label=header.split("info")[0],

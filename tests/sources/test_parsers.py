@@ -69,6 +69,7 @@ def test_source(ident: str) -> None:
             assert row == IndexValue(
                 **common,
                 index_id=ident + suffix,
+                quality="full" if ident=="spheron-sgpi" else None,
                 point_kind="latest" if n == 3 else "history",
                 value_text=text,
                 value=Decimal(text),
@@ -97,6 +98,7 @@ def test_source(ident: str) -> None:
                 ),
                 gpu_model="h100-unspecified",
                 gpu_model_text=model,
+                machine_shape={"jarvis":"80 | 6 | 90","gcp":f"fake-{n} | GPUs: 4"}.get(ident),
                 gpu_count=count,
                 price_date=STAMP.date(),
                 statistic="min" if floor else "posted",

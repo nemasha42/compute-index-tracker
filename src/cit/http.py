@@ -30,8 +30,12 @@ class CrawlDelayTooLong(RuntimeError):
     """Publisher requires more than a minute between requests."""
 
 
-class SourceDeadlineExceeded(TimeoutError):
-    """Source time budget exhausted."""
+class SourceDeadlineExceeded(RuntimeError):
+    """Source time budget exhausted.
+
+    Not a TimeoutError: the alarm can fire inside a socket read, where httpcore would turn a
+    socket timeout into a retryable ReadTimeout.
+    """
 
 
 @dataclass(frozen=True)
@@ -55,7 +59,7 @@ class PoliteClient:
         *,
         clock: Callable[[], float] = time.monotonic,
         sleep: Callable[[float], None] = time.sleep,
-        budget_seconds: int = 180,
+        budget_seconds: float = 180,
     ):
         self.agent = os.environ.get("COLLECTOR_USER_AGENT", "price-index-collector/1.0")
         self.token = self.agent.partition("/")[0]
@@ -64,6 +68,7 @@ class PoliteClient:
         )
         self.clock = clock
         self.sleep = sleep
+        self.cooldown: dict[str, float] = {}
         self.rules: dict[str, Protego | None] = {}
         self.last: dict[str, float] = {}
         self.delays: dict[str, float] = {}
@@ -72,7 +77,7 @@ class PoliteClient:
     def close(self) -> None:
         self.client.close()
 
-    def start_source(self, budget_seconds: int = 180) -> None:
+    def start_source(self, budget_seconds: float = 180) -> None:
         if not 0 < budget_seconds <= 600:
             raise ValueError("budget_seconds")
         self.deadline = self.clock() + budget_seconds
@@ -92,17 +97,21 @@ class PoliteClient:
     def robots(self, url: httpx.URL) -> float:
         address = url.copy_with(path="/robots.txt", query=None, fragment=None)
         key = str(address)
+        if url.host and self.cooldown.get(url.host, 0) > self.clock():
+            raise RobotsDisallowed
         if key not in self.rules:
-            self.rules[key] = None
             try:
                 page = self.request(address, LIMIT, robots=True)
                 self.rules[key] = Protego.parse(page.body.decode("utf-8-sig", errors="replace"))
             except HttpError as exc:
-                if 400 <= exc.status < 500 and exc.status not in (401, 403):
-                    self.rules[key] = Protego.parse("")
+                if exc.status == 429:  # temporary: ask again once the cooldown has passed
+                    raise RobotsDisallowed from exc
+                permissive = 400 <= exc.status < 500 and exc.status not in (401, 403)
+                self.rules[key] = Protego.parse("") if permissive else None
             except (httpx.HTTPError, ResponseTooLarge, ValueError) as exc:
+                self.rules[key] = None
                 raise RobotsDisallowed from exc
-        rules = self.rules[key]
+        rules = self.rules.get(key)
         if rules is None or not rules.can_fetch(str(url), self.token):
             raise RobotsDisallowed
         delay = max(2, rules.crawl_delay(self.token) or 0)
@@ -148,6 +157,10 @@ class PoliteClient:
                             break
                         if status == 200:
                             return self.read(response, original, limit, keep)
+                        if status == 429:
+                            self.cooldown[url.host] = self.clock() + max(
+                                2**attempt, retry_after(response.headers.get("retry-after", ""))
+                            )
                         if status not in (429, 500, 502, 503, 529) or attempt == 2:
                             raise HttpError(status)
                         pause = max(
@@ -173,7 +186,7 @@ class PoliteClient:
         body = bytearray()
         pending = bytearray()
         total = 0
-        for chunk in response.iter_bytes(chunk_size=65536):
+        for chunk in response.iter_bytes():
             self.check()
             total += len(chunk)
             if total > limit:

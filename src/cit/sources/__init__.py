@@ -41,6 +41,7 @@ class ParseResult:
         provider: str | None = None,
         available: bool | None = None,
         amount: str | None = None,
+        shape: str | None = None,
         label: str | None = None,
     ) -> None:
         try:
@@ -63,6 +64,7 @@ class ParseResult:
                     service_type=service,
                     gpu_model=gpu,
                     gpu_model_text=model,
+                    machine_shape=shape,
                     gpu_count=count,
                     price_date=page.retrieved_at.date(),
                     statistic=cast(Literal["posted", "min"], stat),
@@ -91,6 +93,12 @@ class ParseResult:
             )
 
 
+def representable(value: Decimal, unit: str) -> bool:
+    if unit == "usd_per_gpu_hour":
+        return Decimal("0.01") <= value <= 200
+    return Decimal("0.000001") <= value <= 1_000_000
+
+
 def levels(
     pages: Sequence[Page],
     cfg: Source,
@@ -111,6 +119,8 @@ def levels(
             value = Decimal(text)
             if not value.is_finite() or abs(value.adjusted()) > 100:
                 raise ParseError("value")
+            if not representable(value, index.unit):
+                raise ParseError("out of range")
             values.append(
                 IndexValue(
                     source_id=cfg.id,

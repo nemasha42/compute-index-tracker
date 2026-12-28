@@ -23,3 +23,13 @@ export function twiceWeeklyDates(from,to) {
   }
   return dates
 }
+
+// Change over about 30 days, or null without a reference close to 30 days back or when the
+// publisher's basket changed in between.
+export function change30(points, latest, maxAgeDays) {
+  const target = new Date(Date.parse(latest.as_of)-30*day).toISOString().slice(0,10)
+  const [before] = alignSeries([target],points,Math.min(4,maxAgeDays))
+  if (!before) return null
+  const baskets = points.filter(p=>p.d>=before.asOf && p.d<=latest.as_of).map(p=>p.basket)
+  return new Set(baskets).size>1 ? null : {since:before.asOf, v:Number((latest.value-before.v).toFixed(6))}
+}

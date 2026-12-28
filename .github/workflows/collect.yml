@@ -35,6 +35,7 @@ jobs:
         run: python -m cit regress --json "$RUNNER_TEMP/regression.json"
       - run: python -m cit verify
       - name: Publish ledger
+        id: publish
         env:
           REGRESSION: ${{ steps.regression.outcome }}
         run: |
@@ -54,19 +55,37 @@ jobs:
             if [[ "$attempt" == 4 ]]; then
               exit 1
             fi
-            git pull --rebase origin main
+            git fetch origin main
+            if git merge-base --is-ancestor HEAD FETCH_HEAD; then
+              exit 0
+            fi
+            run=$(git diff --name-only HEAD^ HEAD -- data/ledger | grep '/manifest.json$')
+            mkdir -p "$RUNNER_TEMP/unpublished"
+            cp --parents -r "$(dirname "$run")" "$RUNNER_TEMP/unpublished"
+            git switch --discard-changes --detach FETCH_HEAD
+            python -m cit verify
+            python -m cit check-history
+            python -m cit.replay "$RUNNER_TEMP/unpublished/data/ledger"
+            rm -rf "$RUNNER_TEMP/unpublished"
+            git add -- data/ledger
+            if python -m cit regress --json "$RUNNER_TEMP/regression.json"; then
+              git add -- REPORT.md
+            else
+              echo 'failed=true' >> "$GITHUB_OUTPUT"
+            fi
+            git commit -m 'Collect public compute observations'
           done
       - id: site
         run: |
           if [[ -f .github/workflows/site.yml ]]; then
             echo 'available=true' >> "$GITHUB_OUTPUT"
           fi
-      - if: steps.regression.outcome == 'failure'
+      - if: steps.regression.outcome == 'failure' || steps.publish.outputs.failed == 'true'
         run: exit 1
 
   site:
     needs: collect
-    if: needs.collect.outputs.site == 'true'
+    if: always() && !cancelled() && needs.collect.outputs.site == 'true'
     permissions:
       contents: read
       pages: write

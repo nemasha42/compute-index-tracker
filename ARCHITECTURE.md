@@ -42,6 +42,7 @@ src/cit/
   http.py  documents.py  collect.py  normalise.py  health.py         (task 03)
   sources/<source_id>.py  one module per source                      (task 03)
   sitebuild.py            ledger -> _site/                           (task 04)
+  replay.py               re-append a run that lost the publish race (task 07)
   __main__.py             command line
 config/                   indices, sources, providers, gpu_models, documents, contracts (.toml)
 data/ledger/<year>/<run_id>/   the ledger
@@ -91,6 +92,12 @@ a correction must leave a row whose index, unit or GPU model is in the registry;
 or a change's record ids must point to an earlier snapshot of the same document. Corrections are not
 re-checked against source or provider policy, which changes over time.
 
+**A concurrent commit does not lose a run.** A run written against an old tip cannot be rebased, because
+its manifest names the previous one. When the push is rejected, `collect.yml` copies the unpublished run
+aside, checks out the new tip and runs `python -m cit.replay`, which keeps the observations and rebuilds what
+depended on history: record ids, the chain, unchanged fixings and document changes. A replay after midnight
+UTC dates latest prices to the replay's day.
+
 **Bot pushes do not start other workflows.** Pushes made with the workflow's built-in token do not trigger
 `ci.yml`, so `collect.yml` runs `verify` and `check-history` itself before pushing, and deploys the site itself.
 
@@ -108,6 +115,10 @@ It is not enough to reconstruct the new wording. CI cannot keep the new original
 site and job summary list documents needing capture and a person runs `python -m cit capture-documents`,
 which saves originals locally under `methodology/` (git-ignored). **If a document changes and is then
 withdrawn before anyone captures it, its wording is lost.** Private storage would close this gap.
+
+A first observation is reported as `first_seen`, separately from the last confirmed change. A terms page can
+answer with only a banner, so `jarvis-terms` (read as markdown) must contain a terms heading and at least 1000
+characters; otherwise monitoring shows as failed, and older banner snapshots are not used as a baseline.
 
 ## Permission to collect
 
@@ -134,11 +145,15 @@ robots.txt is checked for every request, including each redirect. We use Protego
 parser: in our test the built-in one allowed two paths that the file disallowed (rule order and wildcards).
 
 An unreadable robots.txt (401, 403 or server error) counts as a refusal, which is stricter than the standard.
+A 429 on robots.txt is a temporary refusal: nothing is cached and the host is left alone until it may be asked again.
 Committed test fixtures are small hand-made fragments with invented numbers, never saved pages.
 
 ## Failure and staleness
 
-Each source runs in its own error boundary; the run is written whatever fails. Three different things can
+Each source runs in its own error boundary; the run is written whatever fails. Each source has a time budget,
+checked on every received chunk and enforced by an alarm, and all sources together have 30 minutes, inside the
+job's 45. A failed regression does not stop the deployment: the ledger is published, the site says the
+regression is unavailable, and the workflow still fails to notify. Three different things can
 be stale and the site shows them separately:
 
 - **Collection failed**: latest attempt failed. "Stale since" is the time of the last successful one.
@@ -153,7 +168,8 @@ be stale and the site shows them separately:
 - Every price row has a `service_type`: `vm`, `serverless_gpu`, `marketplace_offer` or `other`. Series use
   `vm` and `marketplace_offer`. A serverless GPU-only charge leaves out CPU and memory, so it is stored but
   never mixed with whole-machine rentals.
-- One price per offer (source, provider, service type, GPU model, GPU count, region, term, unit) and date: a
+- One price per offer (source, provider, service type, GPU model and its listed SKU text, machine shape, GPU
+  count, region, term, statistic, currency, unit) and date: a
   price observed on the day beats a later historical backfill; within the same kind the newest run wins. A
   disagreeing report is recorded as a revision. Offers a later report does not mention stay.
 - Provider price: median of that provider's offers for the same GPU, region, term. One provider, one vote.
@@ -162,7 +178,16 @@ be stale and the site shows them separately:
   only providers with a matched offer. Otherwise a page that drops one region or breaks would look like a
   market move. Example in `tasks/01-store.md`: true change +0.05, unmatched median says -0.40.
 - Index level: for each index date, the value most recently observed; earlier different values are kept and
-  shown as restatements.
+  shown as restatements. A GPURentalPrices GRPI value counts only for a month end observed after that day;
+  month-to-date readings are stored but left out.
+- Values outside the range for their unit are rejected at collection.
+- Every row left out of price series has one reason, and the data page counts them all.
+- Indicative fixings (Spheron marks them) are shown, but changes spanning one are excluded from risk
+  statistics. Unknown quality is included.
+- Changes across ModelPriceWatch's 1 August 2026 basket expansion are excluded. An index is never used as
+  evidence about itself.
+- Source credits, licence links and the modification notice live in one table in `sitebuild.py`, used by the
+  pages and the downloads.
 - The regression's dates are the dates of scheduled and manual runs. A correction run observes nothing.
 - Real-time performance is judged point in time: each prediction uses only index values, prices and
   corrections known at the previous run, and chooses providers from that window alone. The look-back using

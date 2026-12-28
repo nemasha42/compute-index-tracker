@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import csv
 import json
+import logging
 import shutil
 import time
 import tomllib
+import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import fields
 from datetime import UTC, datetime
@@ -14,7 +16,7 @@ from typing import Any
 
 import httpx
 
-from .documents import load_documents
+from .documents import capture_name, load_documents, valid_snapshot
 from .health import health, source_health
 from .models import (
     Correction,
@@ -28,10 +30,11 @@ from .models import (
     run_time,
 )
 from .registry import Registry, load_registry
-from .series import VM_SERVICES, cell_series, index_series, provider_series
+from .series import cell_series, exclusion, index_series, provider_series, provisional
 from .store import Ledger
 
 type Row = dict[str, Any]
+log = logging.getLogger(__name__)
 
 
 def save(path: Path, **content: Any) -> None:
@@ -44,6 +47,42 @@ def number(value: Decimal | None) -> float | None:
     if value is None:
         return None
     return float(round(value, 6))
+
+
+BY = "https://creativecommons.org/licenses/by/4.0/"
+BY_NC = "https://creativecommons.org/licenses/by-nc/4.0/"
+# Source id -> (credit name, canonical link, licence, licence or terms link). Pages and
+# downloads both read this table.
+CREDITS: dict[str, tuple[str, str, str, str]] = {
+    "gpurentalprices-grpi": (
+        "GPURentalPrices",
+        "https://gpurentalprices.com/gpu-price-index",
+        "CC BY 4.0",
+        BY,
+    ),
+    "spheron-sgpi": ("Spheron", "https://www.spheron.network/gpu-price-index/", "CC BY 4.0", BY),
+    "babbage": (
+        "Babbage Index",
+        "https://www.babbageindex.com/methodology",
+        "CC BY 4.0 for data dated through 2026-12-31",
+        BY,
+    ),
+    "benchlm-token": (
+        "BenchLM Token Price Index",
+        "https://benchlm.ai/token-price-index",
+        "CC BY-NC 4.0",
+        BY_NC,
+    ),
+    "mpw-llm": (
+        "ModelPriceWatch",
+        "https://modelpricewatch.com/price-index/",
+        "Publisher terms",
+        "https://modelpricewatch.com/price-index/methodology/",
+    ),
+}
+NOTICE = "Values parsed, normalised and rounded for display. Charts and calculations are derived."
+# The publisher added models to its basket on this date; levels either side are not comparable.
+MPW_BASKET_BREAK = "2026-08-01"
 
 
 def downloads(ledger: Ledger, data: Path) -> None:
@@ -62,7 +101,9 @@ def downloads(ledger: Ledger, data: Path) -> None:
         counts[name] = 0
         with (folder / f"{name}.csv").open("w", newline="", encoding="utf8") as stream:
             writer = csv.writer(stream)
-            writer.writerow([f.name for f in fields(kind)] + ["corrected", "voided"])
+            writer.writerow(
+                [f.name for f in fields(kind)] + ["corrected", "voided", "credit", "modifications"]
+            )
             for row in ledger.read(kind, corrected=False):
                 cells = []
                 for key, value in row.to_json().items():
@@ -70,15 +111,26 @@ def downloads(ledger: Ledger, data: Path) -> None:
                         value = json.dumps(value, ensure_ascii=False, sort_keys=True)
                     if (
                         isinstance(value, str)
-                        and value.startswith(("=", "+", "-", "@", "\t", "\r"))
+                        and unicodedata.normalize("NFKC", value).startswith(
+                            ("=", "+", "-", "@", "\t", "\r", "\n")
+                        )
                         and not isinstance(getattr(row, key), Decimal)
                     ):
                         value = "'" + value
                     cells.append(value)
                 action = corrections.get(row.record_id)
-                writer.writerow([*cells, action == "replace", action == "void"])
+                credit = CREDITS.get(getattr(row, "source_id", ""))
+                writer.writerow(
+                    [
+                        *cells,
+                        action == "replace",
+                        action == "void",
+                        " | ".join(credit) if credit else "",
+                        NOTICE if credit else "",
+                    ]
+                )
                 counts[name] += 1
-    save(folder / "index.json", counts=counts)
+    save(folder / "index.json", counts=counts, credits=list(CREDITS.values()), notice=NOTICE)
 
 
 def prices(rows: list[Price], reg: Registry, data: Path, dates: list[str]) -> None:
@@ -159,7 +211,12 @@ def documents(ledger: Ledger, reg: Registry, data: Path) -> None:
         last = snapshots.get(cfg.id)
         attempt = attempts.get("doc:" + cfg.id)
         event = next((e for e in events if e.doc_id == cfg.id), None)
-        day = run_time(event.run_id).date() if event else None
+        own = [e for e in events if e.doc_id == cfg.id]
+        revision = next((e for e in own if e.change_type == "changed"), None)
+        first = next((e for e in own if e.change_type == "first_seen"), None)
+        # A first or returning text needs a local copy too, not only a revised one.
+        capturable = next((e for e in own if e.change_type != "unavailable"), None)
+        day = run_time(revision.run_id).date() if revision else None
         failed = attempt and attempt.status != "ok" and (not last or attempt.run_id >= last.run_id)
         if (
             last
@@ -167,20 +224,20 @@ def documents(ledger: Ledger, reg: Registry, data: Path) -> None:
             and (not attempt or last.run_id >= attempt.run_id)
         ):
             status = "unavailable"
-        elif failed or not last:
+        elif failed or not last or not valid_snapshot(last):
             status = "failed"
         else:
-            status = "changed" if event and event.run_id == last.run_id else "unchanged"
+            status = "changed" if revision and revision.run_id == last.run_id else "unchanged"
         needs = bool(
-            day
+            capturable
             and cfg.kind == "methodology"
             and event
             and event.change_type != "unavailable"
             and not (
                 Path("methodology")
                 / (cfg.index_id or cfg.id)
-                / str(day)
-                / ("original." + cfg.format)
+                / str(run_time(capturable.run_id).date())
+                / capture_name(cfg)
             ).is_file()
         )
         if (
@@ -207,6 +264,7 @@ def documents(ledger: Ledger, reg: Registry, data: Path) -> None:
                 else last.retrieved_at
                 if last
                 else None,
+                "first_seen": run_time(first.run_id).date() if first else None,
                 "last_changed": day,
                 "status": status,
                 "raw_sha256": last.raw_sha256 if last else None,
@@ -241,16 +299,12 @@ def documents(ledger: Ledger, reg: Registry, data: Path) -> None:
                 "terms_changed_since_review": s.id in flags,
             }
         )
-    excluded = Counter({"non_usd": 0, "unknown_term": 0, "statistic": 0, "service_type": 0})
+    excluded = Counter(
+        {"non_usd": 0, "unknown_term": 0, "statistic": 0, "service_type": 0, "unknown_rate": 0}
+    )
     for p in ledger.read(Price):
-        if p.currency != "USD":
-            excluded["non_usd"] += 1
-        elif p.commitment == "unknown":
-            excluded["unknown_term"] += 1
-        elif p.statistic not in ("posted", "median"):
-            excluded["statistic"] += 1
-        elif p.service_type not in VM_SERVICES:
-            excluded["service_type"] += 1
+        if why := exclusion(p):
+            excluded[why] += 1
     save(
         data / "health.json",
         sources=sources,
@@ -321,6 +375,9 @@ def build_site(ledger: Ledger, out: Path) -> None:
                 "collected": i.source_id is not None and reg.sources[i.source_id].enabled,
                 "not_collected_reason": i.not_collected_reason,
                 "latest": {
+                    "quality": v.quality,
+                    "provider_count": v.provider_count,
+                    "provisional": provisional(v),
                     "value_text": v.value_text,
                     "value": number(v.value),
                     "as_of": v.as_of,
@@ -342,6 +399,20 @@ def build_site(ledger: Ledger, out: Path) -> None:
                 dict(
                     d=p.as_of,
                     v=number(p.value),
+                    **(
+                        {"quality": p.quality, "provider_count": p.provider_count}
+                        if key.startswith("spheron-")
+                        else {}
+                    ),
+                    **(
+                        {
+                            "basket": "expanded"
+                            if p.as_of.isoformat() >= MPW_BASKET_BREAK
+                            else "original"
+                        }
+                        if key == "mpw-llm"
+                        else {}
+                    ),
                     **({"first": number(p.first), "restated": True} if p.restated else {}),
                 )
                 for p in points
@@ -375,7 +446,11 @@ def build_site(ledger: Ledger, out: Path) -> None:
             raise ValueError(f"missing contract sources for {c['id']}")
     save(data / "futures.json", contracts=contracts)
     downloads(ledger, data)
-    regress(ledger, reg, None, data / "regression.json")
+    try:
+        regress(ledger, reg, None, data / "regression.json")
+    except Exception:  # verified data still deploys; the collect workflow reports the failure
+        log.exception("Regression unavailable")
+        save(data / "regression.json", indices=[], status="unavailable")
 
 
 def check_site(url: str, expected: str | None) -> None:

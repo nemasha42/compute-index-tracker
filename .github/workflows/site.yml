@@ -27,7 +27,7 @@ jobs:
           python-version: '3.12'
       - run: pip install '.[analysis]'
       - run: python -m cit build-site --out _site
-      - run: python -m cit regress --no-report --json _site/data/regression.json
+      - run: test -s _site/data/regression.json
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: _site
