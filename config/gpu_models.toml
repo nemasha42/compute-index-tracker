@@ -108,3 +108,69 @@ name = "MI355X"
 vram_gb = 288
 aliases = ["MI355X"]
 
+
+[[gpu]]
+id = "t4-unspecified"
+family = "t4"
+name = "T4"
+aliases = ["T4"]
+
+[[gpu]]
+id = "l4-unspecified"
+family = "l4"
+name = "L4"
+aliases = ["L4"]
+
+[[gpu]]
+id = "a10-unspecified"
+family = "a10"
+name = "A10"
+aliases = ["A10"]
+
+[[gpu]]
+id = "a30-unspecified"
+family = "a30"
+name = "A30"
+aliases = ["A30"]
+
+[[gpu]]
+id = "mi350-unspecified"
+family = "mi350"
+name = "MI350"
+aliases = ["MI350"]
+
+[[gpu]]
+id = "rtx5090-unspecified"
+family = "rtx5090"
+name = "RTX5090"
+aliases = ["RTX5090"]
+
+[[gpu]]
+id = "rtx5080-unspecified"
+family = "rtx5080"
+name = "RTX5080"
+aliases = ["RTX5080"]
+
+[[gpu]]
+id = "rtx4090-unspecified"
+family = "rtx4090"
+name = "RTX4090"
+aliases = ["RTX4090"]
+
+[[gpu]]
+id = "rtx3090-unspecified"
+family = "rtx3090"
+name = "RTX3090"
+aliases = ["RTX3090"]
+
+[[gpu]]
+id = "basket-unspecified"
+family = "basket"
+name = "basket"
+aliases = ["basket"]
+
+[[gpu]]
+id = "token-unspecified"
+family = "token"
+name = "token"
+aliases = ["token"]

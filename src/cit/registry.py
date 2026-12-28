@@ -48,6 +48,9 @@ class Source(Model):
     enabled: bool
     needs_browser: bool
     min_rows: int
+    budget_seconds: int = 180
+    drop_providers: list[str] | None = None
+    allowed_providers: list[str] | None = None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -83,9 +86,17 @@ class Registry:
             if index is None or index.source_id != source.id:
                 raise SchemaError("index_id")
         else:
-            if row.provider_id != source.provider_id:
+            allowed = source.allowed_providers
+            if row.provider_id in (source.drop_providers or []) or (
+                row.provider_id != source.provider_id
+                if allowed is None
+                else row.provider_id not in allowed
+            ):
                 raise SchemaError("provider_id")
-            if self.providers[row.provider_id].type != row.provider_type:
+            if (
+                row.provider_id not in self.providers
+                or self.providers[row.provider_id].type != row.provider_type
+            ):
                 raise SchemaError("provider_type")
             if row.gpu_model not in self.gpu_models:
                 raise SchemaError("gpu_model")
@@ -154,6 +165,8 @@ def load_registry(config_dir: Path) -> Registry:
         elif index.source_id not in sources or sources[index.source_id].kind != "index":
             errors.append(f"{index.id}: source_id")
     for source in sources.values():
+        if source.enabled and (not source.urls or not source.terms_note.strip()):
+            errors.append(f"{source.id}: urls or terms_note")
         if source.min_rows < 1:
             errors.append(f"{source.id}: min_rows")
         if source.terms_status != "unreviewed" and source.terms_checked_on is None:
@@ -165,6 +178,10 @@ def load_registry(config_dir: Path) -> Registry:
             and source.provider_id is not None
         ):
             errors.append(f"{source.id}: provider_id")
+        if not 1 <= source.budget_seconds <= 600:
+            errors.append(f"{source.id}: budget_seconds")
+        if set(source.allowed_providers or []) - providers.keys():
+            errors.append(f"{source.id}: allowed_providers")
     if errors:
         raise ConfigError("\n".join(errors))
     return Registry(indices, sources, providers, models)

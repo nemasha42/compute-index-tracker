@@ -109,18 +109,20 @@ Collection: polymarket.com robots allows all, but the Terms of Use (https://poly
 | Bitget | B200USDT | Silicon Data (press) | 2026-09-08 | 0.001 / 10x | not reproduced (venue terms) | not reproduced (venue terms) | not reproduced (venue terms) |
 | Gate | H100_USDT | not named | 2026-09-09 | 0.001 / 10x | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) |
 | Gate | B200_USDT | not named | 2026-09-09 | 0.001 / 10x | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) |
-| OKX | H100-USDT-SWAP | Ornn 50 / Lighter 45 / own 5 | 2026-10-02 | 0.0001 / 3x | not reproduced (venue terms) | not reproduced (venue terms) | not reproduced (venue terms) |
+| OKX | H100-USDT-SWAP | not reproduced (venue terms) | 2026-10-02 (tracker) | not reproduced (venue terms) | not reproduced (venue terms) | not reproduced (venue terms) | not reproduced (venue terms) |
 | Lighter | H100 (182) | Ornn (press) | 2026-05-23 | 0.0001 / 10x | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) |
 
-- All: no expiry, funding-based (Bitget/Gate 8h). OKX position limit field 350,000 / 25%.
-- APIs: api.bitget.com/api/v2/mix/market/{tickers,contracts}; api.gateio.ws/api/v4/futures/usdt/{contracts,tickers}; www.okx.com/api/v5; mainnet.zklighter.elliot.ai/api/v1/orderBookDetails.
+- All: no expiry, funding-based (Bitget/Gate 8h).
+- OKX: only the contract's existence and listing date are given, cited to Coinperps (https://www.coinperps.com/learn/gpu-compute-perps-explained, retrieved 2026-12-28), not to OKX's API.
+- Lighter: the minimum order is 2 units and USD 10. That is not the contract size, which has not been verified.
+- APIs: api.bitget.com/api/v2/mix/market/{tickers,contracts}; api.gateio.ws/api/v4/futures/usdt/{contracts,tickers}; mainnet.zklighter.elliot.ai/api/v1/orderBookDetails.
 - Announcement: https://www.bitget.com/blog/articles/gpu-compute-perpetuals-ai-rental-prices ; https://invezz.com/news/2026/09/08/bitget-launches-h100-and-b200-gpu-compute-perpetuals/
 - Injective SICI basket perp (LO:TECH, launched 2026-10-26, 10x): https://injective.com/blog/super-intelligence-compute-index ; volume/OI not retrieved.
 - Closed: Injective Helix H100 (last trade 2026-05-12); Hyperliquid xyz/para/io H100 (API shows delisted); Squaretower (https://ccir.io/research/compute-derivatives-cftc).
 - Volume since launch: not reproduced for any venue (terms bar it or were not reviewed).
 
 ### Collection permissions
-- OKX terms (https://www.okx.com/help/okx-api-agreement) forbid publishing or redistributing market data without written consent: **do not display OKX data on the public site**.
+- OKX terms (https://www.okx.com/help/okx-api-agreement) forbid publishing or redistributing market data without written consent: **do not use its API or display its data on the public site**.
 - Bitget terms (https://www.bitget.com/support/articles/360014944032) prohibit bots and scripts that access or monitor the platform: treat as not allowed pending review.
 - Gate docs refused the request (403); terms not reviewed. Lighter terms page not readable without scripts; not reviewed. Injective terms not reviewed.
 

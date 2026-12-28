@@ -62,6 +62,7 @@ def test_screening() -> None:
 @pytest.mark.parametrize("n", [0, 1, 19])
 def test_ledger(tmp_path: Path, n: int) -> None:
     registry = load_registry(Path("config"))
+    registry.indices.clear()
     registry.indices["i"] = Index(
         id="i",
         name="GPU",

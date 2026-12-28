@@ -1,0 +1,4 @@
+source_file,location,price,gpu_count,gpu_name,spot
+gcp.csv,us-east1,16.11,4,H100,False
+gcp.csv,us-east1,16.21,4,H100,False
+gcp.csv,us-east1,16.31,4,H100,False

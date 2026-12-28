@@ -44,6 +44,16 @@ All matched unless noted.
 8. **ICE investor site.** Two files disagreed on whether it can be read; it is now treated as not reachable by script.
 9. **GetDeploying counts** (115 and 126 models) are now explained as coming from two different pages.
 
+## Adversarial review follow-up
+
+A second, adversarial review raised these points. Finding numbers are from that review.
+
+- **4, OKX data: resolved in the current files.** The index weights, contract size, tick, leverage and position limit are gone from `contracts.md` and `contracts.json`, along with the API links. The contract's existence and listing date stay, cited to the Coinperps article, which I checked. Coinperps allows short credited citations but not bulk reuse, so its other OKX figures were not copied. `indices.md` still says in words what the index is made of, credited to the same article, without weights. **Not resolved:** the old data is still in the repository history.
+- **13, Compute Desk: resolved in the documents.** General Index's website terms bar analysing its data as well as copying it (checked again on 2026-12-28). The research files now say a pasted series needs a licence that covers analysis. The calculator page still has to say this.
+- **14, Silicon Data links: resolved in the research documents.** Links are now plain citations with page title and date. **Still holding addresses:** the `manifest.json` files, kept on purpose as provenance records; `indices.json`; and the settings files `config/indices.toml` and `config/sources.toml`, which were outside this task. The web page must not turn these into links.
+- **19, number of allowed price sources: resolved in `ARCHITECTURE.md`.** The old count is gone, and `price_sources.json` is named as the only authority. Unclear or unread permission means no. The outdated task file is still open (item 1 below).
+- **22, Lighter contract size: resolved.** The size is now blank because it has not been verified. The minimum order (2 units, USD 10) is recorded in separate fields.
+
 ## Still open
 
 **Before the collector runs**
@@ -57,7 +67,7 @@ All matched unless noted.
 **For the calculator and the regression**
 
 6. **Do not estimate the hidden weights of Silicon Data, Ornn or Compute Desk indices.** Terms recorded in `indices.md` bar derived indices (Ornn) and reverse-engineering (General Index, for Compute Desk). Run the regression only on openly licensed indices unless permission is given.
-7. **Pasted series:** the page should tell users to check their own licence. Free access (30 to 90 days) is too short for a reliable result; the page should say so.
+7. **Pasted series:** the page must say that the user needs a licence covering analysis, not just access. General Index's public website terms bar analysing its data, so Compute Desk values copied from the public pages must not be used. Free access (30 to 90 days) is too short for a reliable result; the page should say so.
 8. **Thin price data:** five providers, with history starting now. Say this next to every result based on list prices.
 
 **Research gaps**
@@ -75,7 +85,7 @@ All matched unless noted.
 
 1. **Ask for written permission** to store and republish prices: Microsoft (Azure Retail Prices), Amazon (AWS Price List) and Oracle (list-price API). This would add the most useful data.
 2. **Ask Silicon Data, Ornn and Compute Desk / General Index** for permission to show their index values, even delayed. This matters most for the product.
-3. **Ask Silicon Data whether links to its pages may stay.** Its terms reportedly bar linking without consent.
+3. **Decide on the remaining Silicon Data links.** Its terms reportedly bar linking without consent. The research documents no longer link to it, but the data and settings files listed under "Adversarial review follow-up" still hold the addresses. Ask for consent or have them removed.
 4. **Decide on the repository history:** leave the old figures there, or have the history rewritten.
 5. **Confirm Google Cloud:** open its pricing page, follow the terms link at the bottom, and check nothing bars reuse.
 6. **Read Oracle's terms** in a browser: https://www.oracle.com/legal/terms/

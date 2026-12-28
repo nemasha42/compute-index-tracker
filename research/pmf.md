@@ -23,11 +23,12 @@ How sure each claim is:
 |---|---|---|
 | Silicon Data | CME GPU1 and GPU2 (filed, not trading) | Terms prohibit storing or republishing values. They also bar summaries and, as recorded, links without consent |
 | Ornn | ICE HPR and BKL (announced, not trading), Kalshi, Polymarket | Terms prohibit collection, dashboards and derived indices |
-| Compute Desk / General Index | Nodal, American Innovation Exchange (both announced); Architect AX (listed); PM MTF (trading, press only) | Unclear, leaning no. Its terms also bar reverse-engineering and building indices |
+| Compute Desk / General Index | Nodal, American Innovation Exchange (both announced); Architect AX (listed); PM MTF (trading, press only) | Unclear, leaning no. Its administrator's website terms also bar analysing the data, reverse-engineering it and building indices |
 
-The workaround is that the user pastes an index series they are licensed to see. It is read in the browser and never sent to us or stored. This has three limits:
+The workaround is that the user pastes an index series they hold a licence to analyse. Being able to see the values is not enough. It is read in the browser and never sent to us or stored. This has four limits:
 
 - **The user's licence still applies.** Pasting into a local tool is probably closer to using a spreadsheet than to republishing, but that is [judgement], and the customer licences were not read. The page should tell users to check.
+- **Compute Desk needs a licence that covers analysis.** General Index's website terms bar analysing its data, so values copied from the public pages must not be pasted in. A customer agreement may allow it; none was read.
 - **Free access is too short to give an answer.** Silicon Data shows about 30 days free, Ornn's free tier about 3 months, and Compute Desk 90 days. Three months is about 12 weekly changes. If the measured correlation is 0.2 on 12 changes, the true value could be anywhere from about -0.4 to 0.7 (my arithmetic). A useful answer needs a paid subscription, a Bloomberg terminal or permission.
 - **Compare, do not reverse-engineer.** The tool should not estimate an index's hidden weights from a pasted Silicon Data, Ornn or Compute Desk series.
 
@@ -96,7 +97,7 @@ Ranked on evidence of the problem, a buyer who can pay, the gap left by competit
 - **What:** enter a GPU mix or paste your own cost history, then see the gap to each index, how much it moves, and how much risk a hedge would have removed. "This index does not fit you" is a valid result.
 - **Evidence for:** three studies show weak agreement between H100 indices; no equivalent tool was found.
 - **Competitors:** notebooks that need Bloomberg data; spreadsheets. No finished product found.
-- **Data rights:** workable only through the pasted series. Openly licensed indices serve as a demonstration. Users without paid data get a weak answer.
+- **Data rights:** workable only through a pasted series that the user is licensed to analyse. Openly licensed indices serve as a demonstration. Users without paid data get a weak answer.
 - **Money:** free. It builds credibility and finds customers for angle 2.
 - **Confidence:** medium that the gap exists; low that many people will use it before US futures trade.
 
@@ -106,7 +107,7 @@ Ranked on evidence of the problem, a buyer who can pay, the gap left by competit
 - **Evidence for:** GPU-backed lending is large, though estimates range from USD 48bn to 232bn by definition. DRW told the CFTC that GPU collateral has no visible forward price [search]. These buyers can pay per deal.
 - **Evidence against:** no lender was found asking for such a report. Lenders care more about resale value, and one estimate says a rent hedge helps little.
 - **Competitors:** American Compute, CCIR and Silicon Data serve the same lenders on valuation. None was seen offering a neutral comparison of indices.
-- **Data rights:** the client supplies licensed data under its own agreement. Commercial use must be checked with the publisher each time; Compute Desk's administrator limits use to non-commercial.
+- **Data rights:** the client supplies licensed data under its own agreement. Commercial use must be checked with the publisher each time; for Compute Desk, the administrator's website terms allow only non-commercial use and bar analysis, so the client needs a licence covering both.
 - **Money:** the clearest route to revenue. No price has been tested.
 - **Confidence:** medium-low.
 

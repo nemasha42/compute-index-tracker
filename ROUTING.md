@@ -31,4 +31,8 @@ Escalate one tier after two failed attempts. If one provider is out of quota, us
 | 2 architecture and specs | strategist | opus | 1 | done |
 | 01 data store | workhorse | gpt-6.2-sol | 1 | done; ruff, mypy, 40 tests pass |
 | 02 regression | workhorse | gpt-6.2-sol | 1 | done; ruff, mypy, 47 tests pass |
-| 1e PMF evidence | researcher | sonnet | 1 | running |
+| 1e PMF evidence | researcher | sonnet | 1 | done |
+| 1e PMF ranking + Phase 1 review | strategist | opus | 1 | done |
+| Phase 1-2 adversarial review | top (high) | gpt-6.3-astra | 1 | 22 findings |
+| Research fixes from review | strategist | opus | 1 | done |
+| 03 collector | workhorse | gpt-6.2-sol | 1 | done; 104 tests; live dry run 10/10 sources |

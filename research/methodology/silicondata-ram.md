@@ -1,8 +1,8 @@
 # Silicon Data RAM Index
 
 - Publisher: Silicon Data
-- Methodology: https://www.silicondata.com/products/ram-index
-- Terms: https://www.silicondata.com/terms-of-use
+- Methodology: Silicon Data, "GDDR6 Spot Price Index | RAM Index" page, retrieved 2026-12-28 (no link: publisher terms)
+- Terms: Silicon Data, "Terms of Use" page, retrieved 2026-12-28 (no link: publisher terms)
 - Retrieved: 2026-12-28
 
 No summary is given because Silicon Data's terms bar modifying or distributing any part of its site content in any form without written consent.

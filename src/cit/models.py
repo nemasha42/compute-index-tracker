@@ -5,7 +5,7 @@ from dataclasses import dataclass, fields
 from datetime import UTC, date, datetime
 from decimal import ROUND_HALF_EVEN, Decimal, InvalidOperation, localcontext
 from types import UnionType
-from typing import Any, Literal, Self, get_args, get_origin, get_type_hints
+from typing import Any, Literal, Self, Union, get_args, get_origin, get_type_hints
 
 
 class SchemaError(ValueError):
@@ -50,7 +50,7 @@ def decode(kind: Any, value: Any, key: str) -> Any:
     if hasattr(kind, "__value__"):
         kind = kind.__value__
     origin, args = get_origin(kind), get_args(kind)
-    if origin is UnionType:
+    if origin in (UnionType, Union):
         if get_origin(args[1]) is Literal and value in get_args(args[1]):
             return value
         if value is None:
@@ -153,8 +153,16 @@ class IndexValue(Observation):
 def usd_per_gpu_hour(
     price: Decimal, currency: str, unit: str, gpu_count: int, term_months: int | None
 ) -> Decimal | None:
+    if unit == "instance_unknown" and gpu_count >= 1 and term_months is None:
+        return None
     scope, _, period = unit.partition("_")
-    if scope not in ("gpu", "instance") or period not in ("minute", "hour", "month", "term"):
+    if scope not in ("gpu", "instance") or period not in (
+        "second",
+        "minute",
+        "hour",
+        "month",
+        "term",
+    ):
         raise SchemaError("price_unit")
     if gpu_count < 1:
         raise SchemaError("gpu_count")
@@ -171,7 +179,7 @@ def usd_per_gpu_hour(
         ctx.prec = max(
             28, len(price.as_tuple().digits) + len(str(divisor)) + 12, price.adjusted() + 12
         )
-        return (price * (60 if period == "minute" else 1) / divisor).quantize(
+        return (price * {"second": 3600, "minute": 60}.get(period, 1) / divisor).quantize(
             Decimal("0.000001"), rounding=ROUND_HALF_EVEN
         )
 

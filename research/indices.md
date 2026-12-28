@@ -48,11 +48,11 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 - Unit: USD/GPU-hour
 - Frequency: daily
 - Coverage: H100, H200, A100, B200, B300, MI300X (hyperscaler series for H100, A100)
-- Public URL: https://www.silicondata.com/products/silicon-index/methodology
+- Public page: Silicon Data, "GPU Rental Index Methodology" page, retrieved 2026-12-28 (no link: publisher terms)
 - Delivery: static HTML tables
 - robots.txt: allows all
 - Terms verdict: prohibited
-- Terms URL: https://www.silicondata.com/terms-of-use
+- Terms page: Silicon Data, "Terms of Use" page, retrieved 2026-12-28 (no link: publisher terms)
 - Relevant terms: No copying, distributing, posting or linking without written consent; no storage of content in a database or retrieval system without consent; personal non-commercial download only. Collect: no. Republish: no.
 - History: about 30 days public; full history paid (17 series)
 - Latest seen: not reproduced (publisher terms)
@@ -66,11 +66,11 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 - Unit: USD/Mtok
 - Frequency: daily
 - Coverage: not GPU-specific
-- Public URL: https://www.silicondata.com/products/silicon-index/llm-token-expenditure-index
+- Public page: Silicon Data, "LLM Token Expenditure Index (SDLLMTK)" page, retrieved 2026-12-28 (no link: publisher terms)
 - Delivery: static HTML
 - robots.txt: allows all
 - Terms verdict: prohibited
-- Terms URL: https://www.silicondata.com/terms-of-use
+- Terms page: Silicon Data, "Terms of Use" page, retrieved 2026-12-28 (no link: publisher terms)
 - Relevant terms: No copying, distributing, posting or linking without written consent; no storage of content in a database or retrieval system without consent; personal non-commercial download only. Collect: no. Republish: no.
 - History: about 30 days public
 - Latest seen: not reproduced (publisher terms)
@@ -84,11 +84,11 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 - Unit: USD/GB
 - Frequency: daily 16:00 UTC
 - Coverage: GDDR6 memory
-- Public URL: https://www.silicondata.com/products/ram-index
+- Public page: Silicon Data, "GDDR6 Spot Price Index | RAM Index" page, retrieved 2026-12-28 (no link: publisher terms)
 - Delivery: static HTML
 - robots.txt: allows all
 - Terms verdict: prohibited
-- Terms URL: https://www.silicondata.com/terms-of-use
+- Terms page: Silicon Data, "Terms of Use" page, retrieved 2026-12-28 (no link: publisher terms)
 - Relevant terms: No copying, distributing, posting or linking without written consent; no storage of content in a database or retrieval system without consent; personal non-commercial download only. Collect: no. Republish: no.
 - History: about 30 days public
 - Latest seen: not reproduced (publisher terms)
@@ -143,7 +143,7 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 - robots.txt: allows (sitemap only)
 - Terms verdict: unclear
 - Terms URL: https://www.general-index.com/terms-conditions
-- Relevant terms: Compute Desk has no terms page. General Index terms limit GX data to personal non-commercial use and ban copying, downloading, creating indices and reverse-engineering. Collect: unclear, leaning no. Republish: no without permission.
+- Relevant terms: Compute Desk has no terms page. General Index terms limit GX data to personal non-commercial use and ban copying, downloading, creating indices, reverse-engineering and analysing GX data. Even private analysis therefore needs a licence that covers it. Collect: unclear, leaning no. Republish: no without permission.
 - History: 90 days shown; series start 2024-04-01 (H100) to 2025-11-03 (B300)
 - Latest seen: not reproduced (publisher terms)
 - Collection notes: Per-GPU pages at /indexes/<h100|h200|b200|b300>. Treat as not collectable until permission is given.
@@ -492,7 +492,7 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 2. Silicon Data: ask in writing for consent or a data licence covering storage and republication.
 3. Ornn: ask data@ornn.com for written consent. Decide whether to delete the local Ornn originals, and whether consent can be obtained to publish a methodology summary (full drafts are kept locally in logs/).
 4. SemiAnalysis: ask for written permission.
-5. Compute Desk and General Index: ask for permission to collect and republish DESK values.
+5. Compute Desk and General Index: ask for permission to collect, analyse and republish DESK values. Also ask whether their customer licences cover analysis such as basis and hedge calculations.
 6. AIMultiple and ComputingPower.org: ask for written permission if their values are wanted.
 7. BenchLM: buy a commercial licence if the tracker is or becomes commercial.
 8. Babbage: after 2026-12-31, re-read the licence or ask the publisher before storing newer data.

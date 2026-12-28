@@ -1,1 +1,239 @@
-# Reviewed providers for the collector.
+[[provider]]
+id = "clore"
+name = "Clore.ai marketplace"
+type = "marketplace"
+homepage_url = "https://api.clore.ai/"
+
+[[provider]]
+id = "cirrascale"
+name = "Cirrascale"
+type = "neocloud"
+homepage_url = "https://www.cirrascale.com/"
+
+[[provider]]
+id = "modal"
+name = "Modal (serverless)"
+type = "neocloud"
+homepage_url = "https://modal.com/"
+
+[[provider]]
+id = "jarvis"
+name = "Jarvislabs"
+type = "neocloud"
+homepage_url = "https://jarvislabs.ai/"
+
+[[provider]]
+id = "gcp"
+name = "Google Cloud pricing pages"
+type = "hyperscaler"
+homepage_url = "https://cloud.google.com/"
+
+[[provider]]
+id = "gpuhunt"
+name = "dstack gpuhunt catalog"
+type = "other"
+homepage_url = "https://dstack-gpu-pricing.s3.amazonaws.com/"
+
+[[provider]]
+id = "azure"
+name = "Microsoft Azure"
+type = "hyperscaler"
+homepage_url = "https://prices.azure.com/"
+
+[[provider]]
+id = "aws"
+name = "Amazon EC2 Price List (bulk)"
+type = "hyperscaler"
+homepage_url = "https://pricing.us-east-1.amazonaws.com/"
+
+[[provider]]
+id = "oracle"
+name = "Oracle Cloud list-price API"
+type = "hyperscaler"
+homepage_url = "https://apexapps.oracle.com/"
+
+[[provider]]
+id = "verda"
+name = "Verda (ex DataCrunch)"
+type = "neocloud"
+homepage_url = "https://api.verda.com/"
+
+[[provider]]
+id = "ovh"
+name = "OVHcloud public order catalog"
+type = "neocloud"
+homepage_url = "https://eu.api.ovh.com/"
+
+[[provider]]
+id = "scaleway"
+name = "Scaleway product catalog API"
+type = "neocloud"
+homepage_url = "https://api.scaleway.com/"
+
+[[provider]]
+id = "akash"
+name = "Akash Network GPU prices"
+type = "marketplace"
+homepage_url = "https://console-api.akash.network/"
+
+[[provider]]
+id = "linode"
+name = "Akamai/Linode types API"
+type = "neocloud"
+homepage_url = "https://api.linode.com/"
+
+[[provider]]
+id = "vultr"
+name = "Vultr plans API"
+type = "neocloud"
+homepage_url = "https://api.vultr.com/"
+
+[[provider]]
+id = "lambda"
+name = "Lambda"
+type = "neocloud"
+homepage_url = "https://lambda.com/"
+
+[[provider]]
+id = "coreweave"
+name = "CoreWeave"
+type = "neocloud"
+homepage_url = "https://www.coreweave.com/"
+
+[[provider]]
+id = "crusoe"
+name = "Crusoe"
+type = "neocloud"
+homepage_url = "https://www.crusoe.ai/"
+
+[[provider]]
+id = "nebius"
+name = "Nebius"
+type = "neocloud"
+homepage_url = "https://nebius.com/"
+
+[[provider]]
+id = "together"
+name = "Together AI"
+type = "neocloud"
+homepage_url = "https://www.together.ai/"
+
+[[provider]]
+id = "hyperstack"
+name = "Hyperstack"
+type = "neocloud"
+homepage_url = "https://www.hyperstack.cloud/"
+
+[[provider]]
+id = "digitalocean"
+name = "DigitalOcean GPU Droplets"
+type = "neocloud"
+homepage_url = "https://www.digitalocean.com/"
+
+[[provider]]
+id = "paperspace"
+name = "Paperspace (DigitalOcean)"
+type = "neocloud"
+homepage_url = "https://www.paperspace.com/"
+
+[[provider]]
+id = "latitude"
+name = "Latitude.sh"
+type = "neocloud"
+homepage_url = "https://www.latitude.sh/"
+
+[[provider]]
+id = "civo"
+name = "Civo"
+type = "neocloud"
+homepage_url = "https://www.civo.com/"
+
+[[provider]]
+id = "hotaisle"
+name = "Hot Aisle"
+type = "neocloud"
+homepage_url = "https://hotaisle.xyz/"
+
+[[provider]]
+id = "salad"
+name = "Salad"
+type = "marketplace"
+homepage_url = "https://salad.com/"
+
+[[provider]]
+id = "primeintellect"
+name = "Prime Intellect home page"
+type = "other"
+homepage_url = "https://www.primeintellect.ai/"
+
+[[provider]]
+id = "sesterce"
+name = "Sesterce compute list"
+type = "other"
+homepage_url = "https://cloud.sesterce.com/"
+
+[[provider]]
+id = "skypilot"
+name = "SkyPilot catalog"
+type = "other"
+homepage_url = "https://raw.githubusercontent.com/"
+
+[[provider]]
+id = "vast"
+name = "Vast.ai"
+type = "marketplace"
+homepage_url = "https://console.vast.ai/"
+
+[[provider]]
+id = "runpod"
+name = "RunPod"
+type = "marketplace"
+homepage_url = "https://www.runpod.io/"
+
+[[provider]]
+id = "shadeform"
+name = "Shadeform"
+type = "other"
+homepage_url = "https://api.shadeform.ai/"
+
+[[provider]]
+id = "voltagepark"
+name = "Voltage Park (Lightning AI)"
+type = "neocloud"
+homepage_url = "https://voltagepark.com/"
+
+[[provider]]
+id = "lightning"
+name = "Lightning AI"
+type = "neocloud"
+homepage_url = "https://lightning.ai/"
+
+[[provider]]
+id = "cloudrift"
+name = "CloudRift"
+type = "neocloud"
+homepage_url = "https://www.cloudrift.ai/"
+
+[[provider]]
+id = "massedcompute"
+name = "Massed Compute"
+type = "neocloud"
+homepage_url = "https://vm.massedcompute.com/"
+
+[[provider]]
+id = "northflank"
+name = "Northflank"
+type = "neocloud"
+homepage_url = "https://northflank.com/"
+
+[[provider]]
+id = "thunder"
+name = "Thunder Compute"
+type = "neocloud"
+homepage_url = "https://api.thundercompute.com:8443/"
+
+[[provider]]
+id = "tensorwave"
+name = "TensorWave"
+type = "neocloud"
+homepage_url = "https://tensorwave.com/"

@@ -115,9 +115,11 @@ Each source has a `terms_status`, set by a person or research agent who read the
 | `unreviewed` | nobody has read them, or they could not be read | no |
 
 Anything behind a login, key or paywall is `prohibits`. The gate is in the collector, not in each parser.
-Applied to the price research, this gives 2 `permits` and 17 `silent` sources to collect; `tasks/03-collector.md`
-lists them. `silent` is a judgement from a keyword search, not permission: the owner can switch any source off
-in `config/sources.toml`.
+For price sources, `research/price_sources.json` is the only authority on what may be collected: each entry has
+a `collect` decision and a reason, from the terms reading of 2026-12-28. No other file, including task files,
+overrides it. Ambiguous, unread or missing permission means no. `silent` is a judgement from reading the terms,
+not permission: the owner can switch any source off in `config/sources.toml`, but switching one on there does
+not make it allowed.
 
 Terms pages are hashed like methodology pages; a change raises a "terms changed since review" flag, and does
 not switch the source off, because page hashes also change for trivial reasons.

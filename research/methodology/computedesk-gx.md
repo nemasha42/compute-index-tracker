@@ -1,6 +1,6 @@
 # Compute Desk / General Index 1-year reserved GPU indices (DESKH100, H200, B200, B300)
 
-**Rights warning:** No Compute Desk terms of use were found. The values are labelled 'GX official' and General Index terms restrict GX data to personal non-commercial use.
+**Rights warning:** No Compute Desk terms of use were found. The values are labelled 'GX official' and General Index terms restrict GX data to personal non-commercial use and bar analysing it. Using the values in a calculation needs a licence that covers analysis.
 
 Retrieved 2026-12-28. Summary in our own words.
 

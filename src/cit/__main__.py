@@ -13,6 +13,11 @@ from .store import Ledger, RunBundle
 def main() -> int:
     parser = argparse.ArgumentParser(prog="cit")
     commands = parser.add_subparsers(required=True, dest="command")
+    collect = commands.add_parser("collect")
+    collect.add_argument("--dry-run", action="store_true")
+    collect.add_argument("--only", nargs="+")
+    collect.add_argument("--run-kind", choices=["scheduled", "manual"], default="manual")
+    commands.add_parser("capture-documents").add_argument("--id")
     commands.add_parser("verify")
     commands.add_parser("check-history").add_argument("--before")
     regression = commands.add_parser("regress")
@@ -29,6 +34,15 @@ def main() -> int:
     root = Path("data/ledger")
     ledger = Ledger(root)
     args = parser.parse_args()
+    if args.command in ("collect", "capture-documents"):
+        from .collect import command
+
+        try:
+            if args.command == "capture-documents":
+                return command(root, capture_docs=True, doc_id=args.id)
+            return command(root, dry_run=args.dry_run, only=args.only, run_kind=args.run_kind)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
     if args.command == "regress":
         from .registry import load_registry
         from .regression import regress
