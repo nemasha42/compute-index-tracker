@@ -1,0 +1,876 @@
+[
+ {
+  "venue": "CME Group (NYMEX)",
+  "ticker": "GPU1",
+  "name": "Silicon Data H100 Rental Index Futures",
+  "underlying_index": "SD-H100 on-demand, United States (Silicon Data)",
+  "status": "filed (approval pending; CFTC review extended to 2027-01-08; launch date not set)",
+  "status_date": "2026-11-04",
+  "contract_size": "730 GPU-hours",
+  "settlement_rule": "Cash. Arithmetic average of SD on-demand settlement prices for each Business Day of the contract month.",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://www.cftc.gov/filings/ptc/ptc08112615405.pdf",
+   "https://www.cftc.gov/filings/documents/2026/orgdcmnymexvolexten261105.pdf",
+   "https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizationProducts/62544"
+  ]
+ },
+ {
+  "venue": "CME Group (NYMEX)",
+  "ticker": "GPU2",
+  "name": "Silicon Data B200 Rental Index Futures",
+  "underlying_index": "SD-B200 on-demand, United States (Silicon Data)",
+  "status": "filed (approval pending; CFTC review extended to 2027-01-08; launch date not set)",
+  "status_date": "2026-11-04",
+  "contract_size": "730 GPU-hours",
+  "settlement_rule": "Cash. Arithmetic average of SD on-demand settlement prices for each Business Day of the contract month.",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://www.cftc.gov/filings/ptc/ptc08112615405.pdf",
+   "https://www.cftc.gov/filings/documents/2026/orgdcmnymexvolexten261105.pdf",
+   "https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizationProducts/62545"
+  ]
+ },
+ {
+  "venue": "ICE Futures U.S.",
+  "ticker": "HPR",
+  "name": "OCPI H100 compute future",
+  "underlying_index": "Ornn OCPI H100",
+  "status": "announced (exchange notice; comment period; no listing date)",
+  "status_date": "2026-09-29",
+  "contract_size": "Number of hours in the contract month",
+  "settlement_rule": "Cash. Average of the daily prices on OCPI H100 for the contract month.",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_Exchange_Notice_ORNN_Compute_4Q2026_20260929.pdf"
+  ]
+ },
+ {
+  "venue": "ICE Futures U.S.",
+  "ticker": "BKL",
+  "name": "OCPI B200 compute future",
+  "underlying_index": "Ornn OCPI B200",
+  "status": "announced (exchange notice; comment period; no listing date)",
+  "status_date": "2026-09-29",
+  "contract_size": "Number of hours in the contract month",
+  "settlement_rule": "Cash. Average of the daily prices on OCPI B200 for the contract month.",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://www.ice.com/publicdocs/futures_us/exchange_notices/ICE_Futures_US_Exchange_Notice_ORNN_Compute_4Q2026_20260929.pdf"
+  ]
+ },
+ {
+  "venue": "ICE",
+  "ticker": null,
+  "name": "NATIVX energy-normalized compute futures",
+  "underlying_index": "NATIVX COIL",
+  "status": "announced",
+  "status_date": "2026-07-01",
+  "contract_size": null,
+  "settlement_rule": "Cash, USD; averaging window not found",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://ir.theice.com/press/news-details/2026/ICE-and-NATIVX-to-Launch-Energy-Normalized-Compute-Futures-Contracts/default.aspx"
+  ]
+ },
+ {
+  "venue": "Nodal Exchange",
+  "ticker": null,
+  "name": "Compute Desk GPU futures (Hopper, Blackwell)",
+  "underlying_index": "Compute Desk daily blended GPU indexes",
+  "status": "announced",
+  "status_date": "2026-09-03",
+  "contract_size": null,
+  "settlement_rule": "Financial settlement against daily blended index; averaging window not found",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://www.nodalexchange.com/wp-content/uploads/Nodal-Exchange-and-Compute-Desk-to-launch-Compute-Futures-Contracts-Sep-3-2026.pdf"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-H100-2026-SEP",
+  "name": "H100 dated future 2026-SEP",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; expiry month has passed or is ending; current state not verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-H100-2026-DEC",
+  "name": "H100 dated future 2026-DEC",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; expiry month has passed or is ending; current state not verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-H100-2027-MAR",
+  "name": "H100 dated future 2027-MAR",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; trading not independently verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-H200-2026-SEP",
+  "name": "H200 dated future 2026-SEP",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; expiry month has passed or is ending; current state not verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-H200-2026-DEC",
+  "name": "H200 dated future 2026-DEC",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; expiry month has passed or is ending; current state not verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-H200-2027-MAR",
+  "name": "H200 dated future 2027-MAR",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; trading not independently verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-B200-2026-SEP",
+  "name": "B200 dated future 2026-SEP",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; expiry month has passed or is ending; current state not verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-B200-2026-DEC",
+  "name": "B200 dated future 2026-DEC",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; expiry month has passed or is ending; current state not verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-B200-2027-MAR",
+  "name": "B200 dated future 2027-MAR",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; trading not independently verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-B300-2026-SEP",
+  "name": "B300 dated future 2026-SEP",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; expiry month has passed or is ending; current state not verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-B300-2026-DEC",
+  "name": "B300 dated future 2026-DEC",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; expiry month has passed or is ending; current state not verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "Architect AX (Bermuda)",
+  "ticker": "NVDA-B300-2027-MAR",
+  "name": "B300 dated future 2027-MAR",
+  "underlying_index": "Compute Desk index (exact series not found)",
+  "status": "listed on products page; trading not independently verified",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Cash. Official index price on the expiration date (generic AX dated-futures rule; no averaging).",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://architect.co/international/products/",
+   "https://docs.architect.exchange/guides/funding-settlement/dated-futures.md"
+  ]
+ },
+ {
+  "venue": "American Innovation Exchange (Architect)",
+  "ticker": null,
+  "name": "US compute futures",
+  "underlying_index": "Compute Desk indexes",
+  "status": "announced (no product filing found)",
+  "status_date": "2026-05-28",
+  "contract_size": null,
+  "settlement_rule": "not found",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://www.prnewswire.com/news-releases/architect-financial-technologies-to-launch-us-futures-exchange-for-compute-and-ai-commodities-following-dcm-acquisition-302784564.html"
+  ]
+ },
+ {
+  "venue": "PM MTF (Perpetuals.com, EU MTF)",
+  "ticker": null,
+  "name": "GPU compute futures",
+  "underlying_index": "Compute Desk DESK indexes, US 1-year reserved",
+  "status": "trading (press release only)",
+  "status_date": "2026-12-03",
+  "contract_size": null,
+  "settlement_rule": "Cash; averaging window not found",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://www.financialcontent.com/article/accwirecq-2026-12-3-perpetualscom-and-compute-desk-bring-benchmark-settled-gpu-compute-futures-to-an-eu-regulated-trading-venue"
+  ]
+ },
+ {
+  "venue": "Kalshi",
+  "ticker": "KXA100MS / KXA100MAX (also W, WS, Q, MON)",
+  "name": "A100 compute price event contracts",
+  "underlying_index": "Ornn",
+  "status": "no open market in public API (MS and MAX markets closed 2026-12-07)",
+  "status_date": "2026-12-07",
+  "contract_size": "$1 notional per binary contract",
+  "settlement_rule": "Binary. Monthly-average markets: arithmetic mean of hourly Ornn values in the month, 2 dp. MON markets: value on the stated day.",
+  "volume": "46041 contracts (lifetime, MS+MAX series only)",
+  "open_interest": 0,
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://api.elections.kalshi.com/trade-api/v2/series",
+   "https://assets.kalshi.com/contract_terms/GPUMON.pdf",
+   "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "https://assets.kalshi.com/contract_terms/GPUAVGA.pdf"
+  ]
+ },
+ {
+  "venue": "Kalshi",
+  "ticker": "KXB200MS / KXB200MAX (also W, WS, Q, MON)",
+  "name": "B200 compute price event contracts",
+  "underlying_index": "Ornn",
+  "status": "no open market in public API (MS and MAX markets closed 2026-12-07)",
+  "status_date": "2026-12-07",
+  "contract_size": "$1 notional per binary contract",
+  "settlement_rule": "Binary. Monthly-average markets: arithmetic mean of hourly Ornn values in the month, 2 dp. MON markets: value on the stated day.",
+  "volume": "206789 contracts (lifetime, MS+MAX series only)",
+  "open_interest": 0,
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://api.elections.kalshi.com/trade-api/v2/series",
+   "https://assets.kalshi.com/contract_terms/GPUMON.pdf",
+   "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "https://assets.kalshi.com/contract_terms/GPUAVGA.pdf"
+  ]
+ },
+ {
+  "venue": "Kalshi",
+  "ticker": "KXH100MS / KXH100MAX (also W, WS, Q, MON)",
+  "name": "H100 compute price event contracts",
+  "underlying_index": "Ornn",
+  "status": "no open market in public API (MS and MAX markets closed 2026-12-07)",
+  "status_date": "2026-12-07",
+  "contract_size": "$1 notional per binary contract",
+  "settlement_rule": "Binary. Monthly-average markets: arithmetic mean of hourly Ornn values in the month, 2 dp. MON markets: value on the stated day.",
+  "volume": "98661 contracts (lifetime, MS+MAX series only)",
+  "open_interest": 0,
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://api.elections.kalshi.com/trade-api/v2/series",
+   "https://assets.kalshi.com/contract_terms/GPUMON.pdf",
+   "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "https://assets.kalshi.com/contract_terms/GPUAVGA.pdf"
+  ]
+ },
+ {
+  "venue": "Kalshi",
+  "ticker": "KXH200MS / KXH200MAX (also W, WS, Q, MON)",
+  "name": "H200 compute price event contracts",
+  "underlying_index": "Ornn",
+  "status": "no open market in public API (MS and MAX markets closed 2026-12-07)",
+  "status_date": "2026-12-07",
+  "contract_size": "$1 notional per binary contract",
+  "settlement_rule": "Binary. Monthly-average markets: arithmetic mean of hourly Ornn values in the month, 2 dp. MON markets: value on the stated day.",
+  "volume": "207250 contracts (lifetime, MS+MAX series only)",
+  "open_interest": 0,
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://api.elections.kalshi.com/trade-api/v2/series",
+   "https://assets.kalshi.com/contract_terms/GPUMON.pdf",
+   "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "https://assets.kalshi.com/contract_terms/GPUAVGA.pdf"
+  ]
+ },
+ {
+  "venue": "Kalshi",
+  "ticker": "KXRTX5090MS / KXRTX5090MAX (also W, WS, Q, MON)",
+  "name": "RTX5090 compute price event contracts",
+  "underlying_index": "Ornn",
+  "status": "no open market in public API (MS and MAX markets closed 2026-12-07)",
+  "status_date": "2026-12-07",
+  "contract_size": "$1 notional per binary contract",
+  "settlement_rule": "Binary. Monthly-average markets: arithmetic mean of hourly Ornn values in the month, 2 dp. MON markets: value on the stated day.",
+  "volume": "268976 contracts (lifetime, MS+MAX series only)",
+  "open_interest": 0,
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://api.elections.kalshi.com/trade-api/v2/series",
+   "https://assets.kalshi.com/contract_terms/GPUMON.pdf",
+   "https://assets.kalshi.com/contract_terms/INDEXVALUE.pdf",
+   "https://assets.kalshi.com/contract_terms/GPUAVGA.pdf"
+  ]
+ },
+ {
+  "venue": "Kalshi",
+  "ticker": "KXDDR5{WS,MS,EWS,EMS}",
+  "name": "DDR5 memory price event contracts",
+  "underlying_index": "Ornn (DDR5)",
+  "status": "no open market in public API",
+  "status_date": "2026-12-07",
+  "contract_size": "$1 notional per binary contract",
+  "settlement_rule": "Binary on index value; per series rules",
+  "volume": "76234 contracts (lifetime, DDR5 MS, EMS, EWS)",
+  "open_interest": 0,
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://api.elections.kalshi.com/trade-api/v2/series"
+  ]
+ },
+ {
+  "venue": "Kalshi",
+  "ticker": "KX{ANTH,OPEN,GOOG,DEEP}TOKEN{D,M}",
+  "name": "LLM token price event contracts",
+  "underlying_index": "Ornn token price index",
+  "status": "series defined; no open market found for GPU series; token series state not separately verified",
+  "status_date": "2026-12-28",
+  "contract_size": "$1 notional per binary contract",
+  "settlement_rule": "Binary on daily settled value; monthly variants per series terms",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://api.elections.kalshi.com/trade-api/v2/series",
+   "https://assets.kalshi.com/contract_terms/TOKENS.pdf"
+  ]
+ },
+ {
+  "venue": "Polymarket (international)",
+  "ticker": null,
+  "name": "H100 monthly average rental price (8 active events, Dec 2026 to Dec 2028)",
+  "underlying_index": "Ornn OCPI H100",
+  "status": "trading",
+  "status_date": "2026-11-25",
+  "contract_size": "$1 binary share",
+  "settlement_rule": "Binary strikes. Arithmetic mean of finalized daily Ornn OCPI values dated in the month, rounded to cent.",
+  "volume": "USD 17358477",
+  "open_interest": "USD 854017",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
+  ]
+ },
+ {
+  "venue": "Polymarket (international)",
+  "ticker": null,
+  "name": "H200 monthly average rental price (8 active events, Dec 2026 to Dec 2028)",
+  "underlying_index": "Ornn OCPI H200",
+  "status": "trading",
+  "status_date": "2026-11-25",
+  "contract_size": "$1 binary share",
+  "settlement_rule": "Binary strikes. Arithmetic mean of finalized daily Ornn OCPI values dated in the month, rounded to cent.",
+  "volume": "USD 10391505",
+  "open_interest": "USD 513452",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
+  ]
+ },
+ {
+  "venue": "Polymarket (international)",
+  "ticker": null,
+  "name": "B200 monthly average rental price (8 active events, Dec 2026 to Dec 2028)",
+  "underlying_index": "Ornn OCPI B200",
+  "status": "trading",
+  "status_date": "2026-11-25",
+  "contract_size": "$1 binary share",
+  "settlement_rule": "Binary strikes. Arithmetic mean of finalized daily Ornn OCPI values dated in the month, rounded to cent.",
+  "volume": "USD 13502331",
+  "open_interest": "USD 895585",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
+  ]
+ },
+ {
+  "venue": "Polymarket (international)",
+  "ticker": null,
+  "name": "B300 monthly average rental price (8 active events, Dec 2026 to Dec 2028)",
+  "underlying_index": "Ornn OCPI B300",
+  "status": "trading",
+  "status_date": "2026-11-25",
+  "contract_size": "$1 binary share",
+  "settlement_rule": "Binary strikes. Arithmetic mean of finalized daily Ornn OCPI values dated in the month, rounded to cent.",
+  "volume": "USD 11547528",
+  "open_interest": "USD 891428",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
+  ]
+ },
+ {
+  "venue": "Polymarket (international)",
+  "ticker": null,
+  "name": "A100 end-of-period and hit-in-2026 events (1)",
+  "underlying_index": "Ornn A100",
+  "status": "trading",
+  "status_date": null,
+  "contract_size": "$1 binary share",
+  "settlement_rule": "Binary. End-of events: finalized daily Ornn value on the date; hit-in events: see market rules.",
+  "volume": "USD 48708",
+  "open_interest": "USD 4942",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
+  ]
+ },
+ {
+  "venue": "Polymarket (international)",
+  "ticker": null,
+  "name": "H100 end-of-period and hit-in-2026 events (3)",
+  "underlying_index": "Ornn H100",
+  "status": "trading",
+  "status_date": null,
+  "contract_size": "$1 binary share",
+  "settlement_rule": "Binary. End-of events: finalized daily Ornn value on the date; hit-in events: see market rules.",
+  "volume": "USD 205341",
+  "open_interest": "USD 16592",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
+  ]
+ },
+ {
+  "venue": "Polymarket (international)",
+  "ticker": null,
+  "name": "H200 end-of-period and hit-in-2026 events (3)",
+  "underlying_index": "Ornn H200",
+  "status": "trading",
+  "status_date": null,
+  "contract_size": "$1 binary share",
+  "settlement_rule": "Binary. End-of events: finalized daily Ornn value on the date; hit-in events: see market rules.",
+  "volume": "USD 215334",
+  "open_interest": "USD 17279",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
+  ]
+ },
+ {
+  "venue": "Polymarket (international)",
+  "ticker": null,
+  "name": "B200 end-of-period and hit-in-2026 events (3)",
+  "underlying_index": "Ornn B200",
+  "status": "trading",
+  "status_date": null,
+  "contract_size": "$1 binary share",
+  "settlement_rule": "Binary. End-of events: finalized daily Ornn value on the date; hit-in events: see market rules.",
+  "volume": "USD 273177",
+  "open_interest": "USD 22567",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
+  ]
+ },
+ {
+  "venue": "Polymarket (international)",
+  "ticker": null,
+  "name": "RTX PRO 6000 end-of-period and hit-in-2026 events (1)",
+  "underlying_index": "Ornn RTX PRO 6000",
+  "status": "trading",
+  "status_date": null,
+  "contract_size": "$1 binary share",
+  "settlement_rule": "Binary. End-of events: finalized daily Ornn value on the date; hit-in events: see market rules.",
+  "volume": "USD 38285",
+  "open_interest": "USD 4005",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://gamma-api.polymarket.com/public-search?q=GPU%20rental&limit_per_type=50&events_status=active"
+  ]
+ },
+ {
+  "venue": "Polymarket Perps",
+  "ticker": "H100-USD",
+  "name": "H100 compute perpetual",
+  "underlying_index": "Ornn H100, 24h mean of hourly prints",
+  "status": "trading",
+  "status_date": "2026-11-26",
+  "contract_size": "1 GPU-hour",
+  "settlement_rule": "Perpetual; hourly funding against 24h mean index",
+  "volume": null,
+  "open_interest": "USD 32000 (press tracker)",
+  "as_of": "2026-12-07",
+  "source_urls": [
+   "https://docs.polymarket.com/perps/learn-about-trading/markets/compute.md",
+   "https://www.coinperps.com/learn/gpu-compute-perps-explained"
+  ]
+ },
+ {
+  "venue": "Polymarket Perps",
+  "ticker": "B200-USD",
+  "name": "B200 compute perpetual",
+  "underlying_index": "Ornn B200, 24h mean of hourly prints",
+  "status": "trading per tracker; venue doc still says planned for 2026-11-27",
+  "status_date": "2026-12-28",
+  "contract_size": "1 GPU-hour",
+  "settlement_rule": "Perpetual; hourly funding against 24h mean index",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://docs.polymarket.com/perps/learn-about-trading/markets/compute.md",
+   "https://www.coinperps.com/learn/gpu-compute-perps-explained"
+  ]
+ },
+ {
+  "venue": "Polymarket Perps",
+  "ticker": "B300-USD",
+  "name": "B300 compute perpetual",
+  "underlying_index": "Ornn B300, 24h mean of hourly prints",
+  "status": "trading per tracker; venue doc still says planned for 2026-11-27",
+  "status_date": "2026-12-28",
+  "contract_size": "1 GPU-hour",
+  "settlement_rule": "Perpetual; hourly funding against 24h mean index",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://docs.polymarket.com/perps/learn-about-trading/markets/compute.md",
+   "https://www.coinperps.com/learn/gpu-compute-perps-explained"
+  ]
+ },
+ {
+  "venue": "Polymarket US (QCX)",
+  "ticker": "CIVC",
+  "name": "Compute Index Value Contracts",
+  "underlying_index": "Ornn GPU price index (H100 SXM, H200, A100 SXM4, RTX 5090, B200) and token index",
+  "status": "filed (self-certified; no listing confirmed)",
+  "status_date": "2026-08-20",
+  "contract_size": "$1 notional",
+  "settlement_rule": "Binary on daily index value; over a range, true if any daily value meets condition",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://www.cftc.gov/filings/ptc/ptc08202618963.pdf"
+  ]
+ },
+ {
+  "venue": "Bitget",
+  "ticker": "H100USDT",
+  "name": "H100 compute perpetual",
+  "underlying_index": "Silicon Data (press claim)",
+  "status": "trading",
+  "status_date": "2026-09-08",
+  "contract_size": "1 GPU-hour",
+  "settlement_rule": "Perpetual; 8h funding; no expiry",
+  "volume": "4781 GPU-hours (24h)",
+  "open_interest": "35806 GPU-hours",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES",
+   "https://api.bitget.com/api/v2/mix/market/contracts?productType=USDT-FUTURES"
+  ]
+ },
+ {
+  "venue": "Bitget",
+  "ticker": "B200USDT",
+  "name": "B200 compute perpetual",
+  "underlying_index": "Silicon Data (press claim)",
+  "status": "trading",
+  "status_date": "2026-09-08",
+  "contract_size": "1 GPU-hour",
+  "settlement_rule": "Perpetual; 8h funding; no expiry",
+  "volume": "734 GPU-hours (24h)",
+  "open_interest": "5064 GPU-hours",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES",
+   "https://api.bitget.com/api/v2/mix/market/contracts?productType=USDT-FUTURES"
+  ]
+ },
+ {
+  "venue": "Gate",
+  "ticker": "H100_USDT",
+  "name": "H100 compute perpetual (pre-market)",
+  "underlying_index": "index publisher not named",
+  "status": "trading",
+  "status_date": "2026-09-09",
+  "contract_size": "1 unit (GPU-hour)",
+  "settlement_rule": "Perpetual; 8h funding; no expiry",
+  "volume": "12785 contracts (24h)",
+  "open_interest": "25080 contracts",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://api.gateio.ws/api/v4/futures/usdt/contracts",
+   "https://api.gateio.ws/api/v4/futures/usdt/tickers"
+  ]
+ },
+ {
+  "venue": "Gate",
+  "ticker": "B200_USDT",
+  "name": "B200 compute perpetual (pre-market)",
+  "underlying_index": "index publisher not named",
+  "status": "trading",
+  "status_date": "2026-09-09",
+  "contract_size": "1 unit (GPU-hour)",
+  "settlement_rule": "Perpetual; 8h funding; no expiry",
+  "volume": "12 contracts (24h)",
+  "open_interest": "1106 contracts",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://api.gateio.ws/api/v4/futures/usdt/contracts",
+   "https://api.gateio.ws/api/v4/futures/usdt/tickers"
+  ]
+ },
+ {
+  "venue": "OKX",
+  "ticker": "H100-USDT-SWAP",
+  "name": "H100 compute perpetual",
+  "underlying_index": "Composite: Ornn 50%, Lighter oracle 45%, OKX perp 5%",
+  "status": "trading",
+  "status_date": "2026-10-02",
+  "contract_size": "1 H100 (GPU-hour)",
+  "settlement_rule": "Perpetual; funding; no expiry",
+  "volume": "93671 contracts (24h)",
+  "open_interest": "23830 contracts",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://www.okx.com/api/v5/market/index-components?index=H100-USDT",
+   "https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=H100-USDT-SWAP"
+  ]
+ },
+ {
+  "venue": "Lighter",
+  "ticker": "H100 (market_id 182)",
+  "name": "H100 compute perpetual",
+  "underlying_index": "Ornn (tracker claim)",
+  "status": "trading",
+  "status_date": "2026-05-23",
+  "contract_size": "min 2 units / USD 10",
+  "settlement_rule": "Perpetual; no expiry",
+  "volume": "USD 848 (24h)",
+  "open_interest": "4661.7 units",
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://mainnet.zklighter.elliot.ai/api/v1/orderBookDetails",
+   "https://www.coinperps.com/learn/gpu-compute-perps-explained"
+  ]
+ },
+ {
+  "venue": "Injective",
+  "ticker": "SICI",
+  "name": "Five-chip compute basket perpetual",
+  "underlying_index": "LO:TECH SICI",
+  "status": "trading (press tracker and venue blog)",
+  "status_date": "2026-10-26",
+  "contract_size": null,
+  "settlement_rule": "Perpetual; no expiry",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://injective.com/blog/super-intelligence-compute-index",
+   "https://www.coinperps.com/learn/gpu-compute-perps-explained"
+  ]
+ },
+ {
+  "venue": "Injective Helix",
+  "ticker": "H100",
+  "name": "Earlier H100 perpetual",
+  "underlying_index": "not verified",
+  "status": "closed (last trade 2026-05-12)",
+  "status_date": "2026-05-12",
+  "contract_size": null,
+  "settlement_rule": "Perpetual",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://www.coinperps.com/learn/gpu-compute-perps-explained"
+  ]
+ },
+ {
+  "venue": "Hyperliquid HIP-3",
+  "ticker": "xyz:H100 / para:H100 / io:H100",
+  "name": "H100 perpetuals",
+  "underlying_index": "not verified",
+  "status": "delisted",
+  "status_date": "2026-12-28",
+  "contract_size": null,
+  "settlement_rule": "Perpetual",
+  "volume": 0,
+  "open_interest": 0,
+  "as_of": "2026-12-28",
+  "source_urls": [
+   "https://api.hyperliquid.xyz/info"
+  ]
+ },
+ {
+  "venue": "Squaretower",
+  "ticker": null,
+  "name": "Compute perpetual",
+  "underlying_index": "not found",
+  "status": "no longer trades (secondary)",
+  "status_date": null,
+  "contract_size": null,
+  "settlement_rule": "not found",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://ccir.io/research/compute-derivatives-cftc"
+  ]
+ },
+ {
+  "venue": "OTC (FalconX, dealer)",
+  "ticker": null,
+  "name": "Compute swap / forward",
+  "underlying_index": "Ornn OCPI H100",
+  "status": "trading (bilateral; first trade announced)",
+  "status_date": "2026-05-27",
+  "contract_size": null,
+  "settlement_rule": "Cash, fixed versus index; window not public",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://www.falconx.io/newsroom/falconx-executes-first-otc-compute-forward-trade"
+  ]
+ },
+ {
+  "venue": "OTC (parties not verified)",
+  "ticker": null,
+  "name": "First compute swap on cleared prices",
+  "underlying_index": "Ornn",
+  "status": "executed Dec 2025 (issuer claim in ICE release)",
+  "status_date": "2025-12",
+  "contract_size": null,
+  "settlement_rule": "not public",
+  "volume": null,
+  "open_interest": null,
+  "as_of": null,
+  "source_urls": [
+   "https://ir.theice.com/press/news-details/2026/ICE-and-Ornn-to-Launch-GPU-Compute-Futures-Contracts/default.aspx"
+  ]
+ }
+]
