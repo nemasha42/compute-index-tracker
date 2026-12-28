@@ -1,0 +1,15 @@
+pyproject.toml
+src/cit/__init__.py
+src/cit/__main__.py
+src/cit/history.py
+src/cit/models.py
+src/cit/registry.py
+src/cit/series.py
+src/cit/store.py
+src/cit.egg-info/PKG-INFO
+src/cit.egg-info/SOURCES.txt
+src/cit.egg-info/dependency_links.txt
+src/cit.egg-info/requires.txt
+src/cit.egg-info/top_level.txt
+tests/test_history.py
+tests/test_store.py

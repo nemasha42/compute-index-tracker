@@ -1,0 +1,110 @@
+[[gpu]]
+id = "a100-unspecified"
+family = "a100"
+name = "A100"
+aliases = ["A100"]
+
+[[gpu]]
+id = "a100-sxm"
+family = "a100"
+name = "A100 SXM"
+vram_gb = 80
+aliases = ["A100 SXM"]
+
+[[gpu]]
+id = "a100-pcie"
+family = "a100"
+name = "A100 PCIE"
+vram_gb = 80
+aliases = ["A100 PCIE"]
+
+[[gpu]]
+id = "h100-unspecified"
+family = "h100"
+name = "H100"
+aliases = ["H100"]
+
+[[gpu]]
+id = "h100-sxm"
+family = "h100"
+name = "H100 SXM"
+vram_gb = 80
+aliases = ["H100 SXM"]
+
+[[gpu]]
+id = "h100-pcie"
+family = "h100"
+name = "H100 PCIE"
+vram_gb = 80
+aliases = ["H100 PCIE"]
+
+[[gpu]]
+id = "h200-unspecified"
+family = "h200"
+name = "H200"
+vram_gb = 141
+aliases = ["H200"]
+
+[[gpu]]
+id = "b200-unspecified"
+family = "b200"
+name = "B200"
+vram_gb = 180
+aliases = ["B200"]
+
+[[gpu]]
+id = "b300-unspecified"
+family = "b300"
+name = "B300"
+vram_gb = 288
+aliases = ["B300"]
+
+[[gpu]]
+id = "gb200-unspecified"
+family = "gb200"
+name = "GB200"
+vram_gb = 186
+aliases = ["GB200"]
+
+[[gpu]]
+id = "gb300-unspecified"
+family = "gb300"
+name = "GB300"
+vram_gb = 279
+aliases = ["GB300"]
+
+[[gpu]]
+id = "l40s-unspecified"
+family = "l40s"
+name = "L40S"
+vram_gb = 48
+aliases = ["L40S"]
+
+[[gpu]]
+id = "rtx-pro-6000-unspecified"
+family = "rtx-pro-6000"
+name = "RTX PRO 6000"
+vram_gb = 96
+aliases = ["RTX PRO 6000"]
+
+[[gpu]]
+id = "mi300x-unspecified"
+family = "mi300x"
+name = "MI300X"
+vram_gb = 192
+aliases = ["MI300X"]
+
+[[gpu]]
+id = "mi325x-unspecified"
+family = "mi325x"
+name = "MI325X"
+vram_gb = 256
+aliases = ["MI325X"]
+
+[[gpu]]
+id = "mi355x-unspecified"
+family = "mi355x"
+name = "MI355X"
+vram_gb = 288
+aliases = ["MI355X"]
+

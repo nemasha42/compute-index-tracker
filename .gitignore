@@ -10,3 +10,6 @@ __pycache__/
 # Real third-party page samples stay local; only hand-made fixtures are committed
 tests/fixtures/*
 !tests/fixtures/synthetic/
+
+data/.staging/
+_site/

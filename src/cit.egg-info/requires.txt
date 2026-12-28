@@ -1,0 +1,13 @@
+httpx
+beautifulsoup4
+protego
+pypdf==7.4.2
+
+[analysis]
+numpy
+scipy
+
+[dev]
+pytest
+ruff
+mypy
