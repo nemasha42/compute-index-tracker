@@ -1,4 +1,4 @@
-import {el,load,link,table,failure,day} from './common.js'
+import {el,load,outsideCollection,timestamp,link,table,failure,day} from './common.js'
 import {alignSeries} from './align.js'
 import {lineChart} from './chart.js'
 
@@ -21,11 +21,10 @@ async function levels() {
     panel.controls.append(el('label',label,input))
     return input
   }
-  const rows = indices.map(i=>{
+  const rows = active.map(i=>{
     const v = i.latest
-    const status = !i.collected ? 'not collected: '+i.not_collected_reason :
-      i.stale_since ? 'stale since '+i.stale_since.slice(0,10) :
-      !v ? 'not collected: No data yet.' :
+    const status = !v ? 'no data yet' :
+      i.stale_since ? 'stale since '+timestamp(i.stale_since) :
       i.publisher_stale ? 'publisher has not updated since '+v.as_of : 'current'
     const before = v && alignSeries([new Date(Date.parse(v.as_of)-30*day).toISOString().slice(0,10)],points(i),i.max_age_days)[0]
     const name = el('a',i.name)
@@ -33,7 +32,7 @@ async function levels() {
     return [name,i.gpu_family,v ? link(v.source_url,v.value_text) : '—',v?.as_of ?? '—',
       before ? Number((v.value-before.v).toFixed(6)) : '—',status]
   })
-  main.append(table(['Index','GPU','Latest','As of','30-day change','Status'],rows))
+  main.append(table(['Index','GPU','Latest','As of','30-day change','Status'],rows),outsideCollection(indices))
   const history = panel('Levels over time')
   const list = select(history,'Choose up to six indices',active.map(i=>i.name))
   list.multiple = true

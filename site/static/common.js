@@ -59,12 +59,42 @@ export function failure(error) {
   document.querySelector('[role=alert]').textContent = error.message
 }
 
+export function timestamp(value) {
+  if (!value?.includes('T')) return value
+  return new Date(value).toLocaleString('en-GB',{
+    day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'
+  }).replace(' at ', ', ')+' UTC'
+}
+
+export function outsideCollection(indices) {
+  function reason(index) {
+    const note = index.not_collected_reason ?? ''
+    if (note.startsWith('No copying')) return 'The publisher requires written permission to store and share the data.'
+    if (note.startsWith('Section 3')) return 'The publisher prohibits systematic collection and publication of historical values.'
+    if (note.startsWith('Compute Desk')) return 'The licence limits use to individuals and prohibits copying.'
+    if (note.startsWith('Subscription')) return 'Values are available only by subscription.'
+    if (note.startsWith('No scraping clause')) return 'We could not find a published index value.'
+    if (note.startsWith('No scraping or reuse')) return 'The publisher withholds the values.'
+    if (note.startsWith('Not read')) return 'The site timed out before we could check the terms.'
+    if (note.startsWith('MIT')) return 'The index is inactive.'
+    if (note.startsWith('Personal')) return 'The publisher allows personal use only.'
+    if (note.startsWith('No index page')) return 'We could not find the index page or its terms.'
+    if (note.startsWith('No licence')) return 'We could not find a licence covering republication.'
+    if (note.startsWith('No scraping or systematic')) return 'The publisher requires written permission for systematic collection.'
+    if (note.startsWith('CC BY')) return 'The chart licence does not cover the table values.'
+    if (note.startsWith('Terms ban')) return 'The publisher prohibits automated collection.'
+    return 'We could not confirm permission to collect and publish the values.'
+  }
+  const rows = indices.filter(i=>!i.collected).map(i=>[i.name,reason(i)])
+  return el('details',el('summary','Indices outside collection ('+rows.length+')'),table(['Index','Why not collected'],rows))
+}
+
 if (typeof document !== 'undefined') {
   const page = location.pathname.split('/').pop() || 'index.html'
   document.querySelector('nav a[href="'+CSS.escape(page)+'"]')?.setAttribute('aria-current','page')
   load('meta').then(meta => {
-    document.querySelector('#last').textContent = 'Last collection · '+(meta.last_run_at ?? 'No data yet.')
+    document.querySelector('#last').textContent = 'Last collection · '+(timestamp(meta.last_run_at) ?? 'No data yet.')
     if (overdue(meta)) document.querySelector('[role=alert]').textContent =
-      'Collection has not run since '+meta.last_run_at.slice(0,10)+'. Everything below may be out of date.'
+      'Collection has not run since '+timestamp(meta.last_run_at)+'. Everything below may be out of date.'
   }).catch(failure)
 }

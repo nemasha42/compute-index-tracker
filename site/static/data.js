@@ -1,4 +1,4 @@
-import {load,el,table,credits,failure} from './common.js'
+import {load,el,outsideCollection,timestamp,table,credits,failure} from './common.js'
 
 async function data() {
   const [{counts},health,{indices}] = await Promise.all(['downloads/index','health','indices'].map(load))
@@ -18,10 +18,10 @@ async function data() {
     return [a,n,descriptions[key]]
   })))
   main.append(el('h2','Source status'),table(['Source','Status','Last attempt','Last success','Terms','Details'],
-    health.sources.map(s=>[s.name,s.status,s.last_attempt ?? "never",s.last_success ?? "never",s.terms_status+' · '+(s.terms_checked_on ?? 'unreviewed')+(s.terms_changed_since_review ? ' · changed since review' : ''),s.message ?? (s.status==="not_collected" ? s.reason : "—")])))
+    health.sources.map(s=>[s.name,s.status,timestamp(s.last_attempt) ?? "never",timestamp(s.last_success) ?? "never",s.terms_status+' · '+(s.terms_checked_on ?? 'unreviewed')+(s.terms_changed_since_review ? ' · changed since review' : ''),s.status==='not_collected' ? 'Outside collection policy.' : s.message ?? '—'])))
   main.append(el('h2','Excluded price rows'),table(['Reason','Rows'],Object.entries(health.excluded_rows).map(([k,n])=>[k.replaceAll('_',' '),n])),
     el('p','We exclude non-USD prices, unknown terms, unsupported statistics and services outside virtual machines and marketplace offers.'),
     el('h2','Documents needing capture'),el('p',health.documents_needing_capture.join(', ') || 'None'),
-    el('h2','Indices outside collection'),table(['Index','Reason'],indices.filter(i=>!i.collected).map(i=>[i.name,i.not_collected_reason])))
+    outsideCollection(indices))
 }
 data().catch(failure)

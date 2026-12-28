@@ -1,0 +1,18 @@
+{
+  "A": {
+    "dates": ["2027-01-04","2027-01-07","2027-01-11","2027-01-14","2027-01-18"],
+    "cost": [2.5,2.6,2.6,2.7,2.5],
+    "index": [2,2.1,2,2.2,2],
+    "expected": {"currentBasis":0.5,"averageBasis":0.52,"averagePercent":0.253073593,"spread":0.044721,"basisVolatility":0.081650,"basisAnnual":0.832666,"he1":0.666667,"hStar":0.7,"heStar":0.816667,"correlation":0.903696}
+  },
+  "B": {"cost":[2.5,2.6,2.5,2.7,2.5],"expected":{"averageBasis":0.5,"basisVolatility":0,"he1":1,"hStar":1,"heStar":1}},
+  "C": {"cost":[2,2.1,2],"index":[2,1.9,2],"expected":{"he1":-3,"hStar":-1,"heStar":1}},
+  "D": {"cost":[2,2,2,2],"index":[2,2.1,2,2.2],"expected":{"basisVolatility":0.152753,"he1":null,"heStar":null,"correlation":null,"hStar":0}},
+  "E": {"cost":[2.5,2.6,null,2.7,2.5],"expected":{"he1":1,"basisVolatility":0}},
+  "F": [{"share":3,"v":2.4,"chg":0.1},{"share":1,"v":4,"chg":-0.2}],
+  "G": [{"d":"2027-01-04","v":3,"chg":null},{"d":"2027-01-07","v":2.6,"chg":0.05}],
+  "H": [{"d":"2027-01-04","v":2}],
+  "I": [[0.5,30,0.052264,0.488990],[0.1,30,0,0.155495]],
+  "J": {"dates":["2025-01-01","2025-02-01","2025-03-01"],"cost":[2,2.2,2.1],"index":[1.8,1.9,1.9],"expected":{"he1":0.555556,"hStar":3,"heStar":1,"basisAnnual":0.489898}},
+  "K": {"averageBasis":[5,8],"basisVolatility":[4,20],"he1":[4,30]}
+}
