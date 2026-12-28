@@ -53,7 +53,7 @@
     "robots_ok": true,
     "terms_verdict": "prohibited",
     "terms_url": "https://data.ornn.com/terms",
-    "parse_notes": "Do not collect. ICE futures and Kalshi contracts reference it. Bloomberg ORNNH100, ORNNB200."
+    "parse_notes": "Do not collect. ICE futures, Kalshi and Polymarket contracts reference it. Bloomberg ORNNH100, ORNNB200."
   },
   {
     "id": "ornn-token",

@@ -8,7 +8,7 @@
     "parse_notes": "Public, no key. URL-encode. Follow NextPageLink (1000/page). One filter per GPU family. type=Consumption/Reservation/DevTestConsumption; Spot and Low Priority are in skuName/meterName. Reservation retailPrice is the total for the term, not hourly. Prices are per VM: divide by GPU count (map needed).",
     "robots_ok": true,
     "terms_verdict": "unclear",
-    "terms_url": "https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices",
+    "terms_url": "https://learn.microsoft.com/en-us/legal/microsoft-apis/terms-of-use",
     "models": [
       "H100",
       "H200",
@@ -24,7 +24,7 @@
       "reserved-60m"
     ],
     "collect": false,
-    "collect_reason": "Price API doc links the Microsoft Learn Terms of Use: personal, non-commercial; no 'reproduce, publish' of information obtained. Plausibly applies."
+    "collect_reason": "No terms specific to this price API were found. The general Microsoft APIs Terms of Use plausibly apply: section 3(b) says not to \"Scrape, build databases or otherwise create copies\" of data beyond the application's intended use, and bars redistributing it."
   },
   {
     "id": "aws",
@@ -35,7 +35,7 @@
     "parse_notes": "us-east-1 CSV is 303 MB: stream and filter. 5 metadata lines, then header. Filter Linux, Shared, Used capacity; TermType OnDemand/Reserved. Divide by GPU count. Savings Plans: /savingsPlan/v1.0/aws/AWSComputeSavingsPlan/current/region_index.json. Spot is not in this file.",
     "robots_ok": true,
     "terms_verdict": "unclear",
-    "terms_url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api.html",
+    "terms_url": "https://aws.amazon.com/terms/",
     "models": [
       "A100",
       "H100",
@@ -50,7 +50,7 @@
       "savings-plan"
     ],
     "collect": false,
-    "collect_reason": "AWS Site Terms bar 'resale or commercial use' of site contents and derivative use; price file points to aws.amazon.com terms. Plausibly applies."
+    "collect_reason": "The price-list guide states no licence. AWS Site Terms, which plausibly apply, exclude commercial use and data mining, robots or similar extraction tools. The AWS Customer Agreement has no price-data permission; the AWS Service Terms were read only in part."
   },
   {
     "id": "oracle",
@@ -80,7 +80,7 @@
       "on-demand"
     ],
     "collect": false,
-    "collect_reason": "Oracle terms bar robots, scrapers and automated means."
+    "collect_reason": "Oracle documents this endpoint for programmatic use but states no licence for it, only the general Oracle Terms of Use, which bar robots, scrapers and automated means. Those terms refused a second read (403) on 2026-12-28."
   },
   {
     "id": "verda",
@@ -718,7 +718,7 @@
     "provider_type": "aggregator",
     "url": "https://dstack-gpu-pricing.s3.amazonaws.com/v2/version",
     "format": "ZIP of CSVs",
-    "parse_notes": "GET version, then /v2/<version>/catalog.zip (375 KB). Columns instance_name, location, price (per instance), gpu_count, gpu_name, spot. datacrunch.csv duplicates verda.csv. Drop rows for providers whose own terms prohibit (runpod, cloudrift, oci pending).",
+    "parse_notes": "GET version, then /v2/<version>/catalog.zip (375 KB). Columns instance_name, location, price (per instance), gpu_count, gpu_name, spot. datacrunch.csv duplicates verda.csv. Keep only gcp and jarvislabs rows; drop every other provider, including new ones.",
     "robots_ok": true,
     "terms_verdict": "unclear",
     "terms_url": "https://github.com/dstackai/gpuhunt",

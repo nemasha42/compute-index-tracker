@@ -344,8 +344,8 @@
   "status_date": "2026-12-07",
   "contract_size": "$1 notional per binary contract",
   "settlement_rule": "Binary. Monthly-average markets: arithmetic mean of hourly Ornn values in the month, 2 dp. MON markets: value on the stated day.",
-  "volume": "46041 contracts (lifetime, MS+MAX series only)",
-  "open_interest": 0,
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://api.elections.kalshi.com/trade-api/v2/series",
@@ -363,8 +363,8 @@
   "status_date": "2026-12-07",
   "contract_size": "$1 notional per binary contract",
   "settlement_rule": "Binary. Monthly-average markets: arithmetic mean of hourly Ornn values in the month, 2 dp. MON markets: value on the stated day.",
-  "volume": "206789 contracts (lifetime, MS+MAX series only)",
-  "open_interest": 0,
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://api.elections.kalshi.com/trade-api/v2/series",
@@ -382,8 +382,8 @@
   "status_date": "2026-12-07",
   "contract_size": "$1 notional per binary contract",
   "settlement_rule": "Binary. Monthly-average markets: arithmetic mean of hourly Ornn values in the month, 2 dp. MON markets: value on the stated day.",
-  "volume": "98661 contracts (lifetime, MS+MAX series only)",
-  "open_interest": 0,
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://api.elections.kalshi.com/trade-api/v2/series",
@@ -401,8 +401,8 @@
   "status_date": "2026-12-07",
   "contract_size": "$1 notional per binary contract",
   "settlement_rule": "Binary. Monthly-average markets: arithmetic mean of hourly Ornn values in the month, 2 dp. MON markets: value on the stated day.",
-  "volume": "207250 contracts (lifetime, MS+MAX series only)",
-  "open_interest": 0,
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://api.elections.kalshi.com/trade-api/v2/series",
@@ -420,8 +420,8 @@
   "status_date": "2026-12-07",
   "contract_size": "$1 notional per binary contract",
   "settlement_rule": "Binary. Monthly-average markets: arithmetic mean of hourly Ornn values in the month, 2 dp. MON markets: value on the stated day.",
-  "volume": "268976 contracts (lifetime, MS+MAX series only)",
-  "open_interest": 0,
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://api.elections.kalshi.com/trade-api/v2/series",
@@ -439,8 +439,8 @@
   "status_date": "2026-12-07",
   "contract_size": "$1 notional per binary contract",
   "settlement_rule": "Binary on index value; per series rules",
-  "volume": "76234 contracts (lifetime, DDR5 MS, EMS, EWS)",
-  "open_interest": 0,
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://api.elections.kalshi.com/trade-api/v2/series"
@@ -717,8 +717,8 @@
   "status_date": "2026-09-09",
   "contract_size": "1 unit (GPU-hour)",
   "settlement_rule": "Perpetual; 8h funding; no expiry",
-  "volume": "12785 contracts (24h)",
-  "open_interest": "25080 contracts",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://api.gateio.ws/api/v4/futures/usdt/contracts",
@@ -734,8 +734,8 @@
   "status_date": "2026-09-09",
   "contract_size": "1 unit (GPU-hour)",
   "settlement_rule": "Perpetual; 8h funding; no expiry",
-  "volume": "12 contracts (24h)",
-  "open_interest": "1106 contracts",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://api.gateio.ws/api/v4/futures/usdt/contracts",
@@ -768,8 +768,8 @@
   "status_date": "2026-05-23",
   "contract_size": "min 2 units / USD 10",
   "settlement_rule": "Perpetual; no expiry",
-  "volume": "USD 848 (24h)",
-  "open_interest": "4661.7 units",
+  "volume": null,
+  "open_interest": null,
   "as_of": "2026-12-28",
   "source_urls": [
    "https://mainnet.zklighter.elliot.ai/api/v1/orderBookDetails",

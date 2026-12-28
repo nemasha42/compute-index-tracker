@@ -73,7 +73,7 @@ Basis here means the gap between what a firm actually pays or earns per GPU-hour
 | shivmuru/compute-futures-basis-risk (notebooks) | Researchers | Free; no licence shown; no calculator | 0 stars [page] https://github.com/shivmuru/compute-futures-basis-risk | Yes, but needs Bloomberg data and code skills |
 | Academic work (HEC; Bandi and Su) | Researchers, exchanges | Free | Not measured. [page] HEC; [search] https://arxiv.org/html/2607.12156v1 | Yes, not a tool |
 | gpurentalprices.com (GRPI), Spheron SGPI, 06.ai | Buyers, developers | Free; licences per `indices.md` | Usage not found [repo] | Yes; price levels only, no basis analysis |
-| GetDeploying | Buyers | Free dataset CC BY 4.0; paid API tier, price not seen. Not fetched; automated collection not allowed | 115 models, 99 providers (company claim) [search] https://getdeploying.com/dataset/gpu-prices | Yes |
+| GetDeploying | Buyers | Free dataset CC BY 4.0; paid API tier, price not seen. Not fetched; automated collection not allowed | 115 models, 99 providers (company claim about its dataset; `indices.md` records 126 models on its trends page) [search] https://getdeploying.com/dataset/gpu-prices | Yes |
 | AIMultiple, Flopper, FastGPU, Frenzy Capital | Buyers | Free to view | Usage not found [search] https://aimultiple.com/gpu-index ; https://flopper.io/docs/gpu-cloud-pricing-tracker ; https://fastgpu.co/price-index ; https://www.frenzycap.com/gpu-prices | Yes; no basis analysis seen |
 | SF Compute (resellable capacity) | Buyers, sellers | Fees not found | USD 40m Series A, USD 300m valuation (2025) [search] DCD URL above | Substitute for hedging |
 | Compute Exchange (auctions) | Buyers, providers | Fee to providers on completed deals | Claims USD 1bn+ supply facilitated; names Gcore, Nebius, Voltage Park [search] https://siliconangle.com/2026/09/09/exclusive-compute-exchange-adds-gpu-inventory-manager-to-simplify-ai-infrastructure-purchases/ | Yes for buyers |
@@ -88,7 +88,7 @@ Basis here means the gap between what a firm actually pays or earns per GPU-hour
 ## 4. What this suggests [inference]
 
 - No free tool was found that lets a user enter their own GPU mix, region and term and see the gap to each index. This is "not found", not proof.
-- The hardest constraint is data rights: the two futures indices (Silicon Data, Ornn) prohibit collection [repo], so a free calculator cannot show basis against the settlement indices unless the user supplies their own licensed series or permission is granted.
+- The hardest constraint is data rights: the indices behind the CME and ICE futures (Silicon Data, Ornn) prohibit collection, and Compute Desk (Nodal, Architect, PM MTF) is unclear, leaning no [repo], so a free calculator cannot show basis against the settlement indices unless the user supplies their own licensed series or permission is granted.
 - The best-fit free audience is buyers and smaller sellers who will not pay about USD 12,000 a year for Pro. Their willingness to hedge at all is unproven.
 - Independent evidence that index choice matters: H100 indices from different publishers track each other weakly (HEC paper; shivmuru repo, short samples). [page]
 

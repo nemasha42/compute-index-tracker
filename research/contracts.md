@@ -1,6 +1,6 @@
 # Derivative contracts referencing compute-price indices
 
-All URLs retrieved 2026-12-28 unless stated. Machine-readable version: `contracts.json` (volume and open interest are strings with units; units differ by venue and must not be summed across venues).
+All URLs retrieved 2026-12-28 unless stated. Machine-readable version: `contracts.json` (volume and open interest are blank unless the venue's terms were read and allow reuse).
 
 "not found" means I searched and found nothing; it does not prove absence. "Press only" means no exchange or regulator document was checked.
 
@@ -15,10 +15,10 @@ All URLs retrieved 2026-12-28 unless stated. Machine-readable version: `contract
 | Architect AX | NVDA-* dated futures | Compute Desk | Listed on venue page | login only |
 | American Innovation Exchange | futures | Compute Desk | Announced | none |
 | PM MTF (EU) | GPU futures | Compute Desk | Trading (press only) | not found |
-| Kalshi | binary event contracts | Ornn | No open GPU market | API |
+| Kalshi | binary event contracts | Ornn | No open GPU market | not reproduced (terms not reviewed) |
 | Polymarket | binary events; perps | Ornn | Trading | not reproduced (venue terms) |
 | Polymarket US | CIVC event contracts | Ornn | Self-certified, not confirmed listed | none |
-| Bitget, Gate, OKX, Lighter, Injective | perps | mixed | Trading | API (Bitget, OKX: not reproduced (venue terms)) |
+| Bitget, Gate, OKX, Lighter, Injective | perps | mixed | Trading | not reproduced (venue terms, or terms not reviewed) |
 | OTC | swaps | Ornn | Executed | not public |
 
 No option contract on a compute index was found.
@@ -34,7 +34,7 @@ Primary: NYMEX Submission 26-370, filed 2026-08-11 under CFTC Reg 40.3(a): https
 - Hours: Globex Sunday 5pm to Friday 4pm CT, daily break 4-5pm. Block minimum 5 contracts, 15-minute reporting.
 - Position limits: **not public** (Exhibit B filed under separate cover).
 - Dates: announced 2026-05-12 (https://www.cmegroup.com/media-room/press-releases/2026/5/12/cme_group_and_silicondatapartnertolaunchfirstcomputefutures.html); Oct 5 launch announced 2026-08-11 (https://www.prnewswire.com/news-releases/cme-group-and-silicon-data-to-launch-compute-futures-on-october-5-to-unlock-new-way-to-hedge-ai-risks-302848593.html); CFTC 45-day extension 2026-09-21 to 2026-11-09 (https://www.cftc.gov/filings/documents/2026/orgdcmnymexcompcontr260921.pdf); launch postponed 2026-09-28 (Globex notice, seen second-hand); NYMEX consented 2026-11-04 to extend review to 2027-01-08 (https://www.cftc.gov/filings/documents/2026/orgdcmnymexvolexten261105.pdf).
-- CFTC product records: https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizationProducts/62544 and /62545. "Approval Pending" per a tracker checked 2026-11-16 (https://computefuturesdata.com/contracts/gpu1/).
+- CFTC product records: https://www.cftc.gov/IndustryOversight/IndustryFilings/TradingOrganizationProducts/62544 and /62545. The CFTC record for GPU1 (62544) read "Approval Pending" when checked on 2026-12-28; /62545 was not opened in that check.
 - Volume/OI: none until listed. CME says it will publish daily on its website.
 - Collection: **not allowed**. cmegroup.com refused a scripted robots.txt request (403) and stated that automated tools are prohibited by its Data Terms of Use. Do not collect from it without a licence.
 
@@ -47,12 +47,12 @@ Primary: ICE Futures U.S. exchange notice 2026-09-29: https://www.ice.com/public
 - Settlement: cash, average of the daily OCPI prices for the contract month. The daily price averages hourly GPU prices.
 - Up to 24 consecutive monthly. Last trading day: last business day of month. Payment: second clearing business day after.
 - Trading 19:50-18:00 ET; daily settlement window 14:28-14:30 ET.
-- Status: pending the comment period; "no listing date or timeline has been set". Hypothetical daily settlements published on ICE from 2026-10-05.
+- Status: pending the comment period; "no listing date or timeline has been set". The notice says hypothetical daily settlements are available on the exchange's own platform from 2026-10-05.
 - Position limits: not stated. Volume/OI: none. A separate CFTC product filing was not located.
 - ICE robots.txt allows /publicdocs. Terms page is script-rendered and was not reviewed. ICE market data normally needs a licence (assumption, not verified).
 
 ### NATIVX COIL
-Announced 2026-07-01 (https://ir.theice.com/press/news-details/2026/ICE-and-NATIVX-to-Launch-Energy-Normalized-Compute-Futures-Contracts/default.aspx): USD cash-settled, "later this year", subject to regulatory processes. Ticker, size, tick, months, averaging window, limits, filing: not found. ir.theice.com robots allows, crawl-delay 10.
+Announced 2026-07-01 (https://ir.theice.com/press/news-details/2026/ICE-and-NATIVX-to-Launch-Energy-Normalized-Compute-Futures-Contracts/default.aspx): USD cash-settled, "later this year", subject to regulatory processes. Ticker, size, tick, months, averaging window, limits, filing: not found. The robots.txt of ir.theice.com was recorded as allowing access (crawl-delay 10), but `indices.md` records a 403 from the site; treat it as not reachable by script.
 
 ## 3. Nodal Exchange with Compute Desk
 Announced 2026-09-03 (https://www.nodalexchange.com/wp-content/uploads/Nodal-Exchange-and-Compute-Desk-to-launch-Compute-Futures-Contracts-Sep-3-2026.pdf). Cleared by Nodal Clear; settles against Compute Desk daily blended GPU indexes (Hopper, Blackwell); "available this year, subject to regulatory compliance". Tickers, specs, limits, filing: not found. robots.txt allows (crawl-delay 10); terms not reviewed.
@@ -78,7 +78,7 @@ Press release only: trading began 2026-12-03, cash-settled on Compute Desk DESK 
 - In the three terms read (GPUMON, INDEXVALUE, GPUAVGA): $1 binary, tick $0.01, position accountability $25,000 per strike per member, expiry 10:00 AM ET within a week of period end, later revisions ignored, no data resolves No.
 - Averaging: monthly-average markets use the arithmetic mean of hourly Ornn values in the month, 2 decimals (market rules text). MON markets use the value on the last day.
 - State: the public API showed **no open GPU-index market**. MS, MAX and DDR5 markets, including 2027 expiries, closed 2026-12-07 with result "scalar".
-- Lifetime volume, contracts, MS+MAX series only (older markets on /historical/markets not counted): A100 46,041; B200 206,789; H100 98,661; H200 207,250; RTX5090 268,976; DDR5 76,234.
+- Lifetime volume: not reproduced (terms not reviewed).
 - Press says compute markets were removed in August 2026 amid CFTC scrutiny with a staged return planned (https://www.tokenpost.com/news/regulation/60776; Bloomberg, paywalled: https://www.bloomberg.com/news/articles/2026-11-18/kalshi-turns-to-compute-desk-in-renewed-push-for-gpu-futures). This does not match the 2026-12-07 closing date in the API; cause not established. A claim of US Commerce Department pressure is press only (https://cryptobriefing.com/kalshi-ai-compute-futures-commerce-department/).
 - KXCMECOMPUTE is a market about CME's launch, not an index contract.
 - Collection: API and assets hosts have no robots.txt; kalshi.com serves a bot checkpoint (not bypassed). Data terms not reviewed.
@@ -107,17 +107,17 @@ Collection: polymarket.com robots allows all, but the Terms of Use (https://poly
 |---|---|---|---|---|---|---|---|
 | Bitget | H100USDT | Silicon Data (press) | 2026-09-08 | 0.001 / 10x | not reproduced (venue terms) | not reproduced (venue terms) | not reproduced (venue terms) |
 | Bitget | B200USDT | Silicon Data (press) | 2026-09-08 | 0.001 / 10x | not reproduced (venue terms) | not reproduced (venue terms) | not reproduced (venue terms) |
-| Gate | H100_USDT | not named | 2026-09-09 | 0.001 / 10x | 2.684 | 12,785 contracts | 25,080 |
-| Gate | B200_USDT | not named | 2026-09-09 | 0.001 / 10x | 5.416 | 12 | 1,106 |
+| Gate | H100_USDT | not named | 2026-09-09 | 0.001 / 10x | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) |
+| Gate | B200_USDT | not named | 2026-09-09 | 0.001 / 10x | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) |
 | OKX | H100-USDT-SWAP | Ornn 50 / Lighter 45 / own 5 | 2026-10-02 | 0.0001 / 3x | not reproduced (venue terms) | not reproduced (venue terms) | not reproduced (venue terms) |
-| Lighter | H100 (182) | Ornn (press) | 2026-05-23 | 0.0001 / 10x | 2.6187 | $848 | 4,661.7 ($22,561) |
+| Lighter | H100 (182) | Ornn (press) | 2026-05-23 | 0.0001 / 10x | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) | not reproduced (terms not reviewed) |
 
 - All: no expiry, funding-based (Bitget/Gate 8h). OKX position limit field 350,000 / 25%.
 - APIs: api.bitget.com/api/v2/mix/market/{tickers,contracts}; api.gateio.ws/api/v4/futures/usdt/{contracts,tickers}; www.okx.com/api/v5; mainnet.zklighter.elliot.ai/api/v1/orderBookDetails.
 - Announcement: https://www.bitget.com/blog/articles/gpu-compute-perpetuals-ai-rental-prices ; https://invezz.com/news/2026/09/08/bitget-launches-h100-and-b200-gpu-compute-perpetuals/
 - Injective SICI basket perp (LO:TECH, launched 2026-10-26, 10x): https://injective.com/blog/super-intelligence-compute-index ; volume/OI not retrieved.
 - Closed: Injective Helix H100 (last trade 2026-05-12); Hyperliquid xyz/para/io H100 (API shows delisted); Squaretower (https://ccir.io/research/compute-derivatives-cftc).
-- Volume since launch per press tracker (2026-12-07): Gate $2.1M, Lighter $31.2M; OKX and Bitget not reproduced (venue terms).
+- Volume since launch: not reproduced for any venue (terms bar it or were not reviewed).
 
 ### Collection permissions
 - OKX terms (https://www.okx.com/help/okx-api-agreement) forbid publishing or redistributing market data without written consent: **do not display OKX data on the public site**.

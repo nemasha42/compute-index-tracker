@@ -17,7 +17,7 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 | semianalysis-h100-1y | not reproduced (publisher terms) | prohibited |
 | nativx-coil | no value published | unclear |
 | sici-injective | not shown | unclear |
-| 06ai-gpu | 2026-12-28T19:11:37Z: H100 on-demand 4.265 (21 providers); spot 2.3224 (9) | unclear |
+| 06ai-gpu | not reproduced (no licence found) | unclear |
 | gpurentalprices-grpi | 2026-12-28: 113.0 | allowed |
 | spheron-sgpi | STALE: last fixing 2026-12-11: H100 on-demand 5.77; B300 on-demand 11.9027 | allowed |
 | getdeploying-gpu | not reproduced (publisher terms) | prohibited |
@@ -28,7 +28,7 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 | rillor-rci | no value visible | unclear |
 | benchlm-token | 2026-12: frontier 21.3 (USD 8.00 blended); mid 41.7; budget 61.2 | allowed |
 | mpw-llm | 2026-12-28: 4.84 | allowed |
-| gradually-llm | 2026-12-28: 1.19 | unclear |
+| gradually-llm | not reproduced (licence covers the chart only) | unclear |
 | stci | frozen 2026-03-06; value not recorded | allowed |
 
 ## What can be collected automatically
@@ -37,7 +37,7 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 - Allowed with a limit: benchlm-token (non-commercial only), babbage (data dated through 2026-12-31 only).
 - Terms silent or unclear, orchestrator decides: 06ai-gpu, gradually-llm, sici-injective and rillor-rci (the last two show no values). computedesk-gx is unclear but leans prohibited: do not collect without permission.
 - Do not collect: Silicon Data, Ornn, SemiAnalysis, Platts, AIMultiple, ComputingPower, GetDeploying HTML.
-- The main indices that futures or exchange products reference (Silicon Data, Ornn) both prohibit collection.
+- No index that a futures contract settles on can be collected. Silicon Data (CME GPU1 and GPU2) and Ornn (ICE HPR and BKL, Kalshi, Polymarket) prohibit it. Compute Desk (Nodal, Architect AX, American Innovation Exchange, PM MTF) is unclear, leaning no. NATIVX COIL publishes no values. See `contracts.md`.
 
 ## Detail
 
@@ -110,7 +110,7 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 - Relevant terms: Section 3 bans scraping, systematic collection, historical datasets, publishing on a website or dashboard and derivative indices; robots other than search indexing are banned. Section 6A allows only limited non-systematic quoting of one value for a date with a link and 'Source: Ornn Data LLC'. Collect: no. Republish: no, beyond that narrow quotation.
 - History: free tier: latest plus 3 months (not used)
 - Latest seen: not reproduced (publisher terms)
-- Collection notes: Do not collect. ICE futures and Kalshi contracts reference it. Bloomberg ORNNH100, ORNNB200.
+- Collection notes: Do not collect. ICE futures, Kalshi and Polymarket contracts reference it. Bloomberg ORNNH100, ORNNB200.
 - Retrieved: 2026-12-28
 
 ### Ornn Token Price Index (OTPI) (`ornn-token`)
@@ -253,7 +253,7 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 - Terms URL: not found
 - Relevant terms: No licence or terms page found; CSV downloads are offered openly.
 - History: daily fixings from 2026-10-26
-- Latest seen: 2026-12-28T19:11:37Z: H100 on-demand 4.265 (21 providers); spot 2.3224 (9)
+- Latest seen: not reproduced (no licence found)
 - Collection notes: https://06.ai/data/gpu-index-latest.csv and https://06.ai/data/gpu-index-daily.csv
 - Retrieved: 2026-12-28
 
@@ -451,7 +451,7 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 - Terms URL: not found
 - Relevant terms: CC BY 4.0 is stated for the chart only; nothing covers the table data.
 - History: from 2022-09 (reconstructed)
-- Latest seen: 2026-12-28: 1.19
+- Latest seen: not reproduced (licence covers the chart only)
 - Collection notes: Table columns: date, index level, USD/Mtok, basis.
 - Retrieved: 2026-12-28
 
@@ -478,6 +478,7 @@ All facts retrieved 2026-12-28 from the URLs shown. 'Not found' means we looked 
 - Kalshi compute contracts and their implied forward curve (derived from Ornn); OKX GPU perpetual index (mix of Ornn, a Lighter oracle and its own price); Lighter H100 oracle. Source: https://www.coinperps.com/learn/gpu-compute-perps-explained. Not researched in depth.
 - A third-party comparison: https://rillor.com/insights/gpu-rental-price-indexes-compared/report
 - Flopper: no index found.
+- CCIR (https://ccir.io/) also publishes daily GPU rental and term rates beside its GPU debt tracker. Found during the Phase 1 review; methodology and terms not yet captured.
 
 ## Research conduct notes
 

@@ -9,7 +9,8 @@ Rule: robots.txt permits, and the applicable terms were read with no restriction
 
 ## Cautions
 - gcp and gpuhunt are judgment calls (see their reasons).
-- No hyperscaler API is collectable: Azure and AWS document programmatic access, but their site terms restrict reuse. Earlier "allowed" verdicts are now "unclear".
+- The Azure, AWS and Oracle price APIs are official and documented, but none comes with a licence to store and republish the data, and general terms that plausibly apply restrict it. All three stay `collect: false` after a second reading on 2026-12-28 (see `phase1_review.md`). Google Cloud is collected from its pricing page, not an API.
+- "allows / no readable rule" below covers two cases: robots.txt permits the path, or the host serves no robots.txt that could be read.
 - For gpuhunt keep only `gcp` and `jarvislabs` rows (allowlist), so new provider names are dropped by default.
 - Page parsers must fail closed: no match means no value.
 
@@ -23,9 +24,9 @@ Rule: robots.txt permits, and the applicable terms were read with no restriction
 | jarvis | neocloud | HTML | yes | Terms read: no scraping, copying or republishing restriction (restrictions cover resale, software, disruption). |
 | gcp | hyperscaler | HTML | yes | Judgment call. Google Terms read: automated access barred only against robots.txt; no explicit copying ban found. They do retain IP in Google content. |
 | gpuhunt | aggregator | ZIP of CSVs | yes | Judgment call. No terms or data licence found for the public catalog (dstack terms cover only dstack Sky). Keep only gcp and jarvislabs rows. |
-| azure | hyperscaler | JSON | no | Price API doc links the Microsoft Learn Terms of Use: personal, non-commercial; no 'reproduce, publish' of information obtained. Plausibly applies. |
-| aws | hyperscaler | JSON index + per-region CSV/JSON | no | AWS Site Terms bar 'resale or commercial use' of site contents and derivative use; price file points to aws.amazon.com terms. Plausibly applies. |
-| oracle | hyperscaler | JSON | no | Oracle terms bar robots, scrapers and automated means. |
+| azure | hyperscaler | JSON | no | No terms specific to this price API were found. The general Microsoft APIs Terms of Use plausibly apply: section 3(b) says not to "Scrape, build databases or otherwise create copies" of data beyond the application's intended use, and bars redistributing it. |
+| aws | hyperscaler | JSON index + per-region CSV/JSON | no | The price-list guide states no licence. AWS Site Terms, which plausibly apply, exclude commercial use and data mining, robots or similar extraction tools. The AWS Customer Agreement has no price-data permission; the AWS Service Terms were read only in part. |
+| oracle | hyperscaler | JSON | no | Oracle documents this endpoint for programmatic use but states no licence for it, only the general Oracle Terms of Use, which bar robots, scrapers and automated means. Those terms refused a second read (403) on 2026-12-28. |
 | verda | neocloud | JSON | no | Terms bar attempts to copy or distribute any portion of the Service or Information. |
 | ovh | neocloud | JSON | no | Website terms: 'reproduction or representation of the website or its components ... is prohibited'. |
 | scaleway | neocloud | JSON | no | Terms could not be read (HTTP 403). |
@@ -52,7 +53,7 @@ Rule: robots.txt permits, and the applicable terms were read with no restriction
 
 ### azure: Microsoft Azure
 - URL: https://prices.azure.com/api/retail/prices?$filter=serviceName eq 'Virtual Machines' and contains(armSkuName,'H100') (retrieved 2026-12-28); JSON; prices present without JavaScript
-- robots: allows / no readable rule. Terms: **unclear**. Collect: **no**. Price API doc links the Microsoft Learn Terms of Use: personal, non-commercial; no 'reproduce, publish' of information obtained. Plausibly applies. https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices
+- robots: allows / no readable rule. Terms: **unclear**. Collect: **no**. No terms specific to this price API were found. The general Microsoft APIs Terms of Use plausibly apply: section 3(b) says not to "Scrape, build databases or otherwise create copies" of data beyond the application's intended use, and bars redistributing it. https://learn.microsoft.com/en-us/legal/microsoft-apis/terms-of-use
 - GPUs: H100, H200, A100, other N-series via further filters
 - Terms offered: on-demand, spot, low-priority, reserved-12m, reserved-36m, reserved-60m
 - Regions: armRegionName (36 in H100 sample). History: effectiveStartDate per meter only; no archive found
@@ -60,7 +61,7 @@ Rule: robots.txt permits, and the applicable terms were read with no restriction
 
 ### aws: Amazon EC2 Price List (bulk)
 - URL: https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/region_index.json (retrieved 2026-12-28); JSON index + per-region CSV/JSON; prices present without JavaScript
-- robots: allows / no readable rule. Terms: **unclear**. Collect: **no**. AWS Site Terms bar 'resale or commercial use' of site contents and derivative use; price file points to aws.amazon.com terms. Plausibly applies. https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api.html
+- robots: allows / no readable rule. Terms: **unclear**. Collect: **no**. The price-list guide states no licence. AWS Site Terms, which plausibly apply, exclude commercial use and data mining, robots or similar extraction tools. The AWS Customer Agreement has no price-data permission; the AWS Service Terms were read only in part. https://aws.amazon.com/terms/
 - GPUs: A100, H100, H200, B200, L4/A10G/T4 families
 - Terms offered: on-demand, reserved-12m, reserved-36m, savings-plan
 - Regions: all AWS regions (region_index). History: Versioned: offers/v1.0/aws/AmazonEC2/index.json lists 125 versions from 2015-12-09
@@ -68,7 +69,7 @@ Rule: robots.txt permits, and the applicable terms were read with no restriction
 
 ### oracle: Oracle Cloud list-price API
 - URL: https://apexapps.oracle.com/pls/apex/cetools/api/v1/products/?currencyCode=USD (retrieved 2026-12-28); JSON; prices present without JavaScript
-- robots: allows / no readable rule. Terms: **unclear**. Collect: **no**. Oracle terms bar robots, scrapers and automated means. https://www.oracle.com/legal/terms/
+- robots: allows / no readable rule. Terms: **unclear**. Collect: **no**. Oracle documents this endpoint for programmatic use but states no licence for it, only the general Oracle Terms of Use, which bar robots, scrapers and automated means. Those terms refused a second read (403) on 2026-12-28. https://www.oracle.com/legal/terms/
 - GPUs: A10, A100, H100, H200, B200, B300, GB200, GB300, L40S, MI300X, MI355X, RTX PRO 6000
 - Terms offered: on-demand
 - Regions: single global price. History: lastUpdated only
@@ -280,7 +281,7 @@ Rule: robots.txt permits, and the applicable terms were read with no restriction
 - GPUs: A100, H100, H200, B200, many others
 - Terms offered: on-demand, spot
 - Regions: per provider location (e.g. 130 GCP, 108 AWS). History: Only latest version confirmed; guessed older version URLs returned 403
-- Parsing: GET version, then /v2/<version>/catalog.zip (375 KB). Columns instance_name, location, price (per instance), gpu_count, gpu_name, spot. datacrunch.csv duplicates verda.csv. Drop rows for providers whose own terms prohibit (runpod, cloudrift, oci pending).
+- Parsing: GET version, then /v2/<version>/catalog.zip (375 KB). Columns instance_name, location, price (per instance), gpu_count, gpu_name, spot. datacrunch.csv duplicates verda.csv. Keep only gcp and jarvislabs rows; drop every other provider, including new ones.
 
 ### skypilot: SkyPilot catalog
 - URL: https://raw.githubusercontent.com/skypilot-org/skypilot-catalog/master/catalogs/v8/aws/vms.csv (retrieved 2026-12-28); CSV; prices present without JavaScript
@@ -294,9 +295,9 @@ Rule: robots.txt permits, and the applicable terms were read with no restriction
 
 ### Not collected under the strict rule (ask for written permission or a licence)
 
-- **Microsoft Azure**: Price API doc links the Microsoft Learn Terms of Use: personal, non-commercial; no 'reproduce, publish' of information obtained. Plausibly applies. https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices
-- **Amazon EC2 Price List (bulk)**: AWS Site Terms bar 'resale or commercial use' of site contents and derivative use; price file points to aws.amazon.com terms. Plausibly applies. https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api.html
-- **Oracle Cloud list-price API**: Oracle terms bar robots, scrapers and automated means. https://www.oracle.com/legal/terms/
+- **Microsoft Azure**: No terms specific to this price API were found. The general Microsoft APIs Terms of Use plausibly apply: section 3(b) says not to "Scrape, build databases or otherwise create copies" of data beyond the application's intended use, and bars redistributing it. https://learn.microsoft.com/en-us/legal/microsoft-apis/terms-of-use
+- **Amazon EC2 Price List (bulk)**: The price-list guide states no licence. AWS Site Terms, which plausibly apply, exclude commercial use and data mining, robots or similar extraction tools. The AWS Customer Agreement has no price-data permission; the AWS Service Terms were read only in part. https://aws.amazon.com/terms/
+- **Oracle Cloud list-price API**: Oracle documents this endpoint for programmatic use but states no licence for it, only the general Oracle Terms of Use, which bar robots, scrapers and automated means. Those terms refused a second read (403) on 2026-12-28. https://www.oracle.com/legal/terms/
 - **Verda (ex DataCrunch)**: Terms bar attempts to copy or distribute any portion of the Service or Information. https://verda.com/terms-and-conditions
 - **OVHcloud public order catalog**: Website terms: 'reproduction or representation of the website or its components ... is prohibited'. https://www.ovhcloud.com/en/terms-and-conditions/
 - **Scaleway product catalog API**: Terms could not be read (HTTP 403). https://www.scaleway.com/en/terms/
