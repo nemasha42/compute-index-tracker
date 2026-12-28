@@ -18,6 +18,8 @@ from cit.history import check_history
         "restore",
         "rename",
         "merge_edit",
+        "merge_drops_side",
+        "merge_drops_main",
         "shallow",
         "rewrite",
     ],
@@ -42,17 +44,23 @@ def test_history(tmp_path: Path, case: str) -> None:
 
     commit("first")
     before = git("rev-parse", "HEAD")
-    if case in ("merge", "merge_edit"):
+    if case.startswith("merge"):
         git("checkout", "-b", "side")
         (folder / "side").touch()
         commit("side")
         git("checkout", "main")
     (folder / "second").touch()
     commit("second")
-    if case in ("merge", "merge_edit"):
+    if case.startswith("merge"):
+        # A setting that changes what `git log -m` reports must not change the check.
+        git("config", "log.diffMerges", "first-parent")
         git("merge", "--no-commit", "side")
         if case == "merge_edit":
             path.write_text("edited")
+        elif case == "merge_drops_side":
+            git("rm", "-f", "data/ledger/side")
+        elif case == "merge_drops_main":
+            git("rm", "-f", "data/ledger/second")
         commit("merge")
     elif case == "shallow":
         clone = tmp_path / "clone"

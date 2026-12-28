@@ -46,6 +46,7 @@ def parse(pages: Sequence[Page], cfg: Source, reg: Registry) -> ParseResult:
                     page,
                     match[2],
                     text,
+                    service="marketplace_offer",
                     amount="$" + text,
                     unit="instance_unknown",
                     count=count,

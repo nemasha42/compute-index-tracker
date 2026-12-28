@@ -66,21 +66,38 @@ With e_t = y_t - (Xw)_t:
 `te_change` needs at least 10 changes and `rmse_out` at least 5 predictions, otherwise null. The headline
 tracking error is `rmse_out`; the in-sample figure is always better than reality and must be labelled so.
 
+## Point in time
+
+Each prediction uses only index values, prices and corrections known at the end of the previous run date, and
+repeats provider selection, grouping and fitting on that window. The target is predicted from prices known on
+its own date. The same walk over data as revised today is reported under `retrospective` and never affects
+status. Run dates come from scheduled and manual runs only.
+
+Columns whose prices differ by no more than 0.2% of the price level are merged and only their combined weight
+exists (`combined`). If the price differences between columns do not pin the weights down, no individual
+weights are given (`weights_reliability` = `not_identified`, `unidentified` lists the columns). Otherwise the
+reliability is `unreliable` if the bootstrap range, or the range among weights fitting about as well, is wider
+than 0.5.
+
 ## Status, checked in this order
 
 | Status | Condition |
 |---|---|
 | not_collected, not_applicable | above |
+| invalid_units | a stored index value is not in the index's unit |
+| insufficient_coverage | there are dates, but no provider covers 80% of them; n = 0 |
 | insufficient_data | n < 20, or no model meets n >= 5k |
 | insufficient_movement | y has fewer than 5 changes, or no provider is moving |
 | failed | solver problem; log it |
-| weak | rmse_out is null, or rmse_out >= rmse_last, or any weight range wider than 0.5 |
-| usable | otherwise |
+| weak | any condition for usable is missing (`reasons` says which) |
+| usable | at least 5 predictions; rmse_out below rmse_last and below the error of the mean of the last 8 training values; at least 10 out-of-sample changes; the fitted basket moves; variance of (index change - predicted change) is at most half the variance of index changes |
 
-Weights are included in the output only for `weak` and `usable`.
+Status is judged for each model. The index takes the status of the `headline` model (`by_type` if fitted).
+Weight reliability is separate from status. Simulation results are in `ARCHITECTURE.md`; reproduce them with
+`scripts/simulate_regression.py`.
 
-Checked by simulation on 2026-12-28 with three providers: when the index was a random walk unrelated to the
-prices, this rule said `usable` in 3 of 60 trials with n = 20 and in none of 60 with n = 30, 60 or 104.
+`regress` refuses a report or JSON path that is inside the ledger or its staging directory, links to a file
+there, or is the same file as the other output.
 
 ## Output
 
@@ -108,8 +125,9 @@ words, typical error), then a short paragraph per index. Wording, with numbers f
 - insufficient_movement: "**{name}**: {n} observations, but prices hardly moved, so no weights can be worked
   out. More time will help only if prices change."
 - weak: "**{name}**: a fit exists but should not be relied on, because {reason}." Then the weights with ranges.
-- usable: "**{name}**: public list prices follow this index to within about ${rmse_out} per GPU-hour
-  ({pct}% of its level) on dates not used for fitting. Fitted weights: {name w% (low% to high%)}, ..."
+- usable: "**{name}**: using only what was known at the time, public list prices follow this index to within
+  about ${rmse_out} per GPU-hour ({pct}% of its level) on dates not used for fitting, and remove {share}% of
+  the variance of its changes ({count} predictions). Fitted weights: {name w% (low% to high%)}, ..."
 - If input_type is not `list_prices`, add: "This index is built from {input_type in words}, so these weights
   describe a public stand-in, not the publisher's own weights."
 - If a `static` column has weight, add: "{w}% falls on providers whose price did not move; how it divides

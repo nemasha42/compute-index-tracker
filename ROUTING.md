@@ -37,4 +37,4 @@ Escalate one tier after two failed attempts. If one provider is out of quota, us
 | Research fixes from review | strategist | opus | 1 | done |
 | 03 collector | workhorse | gpt-6.2-sol | 1 | done; 104 tests; live dry run 10/10 sources |
 | 06 review fixes | workhorse | gpt-6.2-sol | 1 | not started: ChatGPT usage limit reached (resets 22:51); routed to Claude |
-| 06 review fixes | workhorse | Claude sonnet | 1 | in progress |
+| 06 review fixes | workhorse | Claude sonnet | 1 | done; 17 findings + Jarvis (partly) fixed; ruff, mypy, 135 tests pass |

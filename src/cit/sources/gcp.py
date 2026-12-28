@@ -69,6 +69,7 @@ def parse(pages: Sequence[Page], cfg: Source, reg: Registry) -> ParseResult:
                     page,
                     cells[1],
                     text,
+                    service="vm",
                     amount=text.replace(" ", ""),
                     unit="instance_hour",
                     count=gpus,

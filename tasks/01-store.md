@@ -136,8 +136,9 @@ run of kind `correction`.
 with argument lists:
 
 1. Fail if `git rev-parse --is-shallow-repository` is `true` (a shallow clone would hide violations).
-2. `git log -m --no-renames --diff-filter=MDT --name-status --format=%H -- data/ledger` must print no
-   paths. Keep `-m`: without it, edits made inside merge commits are missed.
+2. `git log --diff-merges=separate --no-renames --diff-filter=MDT --name-status --format=%H -- data/ledger` must print no
+   paths. Keep `--diff-merges=separate`: without it, edits made inside merge commits are
+   missed, and plain `-m` follows the `log.diffMerges` setting.
 3. `git diff --no-renames --diff-filter=MDT --name-status HEAD -- data/ledger` must be empty.
 4. If `before` is given and is not all zeros, `git merge-base --is-ancestor <before> HEAD` must succeed. If
    the commit is unknown locally, that is also a violation (history was rewritten).
@@ -216,3 +217,14 @@ and B: 2.60 - median(2.10, 3.00) = 2.60 - 2.55 = **+0.05**. The unmatched differ
 - The hand-worked series case, a 7-day gap giving null `chg`, region `global` and `unknown` handling.
 
 Done when: `ruff check`, `mypy --strict src`, `pytest` pass, and `cit verify` passes on an empty ledger.
+
+## Changes from the review (2026-12-28)
+
+These override the text above where they differ. See "From rows to series" in `ARCHITECTURE.md`.
+
+- `Price` has a required `service_type`: `vm`, `serverless_gpu`, `marketplace_offer` or `other`. Only `vm`
+  and `marketplace_offer` enter series.
+- Series keep one price per offer and date: `latest` beats `history`, then the newest run wins; disagreements
+  are recorded as revisions. Matched changes compare offers within each provider.
+- `write_run` holds a file lock and checks the latest run against its manifest. Index units, corrected
+  references and document record references are validated when written and by `verify`.

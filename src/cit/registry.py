@@ -77,6 +77,21 @@ class Registry:
     providers: dict[str, Provider]
     gpu_models: dict[str, GPU]
 
+    def validate_correction(self, row: IndexValue | Price) -> None:
+        """Check the registry references that a correction can change.
+
+        Source and provider policy is deliberately not re-checked: it changes over time and must
+        not make rows that were valid when collected unverifiable.
+        """
+        if isinstance(row, IndexValue):
+            index = self.indices.get(row.index_id)
+            if index is None:
+                raise SchemaError("index_id")
+            if row.unit != index.unit:
+                raise SchemaError("unit")
+        elif row.gpu_model not in self.gpu_models:
+            raise SchemaError("gpu_model")
+
     def validate_observation(self, row: IndexValue | Price) -> None:
         source = self.sources.get(row.source_id)
         if source is None:
@@ -85,6 +100,8 @@ class Registry:
             index = self.indices.get(row.index_id)
             if index is None or index.source_id != source.id:
                 raise SchemaError("index_id")
+            if row.unit != index.unit:
+                raise SchemaError("unit")
         else:
             allowed = source.allowed_providers
             if row.provider_id in (source.drop_providers or []) or (

@@ -92,6 +92,9 @@ def test_source(ident: str) -> None:
                 point_kind="latest",
                 provider_id="gcp" if aggregate else ident,
                 provider_type=company,
+                service_type={"clore": "marketplace_offer", "modal": "serverless_gpu"}.get(
+                    ident, "vm"
+                ),
                 gpu_model="h100-unspecified",
                 gpu_model_text=model,
                 gpu_count=count,

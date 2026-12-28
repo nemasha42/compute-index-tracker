@@ -31,6 +31,7 @@ def parse(pages: Sequence[Page], cfg: Source, reg: Registry) -> ParseResult:
             page,
             name.text,
             "$" + number.text,
+            service="serverless_gpu",
             unit="gpu_second",
             plan="unknown",
             label="per second",

@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import fcntl
 import hashlib
 import json
 import os
 import shutil
 from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
@@ -100,7 +102,56 @@ def line(data: dict[str, Any]) -> bytes:
     ).encode()
 
 
-def check_target(row: Correction, targets: dict[str, Record]) -> None:
+@dataclass(frozen=True)
+class Version[R: Record]:
+    """A row as it was believed from `since` until `until` (None: still believed)."""
+
+    row: R
+    since: datetime
+    until: datetime | None
+
+    def known_at(self, cutoff: datetime | None) -> bool:
+        if cutoff is None:
+            return self.until is None
+        return self.since <= cutoff and (self.until is None or cutoff < self.until)
+
+
+def check_references(row: Document | DocumentChange, documents: dict[str, Record]) -> None:
+    """Check document links; `documents` holds only the rows that precede `row`."""
+
+    def target(record_id: str, key: str) -> Document:
+        found = documents.get(record_id)
+        if not isinstance(found, Document):
+            raise SchemaError(f"{key} does not name an earlier document")
+        if found.doc_id != row.doc_id:
+            raise SchemaError(f"{key} doc_id differs")
+        return found
+
+    if isinstance(row, Document):
+        if row.same_as is None:
+            return
+        full = target(row.same_as, "same_as")
+        if full.same_as is not None or full.sections is None:
+            raise SchemaError("same_as is not a full snapshot")
+        if full.run_id >= row.run_id or full.retrieved_at > row.retrieved_at:
+            raise SchemaError("same_as is not earlier")
+        if (full.text_sha256, full.extractor_version) != (row.text_sha256, row.extractor_version):
+            raise SchemaError("same_as content differs")
+        return
+    new = target(row.new_record_id, "new_record_id")
+    if new.run_id != row.run_id:
+        raise SchemaError("new_record_id is not from this run")
+    if (row.previous_record_id is None) != (row.change_type == "first_seen"):
+        raise SchemaError("previous_record_id does not fit change_type")
+    if row.previous_record_id is not None:
+        previous = target(row.previous_record_id, "previous_record_id")
+        if previous.run_id >= new.run_id or previous.retrieved_at > new.retrieved_at:
+            raise SchemaError("previous_record_id is not earlier")
+
+
+def check_target(
+    row: Correction, targets: dict[str, Record], registry: Registry | None = None
+) -> None:
     target = targets.get(row.target_record_id)
     if target is None:
         raise SchemaError("missing correction target")
@@ -108,7 +159,9 @@ def check_target(row: Correction, targets: dict[str, Record]) -> None:
         raise SchemaError("target not correctable")
     if target.run_id >= row.run_id:
         raise SchemaError("target must be from earlier run")
-    row.apply(target)
+    applied = row.apply(target)
+    if registry is not None and isinstance(applied, (IndexValue, Price)):
+        registry.validate_correction(applied)
 
 
 class Ledger:
@@ -122,7 +175,42 @@ class Ledger:
     def _path(self, rid: str) -> Path:
         return self.root / rid[:4] / rid
 
+    def collection_runs(self) -> list[str]:
+        """Runs that observed something; correction runs are not observation dates."""
+        return [
+            rid
+            for rid in self.run_ids()
+            if self._manifest(rid).run_kind in ("scheduled", "manual")
+        ]
+
+    def _manifest(self, rid: str) -> Manifest:
+        return Manifest.from_json(json.loads((self._path(rid) / "manifest.json").read_bytes()))
+
+    @contextmanager
+    def _lock(self) -> Iterator[None]:
+        """Serialise writers across processes; released by the OS if a writer dies."""
+        path = self.root.parent / ".staging" / ".lock"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("ab") as stream:
+            fcntl.flock(stream, fcntl.LOCK_EX)
+            yield
+
+    def _check_tip(self, rid: str) -> None:
+        try:
+            manifest = self._manifest(rid)
+            if manifest.run_id != rid or any(
+                digest(self._path(rid) / name) != info.sha256
+                for name, info in manifest.files.items()
+            ):
+                raise AppendOnlyError(f"latest run {rid} does not match its manifest")
+        except (OSError, SchemaError, json.JSONDecodeError) as exc:
+            raise AppendOnlyError(f"latest run {rid} is unreadable: {exc}") from exc
+
     def write_run(self, bundle: RunBundle) -> Path:
+        with self._lock():
+            return self._write_locked(bundle)
+
+    def _write_locked(self, bundle: RunBundle) -> Path:
         rid = bundle.run_id
         run_time(rid)
         dest = self._path(rid)
@@ -137,6 +225,13 @@ class Ledger:
             prev = ids[-1] if ids else None
             if dest.exists() or (prev is not None and rid <= prev):
                 raise AppendOnlyError(rid)
+            if prev is not None:
+                self._check_tip(prev)
+            documents: dict[str, Record] = (
+                {r.record_id: r for r in self.read(Document)}
+                if bundle.documents or bundle.document_changes
+                else {}
+            )
             targets: dict[str, Record] = (
                 {r.record_id: r for t in (Price, IndexValue) for r in self.read(t, corrected=False)}
                 if bundle.corrections
@@ -155,7 +250,11 @@ class Ledger:
                         if self.registry is not None and isinstance(checked, (IndexValue, Price)):
                             self.registry.validate_observation(checked)
                         if isinstance(checked, Correction):
-                            check_target(checked, targets)
+                            check_target(checked, targets, self.registry)
+                        if isinstance(checked, (Document, DocumentChange)):
+                            check_references(checked, documents)
+                        if isinstance(checked, Document):
+                            documents[checked.record_id] = checked
                         stream.write(line(checked.to_json()))
                 files[path.name] = FileInfo(sha256=digest(path), rows=len(rows))
             manifest = Manifest(
@@ -197,6 +296,24 @@ class Ledger:
                             yield result
                     else:
                         yield row
+
+    def versions[R: Record](self, record_type: type[R]) -> Iterator[Version[R]]:
+        """Every state each observation has had, for point-in-time reconstruction."""
+        edits: dict[str, list[Correction]] = {}
+        for correction in self.read(Correction, corrected=False):
+            edits.setdefault(correction.target_record_id, []).append(correction)
+        for row in self.read(record_type, corrected=False):
+            if not isinstance(row, (IndexValue, Price)):
+                raise SchemaError("only observations have versions")
+            current: Record | None = row
+            since = row.observed_at
+            for correction in edits.get(row.record_id, []):
+                until = max(since, correction.created_at)
+                if isinstance(current, record_type):
+                    yield Version(current, since, until)
+                current, since = correction.apply(row), until
+            if isinstance(current, record_type):
+                yield Version(current, since, None)
 
     def verify(self) -> list[Violation]:
         errors: list[Violation] = []
@@ -263,7 +380,9 @@ class Ledger:
                             if row.run_id != rid or row.record_id != f"{PREFIX[kind]}-{rid}-{n:05}":
                                 report("run_id or record_id mismatch", path)
                             if isinstance(row, Correction):
-                                check_target(row, seen)
+                                check_target(row, seen, self.registry)
+                            if isinstance(row, (Document, DocumentChange)):
+                                check_references(row, seen)
                         except (ValueError, ArithmeticError) as exc:
                             report(f"schema error line {n}: {exc}", path)
         return errors

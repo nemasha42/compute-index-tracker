@@ -76,14 +76,20 @@ Enforcement has three layers, because each has a hole the next one covers:
 
 | Layer | Catches | Misses |
 |---|---|---|
-| `write_run` builds in a staging directory, refuses an existing run, renames into place | bugs in our code, half-written runs | manual edits |
-| `check-history`: `git log -m --no-renames --diff-filter=MDT` on the ledger path must be empty | any edit or deletion in any commit, even one later reverted | rewritten (force-pushed) history |
+| `write_run` takes a file lock, checks that the latest run matches its manifest, builds in a staging directory, refuses an existing run, renames into place | bugs in our code, half-written runs, two writers at once | manual edits; writers on other machines (the lock is a local POSIX `flock`) |
+| `check-history`: `git log --diff-merges=separate --no-renames --diff-filter=MDT` on the ledger path must be empty | any edit or deletion in any commit, even one later reverted | rewritten (force-pushed) history |
 | manifest hash chain, plus "previous branch tip is an ancestor of the new one" | uncommitted edits, casual rewrites, force-push | an owner who rewrites history and recomputes the whole chain |
 
 The last hole needs a GitHub branch-protection rule that blocks force-pushes. That is a repository setting.
 
-The `-m` flag matters: tested 2026-12-28, without it git reports nothing when the edit is made inside a
-merge commit.
+`--diff-merges=separate` compares a merge with each parent, so a merge that edits the ledger or drops one
+side's run is reported. Plain `-m` is not enough: it follows the `log.diffMerges` setting, which can limit
+the comparison to the first parent.
+
+Rows are checked before they are written and again by `verify`: an index value must be in its index's unit;
+a correction must leave a row whose index, unit or GPU model is in the registry; and a document's `same_as`
+or a change's record ids must point to an earlier snapshot of the same document. Corrections are not
+re-checked against source or provider policy, which changes over time.
 
 **Bot pushes do not start other workflows.** Pushes made with the workflow's built-in token do not trigger
 `ci.yml`, so `collect.yml` runs `verify` and `check-history` itself before pushing, and deploys the site itself.
@@ -144,13 +150,23 @@ be stale and the site shows them separately:
 
 `series.py` is the only place rows become time series, so the report, charts and calculator agree.
 
-- Provider price: median of that provider's rows for the same GPU, region, term. One provider, one vote.
+- Every price row has a `service_type`: `vm`, `serverless_gpu`, `marketplace_offer` or `other`. Series use
+  `vm` and `marketplace_offer`. A serverless GPU-only charge leaves out CPU and memory, so it is stored but
+  never mixed with whole-machine rentals.
+- One price per offer (source, provider, service type, GPU model, GPU count, region, term, unit) and date: a
+  price observed on the day beats a later historical backfill; within the same kind the newest run wins. A
+  disagreeing report is recorded as a revision. Offers a later report does not mention stay.
+- Provider price: median of that provider's offers for the same GPU, region, term. One provider, one vote.
 - Cell price (GPU, provider type, region, term): median across providers.
-- **Matched change**: the change between two runs uses only providers present in both. Otherwise a provider
-  whose page broke would look like a market move. Example in `tasks/01-store.md`: true change +0.05,
-  unmatched median says -0.40.
+- **Matched change**: offers are first matched within each provider, then the change between two runs uses
+  only providers with a matched offer. Otherwise a page that drops one region or breaks would look like a
+  market move. Example in `tasks/01-store.md`: true change +0.05, unmatched median says -0.40.
 - Index level: for each index date, the value most recently observed; earlier different values are kept and
   shown as restatements.
+- The regression's dates are the dates of scheduled and manual runs. A correction run observes nothing.
+- Real-time performance is judged point in time: each prediction uses only index values, prices and
+  corrections known at the previous run, and chooses providers from that window alone. The look-back using
+  data as revised today is reported separately and never decides the verdict.
 
 ## What can be known, and when
 
@@ -162,16 +178,40 @@ At two runs a week, starting from no price history (almost no provider publishes
 | Current basis | 1 paired observation | first run |
 | Average basis | 8 | 4 weeks |
 | Basis volatility | 20 changes | 10 weeks |
-| Regression by provider type | 20 runs, and prices that move | 10 weeks |
+| Regression by provider type: a fit | 20 runs, and prices that move | 10 weeks |
+| Regression: a chance of being called usable | 25 runs (15 to fit, 10 changes to test) | 13 weeks |
 | Hedge effectiveness | 30 changes, and movement on both sides | 15 weeks |
 | Hedge effectiveness on monthly averages | 12 monthly changes | 13 months |
 
 Below these, the site and report say how many observations exist and how many are needed, and show no number.
-The regression floor comes from a simulation (2026-12-28, 150 trials per case, three providers): when 5% of
-list prices move per run, the largest error among the three weights (true values 0.5, 0.3, 0.2) stayed below
-0.42 in 90% of trials with 12 runs, 0.15 with 20 and 0.04 with 52, at 0.01 USD noise. With 0.05 USD noise it
-was still 0.38 at 20 runs. So
-20 runs is a floor, not a guarantee, and every fit also carries a range and a reliability verdict.
+A fit is called `usable` only if, on dates not used for fitting, it beats both the previous index value and
+a recent average, its basket of prices moves, and it removes at least half of the variance of the index's
+changes. Weights that the prices cannot tell apart are not shown.
+
+`python scripts/simulate_regression.py --trials 200` runs the implemented fitting code on artificial data
+(three providers, true weights 0.5, 0.3, 0.2, a price moving on a given share of runs, noise in USD added to
+the index). Results on 2026-12-28, share of trials called usable:
+
+| Price moves per run, noise | 20 runs | 30 runs | 52 runs | 104 runs |
+|---|---:|---:|---:|---:|
+| 30%, 0.01 | 0% | 98% | 100% | 100% |
+| 10%, 0.01 | 0% | 36% | 51% | 66% |
+| 5%, 0.01 | 0% | 10% | 16% | 23% |
+| 30%, 0.05 | 0% | 16% | 16% | 11% |
+| 10%, 0.05 | 0% | 2% | 2% | 0% |
+| 5%, 0.05 | 0% | 0% | 0% | 0% |
+
+- An index unrelated to the prices (random walk or mean-reverting) was never called usable: 0 of 800 trials.
+- With 30% moves and 0.01 noise, the largest weight error among usable fits was below 0.019 in 90% of trials
+  with 30 runs and below 0.006 with 104. Among the few usable fits in noisier or quieter cases it reached 0.12.
+- Two identical providers: their split was flagged in every trial.
+- Two providers whose prices differ by about 1%: usually called usable, the largest weight error was up to
+  0.11 in one trial in ten with 30 runs, and the split was flagged in only 13% to 16% of trials. **A
+  `usable` verdict is about tracking the index; it does not prove individual weights**, especially between
+  providers with similar prices.
+
+So 20 runs is a floor for fitting, not a promise of an answer. If list prices rarely change, or the index has
+daily noise of a few cents, the normal outcome stays "do not rely on this".
 
 ## Limits of the design
 

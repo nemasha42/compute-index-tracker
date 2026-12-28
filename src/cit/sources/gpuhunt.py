@@ -66,6 +66,7 @@ def parse(pages: Sequence[Page], cfg: Source, reg: Registry) -> ParseResult:
                 page,
                 row["gpu_name"],
                 row["price"],
+                service="vm",
                 amount="$" + row["price"],
                 count=count,
                 unit="instance_hour",

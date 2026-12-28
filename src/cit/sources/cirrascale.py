@@ -34,6 +34,7 @@ def parse(pages: Sequence[Page], cfg: Source, reg: Registry) -> ParseResult:
             page,
             model,
             match[1],
+            service="vm",
             stat="min",
             plan="unknown",
             label=cell.get_text(strip=True),

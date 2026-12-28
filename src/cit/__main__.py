@@ -47,12 +47,15 @@ def main() -> int:
         from .registry import load_registry
         from .regression import regress
 
-        regress(
-            Ledger(args.ledger),
-            load_registry(Path("config")),
-            None if args.no_report else args.report,
-            args.json,
-        )
+        try:
+            regress(
+                Ledger(args.ledger),
+                load_registry(Path("config")),
+                None if args.no_report else args.report,
+                args.json,
+            )
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
         return 0
     if args.command == "correct":
         try:
@@ -63,6 +66,9 @@ def main() -> int:
                     values[key] = None if value == "null" else int(value)
                 else:
                     values[key] = value
+            from .registry import load_registry
+
+            ledger = Ledger(root, registry=load_registry(Path("config")))
             now = datetime.now(UTC).replace(microsecond=0)
             row = Correction(
                 target_record_id=args.target,
@@ -81,6 +87,10 @@ def main() -> int:
         except (ValueError, OSError, ArithmeticError) as exc:
             parser.error(str(exc))
         return 0
+    if args.command == "verify":
+        from .registry import load_registry
+
+        ledger = Ledger(root, registry=load_registry(Path("config")))
     problems = (
         ledger.verify()
         if args.command == "verify"

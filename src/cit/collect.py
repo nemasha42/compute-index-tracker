@@ -51,6 +51,7 @@ def key(row: IndexValue | Price) -> tuple[str, ...]:
         row.currency,
         row.price_unit,
         str(row.gpu_count),
+        row.service_type,
     )
 
 
@@ -76,10 +77,11 @@ class Collector:
         self.bundle = RunBundle(stamp.strftime("%Y%m%dT%H%M%SZ"), run_kind, stamp, stamp)
         self.docs = list(ledger.read(Document))
         self.changes = list(ledger.read(DocumentChange))
-        self.history: set[tuple[str, date, str]] = set()
+        # Latest value seen for each fixing, so that a revision back to an earlier value is kept.
+        self.history: dict[tuple[str, date], str] = {}
         self.previous: dict[tuple[str, ...], Decimal] = {}
         for iv in ledger.read(IndexValue):
-            self.history.add((iv.index_id, iv.as_of, iv.value_text))
+            self.history[iv.index_id, iv.as_of] = iv.value_text
             if iv.point_kind == "latest":
                 self.previous[key(iv)] = iv.value
         for price in ledger.read(Price):
@@ -143,10 +145,10 @@ class Collector:
                 if note not in notes:
                     notes.append(note)
             if isinstance(item, IndexValue):
-                identity = item.index_id, item.as_of, item.value_text
-                if item.point_kind == "history" and identity in self.history:
+                fixing = item.index_id, item.as_of
+                if item.point_kind == "history" and self.history.get(fixing) == item.value_text:
                     continue
-                self.history.add(identity)
+                self.history[fixing] = item.value_text
                 self.bundle.index_values.append(item)
             else:
                 self.bundle.prices.append(item)

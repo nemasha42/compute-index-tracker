@@ -153,20 +153,11 @@ max_age_days. A source `disabled` or `skipped_terms` is "not collected", not sta
 Inputs: `research/indices.md` and `research/price_sources.md` / `.json`. First fill `indices.toml`,
 `sources.toml`, `providers.toml`, `documents.toml` from them. Uncollected indices still get an entry with
 `not_collected_reason`, so the site lists them. Every terms_status needs a basis in `terms_note` and a date.
-The research file uses three verdicts; "unclear" covers different situations, so map by its stated reason:
-
-| Research says | terms_status | Price sources as of 2026-12-28 |
-|---|---|---|
-| allowed | `permits` | azure, aws |
-| unclear, no automated-access clause found | `silent` | ovh, clore, coreweave, nebius, together, hyperstack, digitalocean, paperspace, civo, cirrascale, modal, hotaisle, salad, primeintellect |
-| unclear, bars only disruptive crawling or crawling against robots.txt | `silent` | lambda, crusoe, gcp |
-| unclear, terms could not be read or do not exist | `unreviewed` | scaleway, linode, vultr, latitude, jarvis, akash, sesterce |
-| unclear, but a clause bars automated means or restricts copying | `prohibits` | oracle, verda |
-| unclear, no licence stated for a data set | `unreviewed` | gpuhunt, skypilot |
-| prohibited | `prohibits` | all listed there |
-
-The research was a keyword search of the terms, not a legal review; repeat that in `terms_note`. The last
-four groups go in NEEDS_HUMAN.md. Never take a provider's prices from an aggregator if its own terms prohibit it.
+Which sources may be collected, and why, is recorded per source in `config/sources.toml`
+(`terms_status`, `terms_note`, `enabled`); this file keeps no copy of it. See "Permission to collect" in
+`ARCHITECTURE.md`. The research was a keyword search of the terms, not a legal review; repeat that in
+`terms_note`. Sources left uncollected for unread or restrictive terms go in NEEDS_HUMAN.md. Never take a
+provider's prices from an aggregator if its own terms prohibit it.
 
 Order: azure, aws, then the neocloud pages with the most GPU models, then the rest. Notes that affect parsing:
 - aws: regions us-east-1, us-west-2, eu-central-1 only (file size). On-demand and no-upfront reserved.

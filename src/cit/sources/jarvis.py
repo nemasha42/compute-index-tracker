@@ -30,12 +30,16 @@ def parse(pages: Sequence[Page], cfg: Source, reg: Registry) -> ParseResult:
             continue
         for plan, cell in zip(("on_demand", "spot"), cells[4:], strict=True):
             text = next((x for x in cell.stripped_strings if "%" not in x), "")
+            if not any(symbol in text for symbol in ("$", "€", "£")):
+                out.skipped.append(f"no {plan} price shown: {model[:40]!r} shows {text[:30]!r}")
+                continue
             out.price(
                 cfg,
                 reg,
                 page,
                 model,
                 text,
+                service="vm",
                 plan=plan,
                 label="On-demand / hr" if plan == "on_demand" else "Spot / hr",
             )

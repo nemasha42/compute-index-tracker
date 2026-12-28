@@ -17,6 +17,7 @@ type ProviderType = Literal["hyperscaler", "neocloud", "marketplace", "other"]
 type Region = Literal["us", "eu", "uk", "ca", "apac", "me", "latam", "africa", "global", "unknown"]
 type Point = Literal["latest", "history"]
 type RunKind = Literal["scheduled", "manual", "correction"]
+type ServiceType = Literal["vm", "serverless_gpu", "marketplace_offer", "other"]
 RUN = r"[0-9]{8}T[0-9]{6}Z"
 ID = rf"(iv|pr|do|dc|ss|co)-({RUN})-[0-9]{{5}}"
 
@@ -188,6 +189,7 @@ def usd_per_gpu_hour(
 class Price(Observation):
     provider_id: str
     provider_type: ProviderType
+    service_type: ServiceType
     gpu_model: str
     gpu_model_text: str
     gpu_count: int
@@ -331,6 +333,7 @@ EDITABLE = {
         "currency",
         "price_unit",
         "usd_per_gpu_hour",
+        "service_type",
     },
 }
 

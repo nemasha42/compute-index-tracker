@@ -90,6 +90,7 @@ def price(provider: str, value: str, day: int = 4) -> Price:
         **OBS,
         provider_id=provider,
         provider_type="neocloud",
+        service_type="vm",
         gpu_model="h100-sxm",
         gpu_model_text="H100",
         gpu_count=1,
@@ -174,7 +175,7 @@ def test_write(tmp_path: Path) -> None:
     with pytest.raises(SchemaError):
         ledger.write_run(bundle(5, source_status=[replace(STATUS, message="x" * 301)]))
     assert ledger.run_ids() == [RID]
-    assert not list((tmp_path / ".staging").iterdir())
+    assert [p.name for p in (tmp_path / ".staging").iterdir()] == [".lock"]
 
 
 def test_corrections(tmp_path: Path) -> None:
@@ -294,6 +295,7 @@ def test_configured_ledger(tmp_path: Path) -> None:
 def test_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     from cit.__main__ import main
 
+    shutil.copytree("config", tmp_path / "config")
     monkeypatch.chdir(tmp_path)
     ledger = Ledger(Path("data/ledger"))
     ledger.write_run(
@@ -302,7 +304,7 @@ def test_cli(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
             "manual",
             NOW.replace(year=2020, day=1),
             NOW.replace(year=2020, day=1),
-            index_values=[IV],
+            index_values=[replace(IV, source_id="babbage", index_id="babbage")],
         )
     )
     monkeypatch.setattr(

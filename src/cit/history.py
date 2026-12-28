@@ -17,7 +17,15 @@ def check_history(repo: Path, ledger_path: str, before: str | None) -> list[Viol
         if git("rev-parse", "--is-shallow-repository") == "true":
             return [Violation(ledger_path, "shallow repository")]
         for command in (
-            ("log", "-m", "--no-renames", "--diff-filter=MDT", "--name-status", "--format=%H"),
+            (
+                "log",
+                # Not "-m": that follows log.diffMerges, which can hide one parent's side.
+                "--diff-merges=separate",
+                "--no-renames",
+                "--diff-filter=MDT",
+                "--name-status",
+                "--format=%H",
+            ),
             ("diff", "--no-renames", "--diff-filter=MDT", "--name-status", "HEAD"),
         ):
             if output := git(*command, "--", ledger_path):

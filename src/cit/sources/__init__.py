@@ -7,7 +7,7 @@ from decimal import Decimal
 from typing import Any, Literal, cast
 
 from ..http import Page, PoliteClient
-from ..models import IndexValue, Price, usd_per_gpu_hour
+from ..models import IndexValue, Price, ServiceType, usd_per_gpu_hour
 from ..normalise import ParseError, UnknownGpu, gpu_model, parse_money, region
 from ..registry import Registry, Source
 
@@ -31,6 +31,7 @@ class ParseResult:
         model: str,
         text: str,
         *,
+        service: ServiceType,
         unit: str = "gpu_hour",
         count: int = 1,
         plan: str = "on_demand",
@@ -59,6 +60,7 @@ class ParseResult:
                     parser_version=self.parser_version,
                     provider_id=company.id,
                     provider_type=company.type,
+                    service_type=service,
                     gpu_model=gpu,
                     gpu_model_text=model,
                     gpu_count=count,
@@ -84,7 +86,9 @@ class ParseResult:
         except UnknownGpu:
             self.ignored += 1
         except (ParseError, ArithmeticError, ValueError) as exc:
-            self.skipped.append("unreadable offer: " + type(exc).__name__)
+            self.skipped.append(
+                f"unreadable offer: {type(exc).__name__} ({model[:40]!r}, {text[:30]!r})"
+            )
 
 
 def levels(
