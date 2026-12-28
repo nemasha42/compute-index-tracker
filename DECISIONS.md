@@ -7,3 +7,6 @@
 - 2026-12-28: New agent files load only in a later session, so this session runs general-purpose agents on the same models (strategist=opus high, researcher=sonnet, clerk=haiku), each told to read its role file.
 - 2026-12-28: Architecture design (Phase 2) starts in parallel with Phase 1 research to save time.
 - 2026-12-28: Saved samples of real provider pages are not committed (public repo). Committed test fixtures are small hand-made ones in tests/fixtures/synthetic/ that copy the structure, not the content.
+- 2026-12-28: Terms that are ambiguous or unread mean no collection.
+- 2026-12-28: The collector's request header names no owner or project.
+- 2026-12-28: Non-dollar prices are stored but left out of price series. AWS price archives are not backfilled.
