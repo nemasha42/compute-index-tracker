@@ -142,3 +142,12 @@ node --test: `alignSeries` case, `twiceWeeklyDates`, tick selection, gap splitti
 
 Done when those pass and all five pages have been opened in a browser with an empty ledger, a one-run ledger
 and a synthetic 60-run ledger, with no console errors.
+
+## Addition (from the Phase 1-2 review and first workflow run)
+
+- Never render a link to silicondata.com, wherever the URL comes from (show the text without a link). Test it.
+- The data page and each chart show the attribution each source's licence requires (see config/sources.toml):
+  CC BY sources with a link and licence name; BenchLM as CC BY-NC 4.0, non-commercial; MPW with a link.
+- `collect.yml` calls `site.yml`, which does not exist yet, so GitHub rejects the whole workflow. Creating
+  `site.yml` fixes it. Add a test that every local `uses: ./...` in `.github/workflows` points to a file
+  that exists.
