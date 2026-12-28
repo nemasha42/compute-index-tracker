@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import subprocess
 from collections.abc import Callable
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
@@ -10,7 +11,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from cit.collect import Collector, command, key
+from cit.collect import Collector, code_commit, command, key
 from cit.documents import compare, extract, load_documents, snapshot
 from cit.health import health, source_health
 from cit.http import (
@@ -374,3 +375,24 @@ def test_clean_run(tmp_path: Path) -> None:
     assert len(run.documents) == len(DOCS)
     assert all(status.status in ("ok", "disabled") for status in run.source_status)
     assert not ledger.verify()
+
+
+def test_code_commit(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    monkeypatch.setenv("GITHUB_SHA", "a" * 40)
+    assert code_commit() == head
+    ledger = Ledger(tmp_path / "ledger")
+    collector = Collector(REG, ledger, client(lambda request: httpx.Response(404)))
+    ledger.write_run(collector.bundle)
+    assert ledger.manifest(collector.bundle.run_id).code_commit == head
+    assert ledger.verify() == []
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path.parent))
+    assert code_commit() == "a" * 40
+    monkeypatch.delenv("GITHUB_SHA")
+    assert code_commit() is None
+    assert "Code commit not recorded" in caplog.text

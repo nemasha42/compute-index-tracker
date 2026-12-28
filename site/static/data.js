@@ -21,7 +21,7 @@ async function data() {
     health.sources.map(s=>[s.name,s.status,timestamp(s.last_attempt) ?? "never",timestamp(s.last_success) ?? "never",s.terms_status+' · '+(s.terms_checked_on ?? 'unreviewed')+(s.terms_changed_since_review ? ' · changed since review' : ''),s.status==='not_collected' ? 'Outside collection policy.' : s.message ?? '—'])))
   main.append(el('h2','Excluded price rows'),table(['Reason','Rows'],Object.entries(health.excluded_rows).map(([k,n])=>[k.replaceAll('_',' '),n])),
     el('p','We exclude non-USD prices, unknown terms, unknown billing periods, unsupported statistics and services outside virtual machines and marketplace offers.'),
-    el('h2','Documents needing capture'),el('p',health.documents_needing_capture.join(', ') || 'None'),
+    el('h2','Method documents with no saved copy visible to the page build'),el('p',health.documents_needing_capture.join(', ') || 'None'),
     outsideCollection(indices))
 }
 data().catch(failure)

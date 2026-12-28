@@ -436,6 +436,14 @@ def _describe(model: Result, level: float) -> str:
     return body
 
 
+# How the publisher's inputs are worded, for every input type other than list prices.
+BUILT_FROM = {
+    "transactions": "This index is built from actual transactions",
+    "mixed": "This index is built from a mix of data types",
+    "undisclosed": "The publisher does not say what data this index is built from",
+}
+
+
 def _sentence(index: Index, result: Result, level: float) -> str:
     n, needed = result["n"], result["n_needed"]
     match result["status"]:
@@ -468,11 +476,9 @@ def _sentence(index: Index, result: Result, level: float) -> str:
         if model["kind"] == "by_provider":
             body += " By provider, "
         body += _describe(model, level)
-    if index.input_type != "list_prices":
-        body += (
-            f" This index is built from {index.input_type.replace('_', ' ')}, so these weights "
-            "describe a public stand-in, not the publisher's own weights."
-        )
+    if result["models"] and index.input_type != "list_prices":
+        body += f" {BUILT_FROM[index.input_type]}, so any weights here describe a public stand-in, "
+        body += "not the publisher's own weights."
     if index.region not in ("any", "global", "unknown") and index.fit_region == "any":
         body += f" The index covers {index.region.upper()}, but the fit uses all regions."
     return f"**{index.name}**: {body}"

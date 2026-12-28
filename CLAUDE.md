@@ -8,7 +8,7 @@ Public repository. Site: https://nemasha42.github.io/compute-index-tracker/ . De
 - `data/ledger/<year>/<run_id>/`: append-only record.
 - `site/static/`: hand-written HTML, CSS and JavaScript. Calculator logic exists only here.
 - `tests/`: pytest; `tests/js/` for Node.
-- `research/`, `reviews/`, `tasks/`: findings, reviews, build specs. `tasks/03-collector.md` has an outdated terms table; do not build from it.
+- `research/`, `reviews/`, `tasks/`: findings, reviews, build specs. For which sources may be collected, use `config/sources.toml` and `research/price_sources.json`, not the build specs.
 - `.github/workflows/`: `ci.yml`, `collect.yml` (Mon and Thu 15:17 UTC), `site.yml`.
 
 ## Commands
@@ -17,7 +17,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -e '.[analysis,dev]'
 .venv/bin/ruff check
 .venv/bin/mypy --strict src
 .venv/bin/pytest
-node --test tests/js/
+node --test tests/js/*.js tests/js/*.mjs
 .venv/bin/python -m cit verify            # ledger hashes and rows
 .venv/bin/python -m cit check-history     # nothing in the ledger was edited in git
 .venv/bin/python -m cit build-site --out _site

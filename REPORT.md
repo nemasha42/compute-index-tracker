@@ -22,7 +22,7 @@ Written 28 December 2026. Figures in this part are from that day. The section "C
 | Page | Five sections: index levels, basis calculator, futures, methodology, data downloads |
 | Basis calculator | Compares public prices, your own costs or another index with each index. What you paste stays in your browser |
 | Regression | Tests whether public prices can reproduce an index. It works on artificial data and has no real result yet |
-| Checks | 154 Python tests and 30 JavaScript tests pass. Two independent reviews raised 42 findings. The project log records them as fixed, except that old figures remain in the public history and some Silicon Data addresses remain in files. I spot-checked about a dozen fixes and they hold |
+| Checks | 159 Python tests and 31 JavaScript tests pass. Two independent reviews raised 42 findings. The project log records them as fixed, except that old figures remain in the public history and some Silicon Data addresses remain in files. I spot-checked about a dozen fixes and they hold |
 
 Index values come from five publishers: GPURentalPrices, Spheron, Babbage, BenchLM and ModelPriceWatch. They give 20 series; 19 more are listed with the reason they are not collected. Prices come from Clore.ai, Cirrascale, Modal, Jarvislabs and Google Cloud.
 
@@ -60,12 +60,9 @@ The CME contracts are still under review by the US regulator, now extended to [8
 - Some market claims come only from search summaries and are marked [search].
 
 **Faults found in this review, not fixed**
-- The Methodology page prints Silicon Data's web address as plain text. It is not clickable.
-- Some GPUs may appear twice in the calculator's list, for example "A100 · a100" and "A100 · a100-unspecified". The second means the seller did not say which version.
-- The page asks for local copies of four method documents that had already been saved.
-- The record of each run leaves blank the field for which version of the code produced it.
-- Notes on AI token indices say "different GPU model". They should say the index does not measure GPU rental at all.
-- An internal build note (`tasks/03-collector.md`) lists sources as allowed that no longer are. The collector does not use it.
+- The Methodology page prints Silicon Data's web address as plain text. It is not clickable. Whether to remove it is your decision.
+- The page that is published cannot tell whether you have saved a copy of a method page, because copies are kept privately. It now says so instead of asking for a copy.
+- The records of the two runs of 28 December do not say which version of the code produced them. Later runs record it. The old records are never edited.
 
 **One incident:** early in the research, some Ornn pages were read before its terms, and one GetDeploying page was read although the site asks robots not to. No values from either are on the page. This should not be repeated.
 
@@ -165,29 +162,29 @@ As of 2026-12-28, 2 runs. Pre-launch index history requires matching historical 
 | gradually.ai LLM Price Index | 0 | not collected | — |
 | Standard Token Cost Index (STCI) | 0 | not collected | — |
 
-**Silicon Data GPU Rental Index series**: not collected. No copying, distributing, posting or linking without written consent; no storage of content in a database or retrieval system without consent; personal non-commercial download only. Collect: no. Republish: no. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**Silicon Data GPU Rental Index series**: not collected. No copying, distributing, posting or linking without written consent; no storage of content in a database or retrieval system without consent; personal non-commercial download only. Collect: no. Republish: no.
 
-**Silicon Data LLM Token Expenditure Index**: not collected. No copying, distributing, posting or linking without written consent; no storage of content in a database or retrieval system without consent; personal non-commercial download only. Collect: no. Republish: no. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**Silicon Data LLM Token Expenditure Index**: not collected. No copying, distributing, posting or linking without written consent; no storage of content in a database or retrieval system without consent; personal non-commercial download only. Collect: no. Republish: no.
 
-**Silicon Data RAM Index**: not collected. No copying, distributing, posting or linking without written consent; no storage of content in a database or retrieval system without consent; personal non-commercial download only. Collect: no. Republish: no. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**Silicon Data RAM Index**: not collected. No copying, distributing, posting or linking without written consent; no storage of content in a database or retrieval system without consent; personal non-commercial download only. Collect: no. Republish: no.
 
-**Ornn Compute Price Index (OCPI)**: not collected. Section 3 bans scraping, systematic collection, historical datasets, publishing on a website or dashboard and derivative indices; robots other than search indexing are banned. Section 6A allows only limited non-systematic quoting of one value for a date with a link and 'Source: Ornn Data LLC'. Collect: no. Republish: no, beyond that narrow quotation. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**Ornn Compute Price Index (OCPI)**: not collected. Section 3 bans scraping, systematic collection, historical datasets, publishing on a website or dashboard and derivative indices; robots other than search indexing are banned. Section 6A allows only limited non-systematic quoting of one value for a date with a link and 'Source: Ornn Data LLC'. Collect: no. Republish: no, beyond that narrow quotation.
 
-**Ornn Token Price Index (OTPI)**: not collected. Section 3 bans scraping, systematic collection, historical datasets, publishing on a website or dashboard and derivative indices; robots other than search indexing are banned. Section 6A allows only limited non-systematic quoting of one value for a date with a link and 'Source: Ornn Data LLC'. Collect: no. Republish: no, beyond that narrow quotation. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**Ornn Token Price Index (OTPI)**: not collected. Section 3 bans scraping, systematic collection, historical datasets, publishing on a website or dashboard and derivative indices; robots other than search indexing are banned. Section 6A allows only limited non-systematic quoting of one value for a date with a link and 'Source: Ornn Data LLC'. Collect: no. Republish: no, beyond that narrow quotation.
 
-**Compute Desk / GX US GPU Rental indices (DESKH100, H200, B200, B300)**: not collected. Compute Desk has no terms page. General Index terms limit GX data to personal non-commercial use and ban copying, downloading, creating indices and reverse-engineering. Collect: unclear, leaning no. Republish: no without permission. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**Compute Desk / GX US GPU Rental indices (DESKH100, H200, B200, B300)**: not collected. Compute Desk has no terms page. General Index terms limit GX data to personal non-commercial use and ban copying, downloading, creating indices and reverse-engineering. Collect: unclear, leaning no. Republish: no without permission.
 
-**Platts US GPU Compute price assessments**: not collected. Subscription product (Platts Market Data). No public values to collect or republish. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights. The index covers US, but the fit uses all regions.
+**Platts US GPU Compute price assessments**: not collected. Subscription product (Platts Market Data). No public values to collect or republish. The index covers US, but the fit uses all regions.
 
-**SemiAnalysis GPU Spot-Contract Composite Indices**: not collected. Terms ban systematic or automated collection and reproduction. Collect: no. Republish: no. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**SemiAnalysis GPU Spot-Contract Composite Indices**: not collected. Terms ban systematic or automated collection and reproduction. Collect: no. Republish: no.
 
-**SemiAnalysis H100 1-year contract price index**: not collected. Terms ban systematic or automated collection and reproduction. Collect: no. Republish: no. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**SemiAnalysis H100 1-year contract price index**: not collected. Terms ban systematic or automated collection and reproduction. Collect: no. Republish: no.
 
-**NATIVX COIL**: not collected. No index page or terms found. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**NATIVX COIL**: not collected. No index page or terms found.
 
-**Super Intelligence Compute Index (SICI)**: not collected. No scraping clause found. Silent on republishing. No published fixing found. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**Super Intelligence Compute Index (SICI)**: not collected. No scraping clause found. Silent on republishing. No published fixing found.
 
-**06.ai GPU Compute Price Index**: not collected. No licence or terms page found; CSV downloads are offered openly. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**06.ai GPU Compute Price Index**: not collected. No licence or terms page found; CSV downloads are offered openly.
 
 **GPU Rental Price Index (GRPI)**: the index is not quoted in USD per GPU-hour.
 
@@ -219,17 +216,17 @@ As of 2026-12-28, 2 runs. Pre-launch index history requires matching historical 
 
 **Spheron GPU Price Index (SGPI) RTX5090 spot**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
-**GetDeploying GPU price trends**: not collected. Terms ban scraping the site. Separate dataset files under /dataset are CC BY 4.0, but the licence grants no extra automated access. Collect HTML: no. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**GetDeploying GPU price trends**: not collected. Terms ban scraping the site. Separate dataset files under /dataset are CC BY 4.0, but the licence grants no extra automated access. Collect HTML: no.
 
-**Babbage Index**: the index is not quoted in USD per GPU-hour. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**Babbage Index**: the index is not quoted in USD per GPU-hour.
 
-**ComputingPower.org median GPU prices**: not collected. No scraping or systematic harvesting without written permission. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**ComputingPower.org median GPU prices**: not collected. No scraping or systematic harvesting without written permission.
 
-**Price of Compute indices**: not collected. Not read: pages timed out. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**Price of Compute indices**: not collected. Not read: pages timed out.
 
-**AIMultiple Cloud GPU Rental Price Index**: not collected. Personal use only. Collect: no. Republish: no. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**AIMultiple Cloud GPU Rental Price Index**: not collected. Personal use only. Collect: no. Republish: no.
 
-**Rillor Compute Index (RCI)**: not collected. No scraping or reuse clause found. Values withheld. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**Rillor Compute Index (RCI)**: not collected. No scraping or reuse clause found. Values withheld.
 
 **BenchLM Token Price Index frontier**: the index is not quoted in USD per GPU-hour.
 
@@ -239,7 +236,7 @@ As of 2026-12-28, 2 runs. Pre-launch index history requires matching historical 
 
 **ModelPriceWatch LLM Price Index**: the index is not quoted in USD per GPU-hour.
 
-**gradually.ai LLM Price Index**: not collected. CC BY 4.0 is stated for the chart only; nothing covers the table data. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**gradually.ai LLM Price Index**: not collected. CC BY 4.0 is stated for the chart only; nothing covers the table data.
 
-**Standard Token Cost Index (STCI)**: not collected. MIT licence. Inactive, no current public fixing. This index is built from undisclosed, so these weights describe a public stand-in, not the publisher's own weights.
+**Standard Token Cost Index (STCI)**: not collected. MIT licence. Inactive, no current public fixing.
 <!-- regression:end -->

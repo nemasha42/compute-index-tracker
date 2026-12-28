@@ -67,11 +67,11 @@ Do: open the link for each one before you repeat it in public, to investors or t
 ## 11. Keep copies of changed method pages
 The project records that a method page changed, but cannot publish its text. If a page changes and nobody saves it, the new wording can be lost.
 
-Do: when the Methodology page says "The latest revision needs a local copy", open Terminal and run:
+Do: when the Methodology page lists a new change under a source document, open Terminal and run:
 
 ```
 cd ~/MyProjects/compute_indeces
 .venv/bin/python -m cit capture-documents
 ```
 
-On 28 December 2026 it says this for four indices. Copies from that day already exist on the computer that built the project, so nothing is urgent.
+The page always says, for four indices, that it cannot confirm a copy has been saved: copies are private and the automatic job never sees them. Copies of the 28 December 2026 wording of all four already exist on the computer that built the project, so nothing is urgent.

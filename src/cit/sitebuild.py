@@ -133,6 +133,16 @@ def downloads(ledger: Ledger, data: Path) -> None:
     save(folder / "index.json", counts=counts, credits=list(CREDITS.values()), notice=NOTICE)
 
 
+def gpu_label(gpu: str, reg: Registry) -> str:
+    """Plain name for a price series: a whole family, one version, or version not stated."""
+    model = reg.gpu_models.get(gpu)
+    if model is None:
+        return reg.gpu_models[f"{gpu}-unspecified"].name + " (all versions)"
+    if gpu.endswith("-unspecified"):
+        return model.name + " (version not stated by seller)"
+    return model.name
+
+
 def prices(rows: list[Price], reg: Registry, data: Path, dates: list[str]) -> None:
     providers = provider_series(rows, reg)
     groups: dict[tuple[str, str, str, str], list[str]] = defaultdict(list)
@@ -181,7 +191,7 @@ def prices(rows: list[Price], reg: Registry, data: Path, dates: list[str]) -> No
             {
                 "gpu": gpu,
                 "path": path,
-                "name": reg.gpu_models[gpu].name if gpu in reg.gpu_models else gpu.upper(),
+                "name": gpu_label(gpu, reg),
                 "cells": len(items),
                 "first": days[0],
                 "last": days[-1],

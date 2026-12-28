@@ -148,3 +148,14 @@ test('empty and single-date results keep missing observations separate from zero
   assert.equal(result.stats.he1.have,0)
   assert.equal(result.stats.he1.value,null)
 })
+
+test('token indices are not described as a different GPU model',()=>{
+  const points = [{d:'2026-03-02',v:1},{d:'2026-03-05',v:2}]
+  const input = families=>({type:'list',families,points,monthly:false})
+  const index = family=>({id:'x',name:'X',frequency:'daily',max_age_days:3,unit:'usd_per_gpu_hour',gpu_family:family,points})
+  assert.match(evaluate(input(['h100']),index('token'),'auto').note,/^Not a GPU rental index/)
+  assert.match(evaluate(input([]),index('token'),'auto').note,/^Not a GPU rental index/)
+  assert.match(evaluate(input(['token']),index('h100'),'auto').note,/AI token index/)
+  assert.match(evaluate(input(['h100']),index('a100'),'auto').note,/^Different GPU model/)
+  assert.equal(evaluate(input(['h100-sxm']),index('h100'),'auto').note,'')
+})

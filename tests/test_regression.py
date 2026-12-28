@@ -10,7 +10,7 @@ import pytest
 from test_store import IV, NOW, price
 
 from cit.registry import Index, load_registry
-from cit.regression import fit, regress, update_report
+from cit.regression import _sentence, fit, regress, update_report
 from cit.store import Ledger, RunBundle
 
 
@@ -117,3 +117,26 @@ def test_markers(tmp_path: Path) -> None:
     path.write_bytes(prefix)
     with pytest.raises(ValueError):
         update_report(path, "new")
+
+
+@pytest.mark.parametrize(
+    ("input_type", "words"),
+    [
+        ("undisclosed", "The publisher does not say what data this index is built from, so"),
+        ("mixed", "This index is built from a mix of data types, so"),
+        ("transactions", "This index is built from actual transactions, so"),
+    ],
+)
+def test_input_type_wording(input_type: str, words: str) -> None:
+    index = replace(load_registry(Path("config")).indices["babbage"], input_type=input_type)
+    empty = {"status": "not_applicable", "n": 0, "n_needed": 20, "models": []}
+    assert words not in _sentence(index, empty, 0.0)
+    model = {
+        "kind": "by_type",
+        "status": "weak",
+        "reasons": ["there are too few changes"],
+        "unidentified": ["other"],
+        "retrospective": {"rmse_out": None},
+    }
+    fitted = {"status": "weak", "n": 30, "n_needed": 20, "models": [model]}
+    assert words in _sentence(index, fitted, 1.0)

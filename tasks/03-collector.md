@@ -153,13 +153,14 @@ max_age_days. A source `disabled` or `skipped_terms` is "not collected", not sta
 Inputs: `research/indices.md` and `research/price_sources.md` / `.json`. First fill `indices.toml`,
 `sources.toml`, `providers.toml`, `documents.toml` from them. Uncollected indices still get an entry with
 `not_collected_reason`, so the site lists them. Every terms_status needs a basis in `terms_note` and a date.
-Which sources may be collected, and why, is recorded per source in `config/sources.toml`
-(`terms_status`, `terms_note`, `enabled`); this file keeps no copy of it. See "Permission to collect" in
+Which sources may be collected, and why, is decided by `config/sources.toml` (`terms_status`,
+`terms_note`, `enabled`) and `research/price_sources.json` (`collect`). Those two files are the
+authority; this file keeps no copy of them. See "Permission to collect" in
 `ARCHITECTURE.md`. The research was a keyword search of the terms, not a legal review; repeat that in
 `terms_note`. Sources left uncollected for unread or restrictive terms go in NEEDS_HUMAN.md. Never take a
 provider's prices from an aggregator if its own terms prohibit it.
 
-Order: azure, aws, then the neocloud pages with the most GPU models, then the rest. Notes that affect parsing:
+Notes that affect parsing. They are not permission to collect: several sources named here are not collected.
 - aws: regions us-east-1, us-west-2, eu-central-1 only (file size). On-demand and no-upfront reserved.
   Archived versions exist since 2015, but loading them is **not** part of this task: tens of gigabytes for a
   single provider. The `history` point kind leaves the option open.

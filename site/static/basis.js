@@ -71,10 +71,14 @@ export function evaluate(input,index,mode) {
   const comparable = index.unit===usd && (input.unit ?? usd)===usd
   const mismatch = index.gpu_family && input.families.some(family=>
     family!==index.gpu_family && !family.startsWith(index.gpu_family+'-'))
+  const note = index.gpu_family==='token' ? 'Not a GPU rental index: it tracks AI token prices.' :
+    index.gpu_family && input.families.includes('token') ?
+      'The series you are comparing is an AI token index, not a GPU rental price.' :
+      mismatch ? 'Different GPU model: the basis includes the price difference between models.' : ''
   const dates = monthly && deltas.length ? deltas.map(p=>p.to) : pairs.map(p=>p.d)
   const start = monthly && deltas.length ? deltas[0].from : dates[0]
   const coverage = !start ? '—' : start===dates.at(-1) ? start : start+' to '+dates.at(-1)
-  return {index,sampling,pairs,deltas:usable,stats,comparable,mismatch,coverage}
+  return {index,sampling,pairs,deltas:usable,stats,comparable,mismatch,note,coverage}
 }
 
 export function display(row,key,format=number) {
@@ -94,7 +98,7 @@ export function display(row,key,format=number) {
 }
 
 function explain(row) {
-  const {stats,coverage,comparable,mismatch} = row
+  const {stats,coverage,comparable,note} = row
   let sentence
   if (!comparable) sentence = 'The units differ. Only the ratio and effectiveness in hindsight are comparable.'
   else if (stats.he1.status!=='ok') sentence = display(row,'he1')
@@ -104,7 +108,7 @@ function explain(row) {
       (v<0 ? 'increased the variance of this cost by '+percent(-v)+'.' :
         'removed '+percent(v)+' of the variance of this cost ('+percent(1-Math.sqrt(1-v))+' of its standard deviation).')
   }
-  byId('interpretation').textContent = sentence+(mismatch ? ' Different GPU model: the basis includes the price difference between models.' : '')
+  byId('interpretation').textContent = sentence+(note ? ' '+note : '')
   const rows = [['Best hedge ratio in hindsight',display(row,'hStar')]]
   if (comparable) {
     rows.push(['Basis standard deviation',display(row,'spread')],['Minimum basis',display(row,'min')],
@@ -159,7 +163,7 @@ function render(rows,chosen) {
       }
       name.prepend(el('label',check,'Plot'))
     }
-    if (row.mismatch) name.append(el('small','Different GPU model: the basis includes the price difference between models.'))
+    if (row.note) name.append(el('small',row.note))
     const level = key=>{
       if (!comparable) return 'Different units'
       const amount = display(row,key+'Basis')
@@ -192,7 +196,7 @@ function basket(files,initial,update) {
   function append(saved=[]) {
     const row = el('div')
     row.className = 'controls'
-    const gpu = select('GPU model or family',files.map(f=>[f.gpu,f.name+' · '+f.gpu]),saved[0])
+    const gpu = select('GPU model or family',files.map(f=>[f.gpu,f.name]),saved[0])
     const filters = fields.map((field,i)=>select(['Provider type','Region','Term'][i],[]))
     const share = el('input')
     share.type = 'number'

@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import signal
+import subprocess
 import traceback
 from collections.abc import Sequence
 from dataclasses import replace
@@ -29,6 +31,29 @@ LARGE_CHANGE = "change exceeds 60%: "
 
 def now() -> datetime:
     return datetime.now(UTC).replace(microsecond=0)
+
+
+def code_commit() -> str | None:
+    """Commit of the checked-out code, for the run manifest.
+
+    HEAD comes first: the Collect workflow checks out `main`, which can be newer than
+    GITHUB_SHA. GITHUB_SHA covers a run without a git checkout.
+    """
+    try:
+        head = subprocess.run(
+            ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True, timeout=10
+        ).stdout.strip()
+        problem = "git gave no commit id"
+    except (OSError, subprocess.SubprocessError) as exc:
+        head = ""
+        problem = "git rev-parse failed: " + type(exc).__name__
+    for found in (head, os.getenv("GITHUB_SHA", "").strip()):
+        if re.fullmatch("[0-9a-f]{40}(?:[0-9a-f]{24})?", found):
+            return found
+    logging.getLogger(__name__).warning(
+        "Code commit not recorded: %s and GITHUB_SHA is not set to a commit id", problem
+    )
+    return None
 
 
 def gate(
@@ -94,7 +119,9 @@ class Collector:
         self.ledger = ledger
         self.client = client
         stamp = (started_at or now()).replace(microsecond=0)
-        self.bundle = RunBundle(stamp.strftime("%Y%m%dT%H%M%SZ"), run_kind, stamp, stamp)
+        self.bundle = RunBundle(
+            stamp.strftime("%Y%m%dT%H%M%SZ"), run_kind, stamp, stamp, code_commit()
+        )
         self.docs = list(ledger.read(Document))
         self.changes = list(ledger.read(DocumentChange))
         # Latest value seen for each fixing, so that a revision back to an earlier value is kept.

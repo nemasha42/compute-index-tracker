@@ -13,7 +13,7 @@ async function methods() {
     for (const doc of docs) {
       section.append(el('p',link(doc.url,'Source document'),' · '+doc.status+' · Last checked '+(timestamp(doc.last_checked) ?? 'never')+' · First seen '+(timestamp(doc.first_seen) ?? 'unknown')+' · Last changed '+(timestamp(doc.last_changed) ?? 'unknown')))
       if (doc.archive_url) section.append(link(doc.archive_url,'Archive'))
-      if (doc.needs_capture) section.append(el('p','The latest revision needs a local copy.'))
+      if (doc.needs_capture) section.append(el('p','Copies of method pages are kept privately and are not published. The automated job that builds this page cannot see them, so it cannot confirm that the latest wording has been saved.'))
       for (const event of changes.filter(e=>e.doc_id===doc.doc_id))
         section.append(el('p',event.date+' · '+event.summary))
     }

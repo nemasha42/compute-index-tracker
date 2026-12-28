@@ -2,8 +2,8 @@
 
 Status: built and deployed, 2026-12-28. The site is https://nemasha42.github.io/compute-index-tracker/.
 Research behind it: `research/indices.md`, `research/contracts.md`, `research/price_sources.md`. Specs:
-`tasks/01-store.md` to `tasks/07-review-fixes-p345.md`; where a spec and this file differ, this file wins. The
-terms table in `tasks/03-collector.md` is out of date.
+`tasks/01-store.md` to `tasks/07-review-fixes-p345.md`; where a spec and this file differ, this file wins. What may be
+collected is decided by `config/sources.toml` and `research/price_sources.json`, not by a spec.
 
 Collected today: five index publishers (20 series) and five price sources. No index that a futures contract
 settles on is among them, because the terms prohibit it or do not clearly allow it.
@@ -117,7 +117,8 @@ normalised text, length, the numbers that appear in it, and counts of a fixed li
 That is enough to know that something changed and usually what kind of parameter, without publishing text.
 It is not enough to reconstruct the new wording. CI cannot keep the new original anywhere private, so the
 site and job summary list documents needing capture and a person runs `python -m cit capture-documents`,
-which saves originals locally under `methodology/` (git-ignored). **If a document changes and is then
+which saves originals locally under `methodology/` (git-ignored). The job that builds the public site never
+sees those files, so the public page cannot say whether a copy has been saved, and says so. **If a document changes and is then
 withdrawn before anyone captures it, its wording is lost.** Private storage would close this gap.
 
 A first observation is reported as `first_seen`, separately from the last confirmed change. A terms page can

@@ -12,7 +12,8 @@ import pytest
 from bs4 import BeautifulSoup
 from test_store import IV, NOW, STATUS, VOID, bundle, price
 
-from cit.sitebuild import build_site, check_site
+from cit.registry import load_registry
+from cit.sitebuild import build_site, check_site, gpu_label
 from cit.store import Ledger
 
 
@@ -148,3 +149,14 @@ def test_check_site(monkeypatch: pytest.MonkeyPatch) -> None:
         "/tracker/" + name + ".html"
         for name in ("index", "basis", "futures", "methodology", "data")
     ] + ["/tracker/data/" + name + ".json" for name in ("meta", "indices", "index_series")]
+
+
+def test_gpu_labels_are_distinct_and_plain() -> None:
+    reg = load_registry(Path("config"))
+    keys = set(reg.gpu_models) | {model.family for model in reg.gpu_models.values()}
+    keys -= {"basket", "token", "basket-unspecified", "token-unspecified"}
+    labels = [gpu_label(key, reg) for key in keys]
+    assert len(set(labels)) == len(labels)
+    assert gpu_label("a100", reg) == "A100 (all versions)"
+    assert gpu_label("a100-unspecified", reg) == "A100 (version not stated by seller)"
+    assert gpu_label("a100-sxm", reg) == "A100 SXM"
