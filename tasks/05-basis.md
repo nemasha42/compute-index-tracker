@@ -217,3 +217,12 @@ The series is used in the same basis, volatility and hedge-effectiveness formula
 collected index, and is labelled "supplied by you, not checked". It is read in the browser only: never sent,
 never written to storage or to the URL. Test that parsing and results match a collected series with the same
 numbers.
+
+## Addition: fixes seen on the live Index levels page
+
+- List indices that have values first, then collected indices with no data yet, then the uncollected ones
+  in a separate, collapsed section.
+- A collected index with no value yet reads "no data yet", never "not collected".
+- "Why not collected" must be one plain sentence for readers. Do not show internal notes such as
+  "Collect: no. Republish: no." (keep the full note in the data files).
+- Format timestamps for people, for example "28 December 2026, 23:01 UTC".

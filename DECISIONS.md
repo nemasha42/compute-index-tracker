@@ -12,3 +12,6 @@
 - 2026-12-28: Non-dollar prices are stored but left out of price series. AWS price archives are not backfilled.
 - 2026-12-28: Price sources are collected only where the research marks collect=true (6 of 40 at first pass). Aggregator rows from excluded providers are dropped.
 - 2026-12-28: The indices the futures settle on prohibit collection, so the calculator also accepts an index series the user supplies (read in the browser only, never uploaded or stored).
+
+## 2026-12-28
+- One combined top-tier review covers Phases 3-5, instead of one per phase, to stay within the ChatGPT usage limit.
