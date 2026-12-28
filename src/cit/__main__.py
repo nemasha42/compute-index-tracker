@@ -15,6 +15,12 @@ def main() -> int:
     commands = parser.add_subparsers(required=True, dest="command")
     commands.add_parser("verify")
     commands.add_parser("check-history").add_argument("--before")
+    regression = commands.add_parser("regress")
+    regression.add_argument("--ledger", type=Path, default=Path("data/ledger"))
+    reports = regression.add_mutually_exclusive_group()
+    reports.add_argument("--report", type=Path, default=Path("REPORT.md"))
+    reports.add_argument("--no-report", action="store_true")
+    regression.add_argument("--json", type=Path, default=Path("_site/data/regression.json"))
     correct = commands.add_parser("correct")
     correct.add_argument("--target", required=True)
     correct.add_argument("--action", choices=["void", "replace"], required=True)
@@ -23,6 +29,17 @@ def main() -> int:
     root = Path("data/ledger")
     ledger = Ledger(root)
     args = parser.parse_args()
+    if args.command == "regress":
+        from .registry import load_registry
+        from .regression import regress
+
+        regress(
+            Ledger(args.ledger),
+            load_registry(Path("config")),
+            None if args.no_report else args.report,
+            args.json,
+        )
+        return 0
     if args.command == "correct":
         try:
             values: dict[str, Any] = {}

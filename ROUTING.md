@@ -30,3 +30,5 @@ Escalate one tier after two failed attempts. If one provider is out of quota, us
 | 1d raw price sources | researcher | sonnet | 2 | done; verdicts tightened |
 | 2 architecture and specs | strategist | opus | 1 | done |
 | 01 data store | workhorse | gpt-6.2-sol | 1 | done; ruff, mypy, 40 tests pass |
+| 02 regression | workhorse | gpt-6.2-sol | 1 | done; ruff, mypy, 47 tests pass |
+| 1e PMF evidence | researcher | sonnet | 1 | running |
