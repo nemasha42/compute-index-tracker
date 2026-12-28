@@ -25,3 +25,7 @@ Escalate one tier after two failed attempts. If one provider is out of quota, us
 | Task | Tier | Model | Attempts | Outcome |
 |---|---|---|---|---|
 | Routing setup, model discovery | orchestrator | - | 1 | done |
+| 1a+1c indices and methodologies | researcher | sonnet | 1 | running |
+| 1b contracts | researcher | sonnet | 1 | running |
+| 1d raw price sources | researcher | sonnet | 1 | running |
+| 2 architecture and specs | strategist | opus | 1 | running |
