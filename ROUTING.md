@@ -1,0 +1,27 @@
+# Model routing
+
+## Claude subagents (.claude/agents/)
+| Agent | Model | Use |
+|---|---|---|
+| strategist | opus, effort high | methodology analysis, reverse-engineering design, PMF, architecture, phase review |
+| researcher | sonnet | web research, source extraction, task specs |
+| clerk | haiku | fetching/parsing, bookkeeping, running tests, formatting |
+
+Fable is never used.
+
+## Codex tiers (Codex CLI 0.180.0, ChatGPT plan; model list read 2026-12-28)
+| Tier | Model | Use |
+|---|---|---|
+| cheap | gpt-6-luna | boilerplate, parsers for a known layout, test scaffolds |
+| workhorse | gpt-6.2-sol | normal implementation from a spec in /tasks |
+| top | gpt-6.3-astra, `-c model_reasoning_effort=high` | phase-end adversarial review; bugs surviving two fix attempts |
+
+All three answered a test prompt on 2026-12-28. Call form:
+`codex exec -m <model> -s workspace-write "<brief>" </dev/null`
+
+Escalate one tier after two failed attempts. If one provider is out of quota, use the other.
+
+## Task log
+| Task | Tier | Model | Attempts | Outcome |
+|---|---|---|---|---|
+| Routing setup, model discovery | orchestrator | - | 1 | done |

@@ -1,0 +1,9 @@
+# Third-party methodology documents are kept locally, not republished (see DECISIONS.md)
+methodology/**/original*
+logs/
+.venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+.pytest_cache/
