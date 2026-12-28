@@ -1,0 +1,16 @@
+[
+  {
+    "file": "original.html",
+    "source_url": "https://getdeploying.com/gpu-price-trends",
+    "retrieved_at": "2026-12-28T21:56:43Z",
+    "sha256": "c077b94781017234228cc7bc3a7c12669ffef9bfa0d35986f8066081bda71376",
+    "content_type": "text/html"
+  },
+  {
+    "file": "original-pricing-rules.html",
+    "source_url": "https://getdeploying.com/methodology/pricing",
+    "retrieved_at": "2026-12-28T21:57:06Z",
+    "sha256": "d05b72b4ed632dd6a6e0c06cd7edec97c3a4e0d2a7eaed48b7d371a8ce5cc75b",
+    "content_type": "text/html"
+  }
+]

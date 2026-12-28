@@ -1,0 +1,23 @@
+[
+  {
+    "file": "original.html",
+    "source_url": "https://www.silicondata.com/products/silicon-index/methodology",
+    "retrieved_at": "2026-12-28T21:55:00Z",
+    "sha256": "bccdebe9ff5bb273fbf63323328c148eb317db8f2ef9a5424d392b6959096a34",
+    "content_type": "text/html"
+  },
+  {
+    "file": "original-methodology.pdf",
+    "source_url": "https://www.silicondata.com/documents/silicon-data-index-methodology.pdf",
+    "retrieved_at": "2026-12-28T22:01:02Z",
+    "sha256": "4f705a1439c06caea5a29b2efaf234c422735a4cfddd6009ab8b2a62d8d18306",
+    "content_type": "application/pdf"
+  },
+  {
+    "file": "original-governance.pdf",
+    "source_url": "https://www.silicondata.com/documents/silicon-data-index-governance.pdf",
+    "retrieved_at": "2026-12-28T22:01:02Z",
+    "sha256": "ea7a98ca814f6d13f45fd9b7610200f7974dc262e80b144e60b60799af51f2ce",
+    "content_type": "application/pdf"
+  }
+]

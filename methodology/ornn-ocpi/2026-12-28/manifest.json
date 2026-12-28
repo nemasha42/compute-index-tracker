@@ -1,0 +1,16 @@
+[
+  {
+    "file": "original.pdf",
+    "source_url": "https://data.ornn.com/ocpi_methodology.pdf",
+    "retrieved_at": "2026-12-28T21:54:50Z",
+    "sha256": "f19c0bf2b8a47fb5a2c2b89688f98d86145a4e4e2f28140d3d1f9d90a140e70c",
+    "content_type": "application/pdf"
+  },
+  {
+    "file": "original.html",
+    "source_url": "https://data.ornn.com/methodology",
+    "retrieved_at": "2026-12-28T21:54:50Z",
+    "sha256": "5a7cd71e6bd79090e75a4cd3102ac36c64871a7a6ba090554d43d93a63f75fed",
+    "content_type": "text/html"
+  }
+]
