@@ -666,7 +666,7 @@ def regress(ledger: Ledger, registry: Registry, report: Path | None, output: Pat
     prices = price_views(list(ledger.versions(Price)), registry)
     indices = [analyse(idx, days, values, prices) for idx in registry.indices.values()]
     data = json.dumps(
-        {"generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "indices": indices},
+        {"schema": 1, "generated_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "indices": indices},
         allow_nan=False,
         indent=2,
     )

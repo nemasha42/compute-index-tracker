@@ -33,7 +33,22 @@ def main() -> int:
     correct.add_argument("--reason", required=True)
     root = Path("data/ledger")
     ledger = Ledger(root)
+    commands.add_parser("build-site").add_argument("--out", type=Path, required=True)
+    check = commands.add_parser("check-site")
+    check.add_argument("--url", required=True)
+    check.add_argument("--expect-run", required=True)
     args = parser.parse_args()
+    if args.command in ("build-site", "check-site"):
+        from .sitebuild import build_site, check_site
+
+        try:
+            if args.command == "build-site":
+                build_site(ledger, args.out)
+            else:
+                check_site(args.url, args.expect_run)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        return 0
     if args.command in ("collect", "capture-documents"):
         from .collect import command
 

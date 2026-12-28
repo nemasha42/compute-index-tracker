@@ -1,0 +1,40 @@
+name: Publish site
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', 'src/**', 'config/**']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: pip install '.[analysis]'
+      - run: python -m cit build-site --out _site
+      - run: python -m cit regress --no-report --json _site/data/regression.json
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          run_id=$(jq -r '.last_run_id // "empty"' _site/data/meta.json)
+          python -m cit check-site --url "$SITE_URL" --expect-run "$run_id"
