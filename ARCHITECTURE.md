@@ -1,8 +1,12 @@
 # Architecture
 
-Status: design, 2026-12-28. Uses `research/price_sources.md` and `research/contracts.md`. The research on
-indices and their methodologies had not arrived, so nothing here depends on which indices can be collected.
-Specs: `tasks/01-store.md` to `tasks/05-basis.md`.
+Status: built and deployed, 2026-12-28. The site is https://nemasha42.github.io/compute-index-tracker/.
+Research behind it: `research/indices.md`, `research/contracts.md`, `research/price_sources.md`. Specs:
+`tasks/01-store.md` to `tasks/07-review-fixes-p345.md`; where a spec and this file differ, this file wins. The
+terms table in `tasks/03-collector.md` is out of date.
+
+Collected today: five index publishers (20 series) and five price sources. No index that a futures contract
+settles on is among them, because the terms prohibit it or do not clearly allow it.
 
 ## What the system does
 
@@ -54,7 +58,7 @@ tests/                    pytest; tests/js for node --test; tests/fixtures/<sour
 Commands: `python -m cit collect | verify | check-history | correct | regress | build-site |
 capture-documents | check-site`.
 
-Build order: 01, then 02 and 03 in parallel, then 04, then 05.
+Build order was 01, then 02 and 03 in parallel, 06 (first review fixes), 04, 05, then 07 (second review fixes).
 
 ## The ledger
 

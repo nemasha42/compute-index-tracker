@@ -2,6 +2,18 @@
 
 A phase is done when its tests pass and Codex review findings are resolved or logged.
 
+## Status on 2026-12-28
+
+| Phase | Status | What is missing |
+|---|---|---|
+| 0 Setup | done | nothing |
+| 1 Research | done, with limits | Silicon Data and Ornn methods may not be summarised; Platts method could not be opened; claims marked [search] are unverified |
+| 2 Data design | done | regression has no real result yet; it needs at least 10 to 13 weeks of data |
+| 3 Collector | done, schedule unproven | both runs were started by hand; first scheduled run is due 2026-12-31 15:17 UTC; usable price data is thin |
+| 4 Web page | done | live and showing the latest run |
+| 5 Basis risk | built and tested | no hedge result yet: about 15 weeks of data needed, no regions, and no futures-settlement index may be collected |
+| Finish | documents written | owner actions in NEEDS_HUMAN.md |
+
 ## Phase 0 - Setup
 Subagents, Codex tiers, state files.
 

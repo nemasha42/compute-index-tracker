@@ -2,11 +2,23 @@
 
 Read this first after any pause.
 
-- 2026-12-28: Phase 0 setup done (subagents, Codex tiers, state files).
-- 2026-12-28: Phase 1 research 1a-1d committed. Architecture and specs (tasks/01-05) committed.
-- 2026-12-28: tasks/01-store.md built and tested.
-- 2026-12-28: Phase 1 done and reviewed. Regression and collector built; live dry run works.
-- Next: fix code findings in logs/review-p1p2.md, then first real collection, then tasks/04 site, tasks/05 basis.
-- 2026-12-28: tasks/02-regression.md built and tested. CI green on GitHub.
+## Now (2026-12-28)
+- All phases are built. The site is live: https://nemasha42.github.io/compute-index-tracker/
+- Two real runs are in the ledger, both started by hand on 2026-12-28 (23:01 and 23:32 UTC). The live site shows the second.
+- Final review done. README.md, REPORT.md, NEEDS_HUMAN.md and CLAUDE.md written. Phase status is in PLAN.md.
 
-Latest (2026-12-28 23:05 UTC): site is live at https://nemasha42.github.io/compute-index-tracker/ and the first real collection ran. Next: tasks/05 (calculator and page fixes), combined review of phases 3-5, README and REPORT.
+## Next
+1. Thursday 2026-12-31, after 15:17 UTC: check that the first scheduled run worked.
+2. From 2027-01-01: check that no Babbage value dated 2027 or later is stored.
+3. After 2027-01-08 (end of the CFTC review period for the CME contracts): check the contracts and update `config/contracts.toml`.
+4. Owner actions: NEEDS_HUMAN.md.
+5. Small faults found in the final review and not fixed: REPORT.md, section 3.
+
+## Log
+- 2026-12-28: Phase 0 setup done (subagents, Codex tiers, state files).
+- 2026-12-28: Phase 1 research committed, reviewed and corrected.
+- 2026-12-28: tasks/01 store and tasks/02 regression built and tested. CI green on GitHub.
+- 2026-12-28: tasks/03 collector built. Review of phases 1-2: 22 findings, fixed in tasks/06 and the research files, except old figures in git history and some Silicon Data addresses (NEEDS_HUMAN.md).
+- 2026-12-28: tasks/04 site built and deployed; first real collection.
+- 2026-12-28: tasks/05 calculator built. Review of phases 3-5: 20 findings, fixed in tasks/07.
+- 2026-12-28: second real collection; final review and documents.
