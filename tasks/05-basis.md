@@ -208,3 +208,12 @@ pair of each ISO week across a year end; option 2 input never reaches `location`
 
 Done when `node --test tests/js` passes and the page has been used in a browser with each of the three inputs
 on an empty, a one-run and a synthetic 60-run ledger.
+
+## Addition (2026-12-28): user-supplied index series
+
+The indices that listed futures settle on may not be collected. Add a third optional input, "An index you are
+licensed to see": pasted lines `date,value` plus a free-text name. Parse and reject exactly as for cost history.
+The series is used in the same basis, volatility and hedge-effectiveness formulas and minimum sample sizes as a
+collected index, and is labelled "supplied by you, not checked". It is read in the browser only: never sent,
+never written to storage or to the URL. Test that parsing and results match a collected series with the same
+numbers.
