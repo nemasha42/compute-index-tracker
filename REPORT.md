@@ -119,7 +119,7 @@ This is research, not investment or legal advice.
 <!-- regression:start -->
 ## Can public prices reproduce each index?
 
-As of 2026-12-28, 3 runs. Pre-launch index history requires matching historical prices, absent at launch. Typical error uses predictions by the headline model on dates not used for fitting, from what was known at the time. In-sample errors are optimistic.
+As of 2026-12-31, 4 runs. Pre-launch index history requires matching historical prices, absent at launch. Typical error uses predictions by the headline model on dates not used for fitting, from what was known at the time. In-sample errors are optimistic.
 
 | Index | Observations | Status | Typical error per GPU-hour |
 |---|---:|---|---:|
@@ -136,18 +136,18 @@ As of 2026-12-28, 3 runs. Pre-launch index history requires matching historical 
 | Super Intelligence Compute Index (SICI) | 0 | not collected | — |
 | 06.ai GPU Compute Price Index | 0 | not collected | — |
 | GPU Rental Price Index (GRPI) | 0 | not applicable | — |
-| Spheron GPU Price Index (SGPI) B300 on demand | 0 | insufficient data | — |
-| Spheron GPU Price Index (SGPI) B300 spot | 0 | insufficient data | — |
-| Spheron GPU Price Index (SGPI) B200 on demand | 0 | insufficient data | — |
-| Spheron GPU Price Index (SGPI) B200 spot | 0 | insufficient data | — |
-| Spheron GPU Price Index (SGPI) H200 on demand | 0 | insufficient data | — |
-| Spheron GPU Price Index (SGPI) H200 spot | 0 | insufficient data | — |
-| Spheron GPU Price Index (SGPI) H100 on demand | 0 | insufficient data | — |
-| Spheron GPU Price Index (SGPI) H100 spot | 0 | insufficient data | — |
-| Spheron GPU Price Index (SGPI) A100 on demand | 0 | insufficient data | — |
-| Spheron GPU Price Index (SGPI) A100 spot | 0 | insufficient data | — |
-| Spheron GPU Price Index (SGPI) RTX-PRO-6000 on demand | 0 | insufficient data | — |
-| Spheron GPU Price Index (SGPI) RTX-PRO-6000 spot | 0 | insufficient data | — |
+| Spheron GPU Price Index (SGPI) B300 on demand | 0 | insufficient coverage | — |
+| Spheron GPU Price Index (SGPI) B300 spot | 0 | insufficient coverage | — |
+| Spheron GPU Price Index (SGPI) B200 on demand | 1 | insufficient data | — |
+| Spheron GPU Price Index (SGPI) B200 spot | 1 | insufficient data | — |
+| Spheron GPU Price Index (SGPI) H200 on demand | 1 | insufficient data | — |
+| Spheron GPU Price Index (SGPI) H200 spot | 1 | insufficient data | — |
+| Spheron GPU Price Index (SGPI) H100 on demand | 1 | insufficient data | — |
+| Spheron GPU Price Index (SGPI) H100 spot | 1 | insufficient data | — |
+| Spheron GPU Price Index (SGPI) A100 on demand | 1 | insufficient data | — |
+| Spheron GPU Price Index (SGPI) A100 spot | 1 | insufficient data | — |
+| Spheron GPU Price Index (SGPI) RTX-PRO-6000 on demand | 1 | insufficient data | — |
+| Spheron GPU Price Index (SGPI) RTX-PRO-6000 spot | 1 | insufficient data | — |
 | Spheron GPU Price Index (SGPI) RTX5090 on demand | 0 | insufficient data | — |
 | Spheron GPU Price Index (SGPI) RTX5090 spot | 0 | insufficient data | — |
 | GetDeploying GPU price trends | 0 | not collected | — |
@@ -189,29 +189,29 @@ As of 2026-12-28, 3 runs. Pre-launch index history requires matching historical 
 
 **GPU Rental Price Index (GRPI)**: the index is not quoted in USD per GPU-hour.
 
-**Spheron GPU Price Index (SGPI) B300 on demand**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) B300 on demand**: no provider's prices cover enough of the index dates, so there are 0 paired observations. Providers excluded for poor coverage: 0.
 
-**Spheron GPU Price Index (SGPI) B300 spot**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) B300 spot**: no provider's prices cover enough of the index dates, so there are 0 paired observations. Providers excluded for poor coverage: 0.
 
-**Spheron GPU Price Index (SGPI) B200 on demand**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) B200 on demand**: too few observations to fit anything. We have 1; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
-**Spheron GPU Price Index (SGPI) B200 spot**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) B200 spot**: too few observations to fit anything. We have 1; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
-**Spheron GPU Price Index (SGPI) H200 on demand**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) H200 on demand**: too few observations to fit anything. We have 1; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
-**Spheron GPU Price Index (SGPI) H200 spot**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) H200 spot**: too few observations to fit anything. We have 1; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
-**Spheron GPU Price Index (SGPI) H100 on demand**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) H100 on demand**: too few observations to fit anything. We have 1; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
-**Spheron GPU Price Index (SGPI) H100 spot**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) H100 spot**: too few observations to fit anything. We have 1; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
-**Spheron GPU Price Index (SGPI) A100 on demand**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) A100 on demand**: too few observations to fit anything. We have 1; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
-**Spheron GPU Price Index (SGPI) A100 spot**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) A100 spot**: too few observations to fit anything. We have 1; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
-**Spheron GPU Price Index (SGPI) RTX-PRO-6000 on demand**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) RTX-PRO-6000 on demand**: too few observations to fit anything. We have 1; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
-**Spheron GPU Price Index (SGPI) RTX-PRO-6000 spot**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
+**Spheron GPU Price Index (SGPI) RTX-PRO-6000 spot**: too few observations to fit anything. We have 1; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
 **Spheron GPU Price Index (SGPI) RTX5090 on demand**: too few observations to fit anything. We have 0; at least 20 are needed. At two runs a week that is about 10 more weeks.
 
