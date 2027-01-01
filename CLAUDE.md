@@ -1,37 +1,22 @@
-# Compute Index Tracker: working notes
+# Compute index reconstruction: working rules
 
-Public repository. Site: https://nemasha42.github.io/compute-index-tracker/ . Design and reasons: ARCHITECTURE.md. State: PROGRESS.md. Choices: DECISIONS.md. Owner actions: NEEDS_HUMAN.md.
+Goal: MISSION.md (local file). Restore the methodology of the Silicon Data GPU rental index, Ornn OCPI and Compute Desk DESK series, with replicas that meet on holdout data: tracking error (RMSE of replica/published - 1) <= 1% and daily-change correlation >= 0.9. A page, a collector or passing tests are tools, not the goal.
 
-## Layout
-- `src/cit/`: Python 3.12 package. `sources/` holds one parser per source; `series.py` is the only place ledger rows become time series.
-- `config/*.toml`: indices, sources, providers, GPU models, documents, contracts (contracts are kept by hand).
-- `data/ledger/<year>/<run_id>/`: append-only record.
-- `site/static/`: hand-written HTML, CSS and JavaScript. Calculator logic exists only here.
-- `tests/`: pytest; `tests/js/` for Node.
-- `research/`, `reviews/`, `tasks/`: findings, reviews, build specs. For which sources may be collected, use `config/sources.toml` and `research/price_sources.json`, not the build specs.
-- `.github/workflows/`: `ci.yml`, `collect.yml` (Mon and Thu 15:17 UTC), `site.yml`.
+## How to work
+- Fully autonomous. Never ask the owner questions. Ambiguous choice: take the most reasonable option, log it in DECISIONS.md. Owner-only actions (account, login, CAPTCHA, paid terminal, pasting values): log the exact request in NEEDS_HUMAN.md (link, what to copy, where) and carry on.
+- State: PLAN.md, PROGRESS.md, OPEN_QUESTIONS.md, EXPERIMENTS.md, DECISIONS.md, NEEDS_HUMAN.md, ROUTING.md, USAGE.csv. Start each iteration by reading PROGRESS.md and OPEN_QUESTIONS.md. Commit after every task.
+- One iteration: pick the open question with the highest expected reduction in tracking error, state a hypothesis, gather data, test it, record a number in EXPERIMENTS.md, update OPEN_QUESTIONS.md. No tested hypothesis and number, no iteration.
+- The owner does not read code: plain language in REPORT.md.
+- Model routing: MISSION.md section 7. Never use Fable.
 
-## Commands
-```
-python3.12 -m venv .venv && .venv/bin/pip install -e '.[analysis,dev]'
-.venv/bin/ruff check
-.venv/bin/mypy --strict src
-.venv/bin/pytest
-node --test tests/js/*.js tests/js/*.mjs
-.venv/bin/python -m cit verify            # ledger hashes and rows
-.venv/bin/python -m cit check-history     # nothing in the ledger was edited in git
-.venv/bin/python -m cit build-site --out _site
-.venv/bin/python -m cit capture-documents # save method pages locally (not committed)
-```
-Do not run `cit collect` locally to test: it writes a real run. Start the Collect workflow on GitHub instead.
+## Obstacles are findings, never stopping points
+Storage ladder for published values: (1) repo if terms allow; (2) else private/ only, labelled "individual research use"; (3) if even that is ruled out, keep only derived results (fits, residuals, daily % changes, ratios, URL, retrieval time).
+Access ladder: (1) filings, notices, specs, governance statements, press, posts; (2) third parties quoting dated values (start: arXiv 2607.12156, Bocconi BSIC paper); (3) web archives; (4) free or trial API tiers; (5) NEEDS_HUMAN.md paste request. Try every rung, list the routes tried, retry blocked items later.
+Do not get past logins, CAPTCHAs or bot blocks yourself; hand them to the owner. Pace requests.
 
-## Rules
-- Never edit, move or delete anything in `data/ledger`. Fix a wrong row with `python -m cit correct --target ... --action void|replace --reason ...`.
-- Collect a price source only if `research/price_sources.json` says `collect: true`. Unclear or unread terms mean no. Respect robots.txt.
-- Store nothing from Babbage dated 2027-01-01 or later without a renewed licence.
-- Do not estimate the hidden weights of Silicon Data, Ornn or Compute Desk indices, and do not link to Silicon Data's site.
-- Never commit third-party documents or real page samples. Committed fixtures are invented, in `tests/fixtures/synthetic/`.
-- Nothing personal about the owner, and no secrets, in any file or request header.
-- `REPORT.md` holds one generated block between two regression comment markers. Write only above it. Never repeat the marker text elsewhere in the file: the job fails unless there is exactly one pair.
-- A missing observation stays missing. Do not fill gaps with old prices or zero changes.
-- README.md, REPORT.md, NEEDS_HUMAN.md and the site are for a reader who does not read code: plain words, and state limits.
+## Never pushed or published
+Everything under private/ (values, third-party documents, raw data) and MISSION.md. The GitHub repository is public: do not push main until the owner has decided (NEEDS_HUMAN.md). The old build is on branch archive/v1; do not read or reuse its code or notes.
+Nothing personal about the owner and no secrets in any file or request header.
+
+## When to stop (MISSION.md section 8)
+Only when all three indexes meet the target on holdout data and the top-tier Codex review finds no unresolved flaw, or the owner stops you. Exhausted quota is a pause: record the reset time in PROGRESS.md and resume. Never report completion because tests pass or a page loads.

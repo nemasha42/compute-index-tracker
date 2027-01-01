@@ -1,4 +1,0 @@
-date,gpu,tier,status,median_usd_per_gpu_hour
-2025-01-18,H100,on-demand,full,13.11
-2025-02-18,H100,on-demand,full,13.21
-2025-03-18,H100,on-demand,full,13.31

@@ -1,16 +1,11 @@
-# Third-party methodology documents are kept locally, not republished (see DECISIONS.md)
-methodology/**/original*
-logs/
+private/
+MISSION.md
 .venv/
 __pycache__/
-*.pyc
-.env
-.DS_Store
-.pytest_cache/
-# Real third-party page samples stay local; only hand-made fixtures are committed
-tests/fixtures/*
-!tests/fixtures/synthetic/
-
-data/.staging/
-_site/
 *.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+logs/

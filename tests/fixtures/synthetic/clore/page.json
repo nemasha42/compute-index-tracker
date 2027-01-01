@@ -1,3 +1,0 @@
-{"servers":[{"specs":{"gpu":"2x H100"},"price":{"usd":{"on_demand_usd":12.11}},"rented":false},
-{"specs":{"gpu":"2x H100"},"price":{"usd":{"on_demand_usd":12.21}},"rented":false},
-{"specs":{"gpu":"2x H100"},"price":{"usd":{"on_demand_usd":12.31}},"rented":false}]}

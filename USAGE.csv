@@ -1,0 +1,65 @@
+time_utc,task,provider,model,input_tokens,output_tokens,cached_tokens,note
+2026-12-29T16:30:47,quota check,codex,gpt-6-luna,14179,5,9600,input includes cached
+2026-12-29T16:45:00,papers quotes deals,claude,sonnet,,,,subagent total 105484 tokens; split to be read from transcripts
+2026-12-29T17:00:00,ornn evidence,claude,sonnet,,,,subagent total 137173 tokens
+2026-12-29T17:25:00,ornn spec,claude,opus,,,,see transcripts
+2026-12-29T19:00:00,ornn replica build,codex,gpt-6.2-sol,1492206,10238,1454987,input includes cached
+2026-12-29T17:06:00,silicon data spec,claude,opus,,,,subagent total 147881 tokens
+2026-12-29T17:15:00,price history inputs,claude,sonnet,,,,subagent total 160341 tokens
+2026-12-29T17:30:00,sd availability step 1,codex,gpt-6.2-sol,514022,4060,496080,input includes cached
+2026-12-29T17:35:00,desk replica build,codex,gpt-6.2-sol,949489,10092,916794,input includes cached
+2026-12-29T17:25:00,desk evidence,claude,sonnet,,,,subagent total 116132 tokens
+2026-12-29T17:25:00,silicon data evidence,claude,sonnet,,,,subagent total 63703 tokens
+2026-12-29T17:25:00,desk spec,claude,opus,,,,subagent total 157658 tokens
+2026-12-29T18:00:00,adversarial review,codex,gpt-6.3-astra,3315433,11039,3200872,input includes cached
+2026-12-29T18:20:00,sd offer records,codex,gpt-6.2-sol,364437,4277,350458,input includes cached
+2026-12-29T19:30:00,evaluation fixes,codex,gpt-6.2-sol,9160238,27497,9026478,input includes cached
+2026-12-29T21:00:00,review E15,codex,gpt-6.3-astra,1283633,9431,1235406,input includes cached
+2026-12-29T23:00:00,review E16,codex,gpt-6.3-astra,3350939,13651,3279132,input includes cached
+2026-12-29T23:59:00,review E17 E18,codex,gpt-6.3-astra,3315695,11194,3238273,input includes cached
+2026-12-29T23:59:30,review E19 E20,codex,gpt-6.3-astra,1514099,7626,1465532,input includes cached
+2026-12-29T23:59:50,review E21,codex,gpt-6.3-astra,1770828,10801,1720688,input includes cached
+2026-12-29T23:35:00Z,review E23,codex,gpt-6.3-astra,869721,5795,829536,input includes cached
+2026-12-29T23:35:00Z,review E25-E38,codex,gpt-6.3-astra,1866828,5772,1769096,input includes cached
+2026-12-30T00:15:00Z,research method clues,claude,sonnet,,,,subagent total 92996 tokens; in/out split not available
+2026-12-30T00:15:00Z,research compute deals,claude,sonnet,,,,subagent total 148744 tokens; in/out split not available
+2026-12-30T00:15:00Z,research copies and replicas,claude,sonnet,,,,subagent total 64735 tokens; in/out split not available
+2026-12-30T06:15:11Z,E60 averaging exponent,claude,sonnet,,,,main session; token counts not available
+2026-12-30T06:15:54Z,E61 change date and filters,claude,sonnet,,,,main session; token counts not available
+2026-12-30T06:20:00Z,review E60 E61,codex,gpt-6.3-astra,453285,5252,418106,input includes cached
+2026-12-30T06:20:39Z,E62 host mix test,claude,sonnet,,,,main session; token counts not available; fetch agent 17463 tokens
+2026-12-30T06:21:13Z,E63 A100 transfer test,claude,sonnet,,,,main session; token counts not available
+2026-12-30T06:24:48Z,E64 CF Benchmarks rule test,claude,sonnet,,,,main session; token counts not available
+2026-12-30T06:27:44Z,methodology re-check,claude,sonnet,,,,main session; token counts not available
+2026-12-30T06:34:40Z,E65 frozen Desk rules on December,claude,sonnet,,,,main session; token counts not available
+2026-12-30T06:35:38Z,E66 live-series Desk mixes,claude,sonnet,,,,main session; token counts not available
+2026-12-30T06:37:28Z,E67 search for public copies and Ornn trade feed,claude,sonnet,,,,main session; token counts not available
+2026-12-30T06:39:51Z,E68 deal prices vs Desk,claude,sonnet,,,,main session plus two web-fetch helpers; token counts not available
+2026-12-30T06:40:30Z,E69 B200 signal and noise,claude,sonnet,,,,main session; token counts not available
+2026-12-30T06:41:31Z,E70 H100 miss concentration,claude,sonnet,,,,main session; token counts not available
+2026-12-30T07:14:38Z,E71 bad H100 dates,claude,sonnet,,,,main session; token counts not available
+2026-12-30T07:44:41Z,E72 level weights by window,claude,sonnet,,,,main session; token counts not available
+2026-12-30T08:14:39Z,E73 error margins on level weights,claude,sonnet,,,,main session; token counts not available
+2026-12-30T08:44:42Z,E74 stretched dear price,claude,sonnet,,,,main session; token counts not available
+2026-12-30T09:15:20Z,E75 Ornn method change search,claude,sonnet,,,,main session; token counts not available
+2026-12-30T09:45:16Z,E76 monthly refit of Ornn weights,claude,sonnet,,,,main session; token counts not available
+2026-12-30T10:15:12Z,E77 other host groups,claude,sonnet,,,,main session; token counts not available
+2026-12-30T10:45:43Z,E78 vanished offers as rentals,claude,sonnet,,,,main session; token counts not available
+2026-12-30T11:15:05Z,E79 second listed-price history,claude,sonnet,,,,main session; token counts not available
+2026-12-30T11:44:56Z,E80 August break second history,claude,sonnet,,,,main session; token counts not available
+2026-12-30T12:01:31Z,E81 Ornn feed request,claude,sonnet,,,,main session; token counts not available
+2026-12-30T12:03:06Z,E82 cell-weighted rule,claude,sonnet,,,,main session; token counts not available
+2026-12-30T12:06:00Z,review E82,codex,gpt-6.3-astra,545056,6242,503917,input includes cached
+2026-12-30T12:09:00Z,E83 cell rule on A100,claude,sonnet,,,,main session; token counts not available
+2026-12-30T15:15:03Z,E84 cell weight test,claude,sonnet,,,,main session; token counts not available
+2026-12-31T13:21:40Z,E85 offset test,claude,sonnet,,,,main session; token counts not available
+2026-12-31T13:28:22Z,E86 first forward test,claude,sonnet,,,,main session; token counts not available
+2026-12-31T13:29:24Z,E87 Desk B200 miss diagnosis,claude,sonnet,,,,main session; token counts not available
+2026-12-31T13:29:49Z,E88 B200 price screen,claude,sonnet,,,,main session; token counts not available
+2026-12-31T13:31:04Z,E89 day window shift,claude,sonnet,,,,main session; token counts not available
+2026-12-31T13:32:31Z,E90 previous-day blend,claude,sonnet,,,,main session; token counts not available
+2026-12-31T13:33:57Z,E91 unverified hosts,claude,sonnet,,,,main session; token counts not available
+2026-12-31T13:34:57Z,E92 tail weights,claude,sonnet,,,,main session; token counts not available
+2026-12-31T13:36:18Z,E93 cell weight cap,claude,sonnet,,,,main session; token counts not available
+2026-12-31T14:16:44Z,E94 marketplaces panel,claude,sonnet,,,,main session; token counts not available
+2026-12-31T14:45:04Z,E95 card types in cell rule,claude,sonnet,,,,main session; token counts not available
